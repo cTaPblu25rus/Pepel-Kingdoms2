@@ -7,16 +7,42 @@ const TILE := 32
 var player_position := Vector2(480, 290)
 var creator_mode := false
 var coins := 0
+var health := 100.0
+var mana := 100.0
+var cooldown := 0.0
+var enemies: Array[Vector2] = [Vector2(220, 240), Vector2(730, 340), Vector2(600, 180)]
+var effects: Array[Dictionary] = []
+var elapsed := 0.0
+var quality := 1
+var day := 1
 var day_time := 0.0
 var target_position := Vector2(-1, -1)
 
 func _ready() -> void:
 	get_window().title = "Pepel Kingdoms 2 — Prototype"
 	# Creator tools are intentionally opt-in for test builds only.
-	creator_mode = OS.get_environment("PEPEL_CREATOR_BUILD") == "1"
+	creator_mode = OS.is_debug_build() and OS.get_environment("PEPEL_CREATOR_BUILD") == "1"
 
 func _process(delta: float) -> void:
+	elapsed += delta
+	var previous := day_time
 	day_time = fmod(day_time + delta * 0.035, 1.0)
+	if day_time < previous: day += 1
+	cooldown = maxf(0.0, cooldown - delta)
+	mana = minf(100.0, mana + delta * 9.0)
+	for i in range(effects.size() - 1, -1, -1):
+		effects[i]["age"] += delta
+		if effects[i]["age"] >= 0.65: effects.remove_at(i)
+	for i in range(enemies.size()):
+		var diff := player_position - enemies[i]
+		if diff.length() > 28.0: enemies[i] += diff.normalized() * delta * 25.0
+		else: health = maxf(0.0, health - delta * 7.0)
+	if health <= 0.0:
+		health = 100.0
+		mana = 100.0
+		player_position = Vector2(480, 290)
+		enemies.assign([Vector2(220, 240), Vector2(730, 340), Vector2(600, 180)])
+		target_position = Vector2(-1, -1)
 	var direction := Vector2.ZERO
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): direction.x -= 1
 	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): direction.x += 1
@@ -38,21 +64,35 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_SPACE: _cast()
+		if event.keycode == KEY_Q: quality = (quality + 1) % 3
+		if creator_mode and OS.is_debug_build():
+			if event.keycode == KEY_F1: coins += 10
+			if event.keycode == KEY_F2: player_position = Vector2(480, 290)
+			if event.keycode == KEY_F3: day_time = fmod(day_time + 0.5, 1.0)
 		if event.keycode == KEY_F12 and OS.is_debug_build():
 			creator_mode = not creator_mode
 			queue_redraw()
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := get_global_mouse_position()
+		if Rect2(820, 420, 120, 88).has_point(point):
+			_cast()
+			return
 		if point.y > 105 and point.y < WORLD_SIZE.y - 22:
 			target_position = point
 	if event is InputEventScreenTouch and event.pressed:
-		var point := event.position * WORLD_SIZE / get_viewport_rect().size
+		var point := event.position
+		if Rect2(820, 420, 120, 88).has_point(point):
+			_cast()
+			return
 		if point.y > 105 and point.y < WORLD_SIZE.y - 22:
 			target_position = point
 
 func _draw() -> void:
 	_draw_world()
+	_draw_enemies()
 	_draw_player()
+	_draw_effects()
 	_draw_hud()
 	if creator_mode:
 		_draw_creator_panel()
@@ -92,8 +132,8 @@ func _draw_player() -> void:
 func _draw_hud() -> void:
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(24, 43), "PEPEL KINGDOMS II", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color(0.96, 0.84, 0.59))
-	draw_string(font, Vector2(28, 98), "Day 1   •   Coins: %03d" % coins, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.94, 0.90, 0.78))
-	draw_string(font, Vector2(680, 43), "WASD / arrows • tap to move", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.87, 0.86, 0.80))
+	draw_string(font, Vector2(28, 98), "Day %d  |  Coins: %03d  |  HP: %d  |  MP: %d" % [day, coins, int(health), int(mana)], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.94, 0.90, 0.78))
+	draw_string(font, Vector2(680, 43), "WASD / tap • SPACE / magic", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.87, 0.86, 0.80))
 	draw_string(font, Vector2(24, 535), "Prototype build — world, quests, and systems are in progress", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.83, 0.80, 0.71))
 
 func _draw_creator_panel() -> void:
@@ -105,3 +145,40 @@ func _draw_creator_panel() -> void:
 	draw_string(font, Vector2(698, 207), "F2  Move to spawn", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
 	draw_string(font, Vector2(698, 231), "F3  Toggle day/night", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
 	draw_string(font, Vector2(698, 270), "Test build only • F12 hide", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.72, 0.72, 0.75))
+
+func _cast() -> void:
+	if cooldown > 0.0 or mana < 20.0: return
+	mana -= 20.0
+	cooldown = 0.6
+	effects.append({"pos": player_position, "age": 0.0})
+	for i in range(enemies.size() - 1, -1, -1):
+		if enemies[i].distance_to(player_position) < 112.0:
+			enemies.remove_at(i)
+			coins += 5
+	if enemies.is_empty():
+		enemies.assign([Vector2(60, 140), Vector2(900, 160), Vector2(70, 480)])
+
+func _draw_enemies() -> void:
+	for p in enemies:
+		draw_rect(Rect2(p + Vector2(-11, 9), Vector2(22, 4)), Color(0.04, 0.06, 0.08, 0.5))
+		draw_rect(Rect2(p + Vector2(-8, -13), Vector2(16, 20)), Color("#35483b"))
+		draw_rect(Rect2(p + Vector2(-7, -22), Vector2(14, 11)), Color("#849b70"))
+		draw_rect(Rect2(p + Vector2(-5, -19), Vector2(3, 2)), Color("#ff794d"))
+		draw_rect(Rect2(p + Vector2(2, -19), Vector2(3, 2)), Color("#ff794d"))
+
+func _draw_effects() -> void:
+	for fx in effects:
+		var p: Vector2 = fx["pos"]
+		var t: float = fx["age"] / 0.65
+		var radius := 12.0 + 100.0 * t
+		var count := 16 + quality * 12
+		for i in range(count):
+			var angle := TAU * float(i) / float(count)
+			var q := (p + Vector2.from_angle(angle) * radius).snapped(Vector2(3, 3))
+			draw_rect(Rect2(q - Vector2(3, 3), Vector2(6, 6)), Color(0.25, 0.8, 1.0, 1.0 - t))
+			if quality > 0:
+				draw_rect(Rect2(q - Vector2(1, 1), Vector2(2, 2)), Color(0.9, 1.0, 1.0, 1.0 - t))
+	draw_rect(Rect2(820, 420, 120, 88), Color("#18283d"))
+	draw_rect(Rect2(820, 420, 120, 88), Color("#73cce8"), false, 2.0)
+	draw_string(ThemeDB.fallback_font, Vector2(840, 465), "MAGIC", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
+	draw_string(ThemeDB.fallback_font, Vector2(840, 486), "20 MP", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#73cce8"))
