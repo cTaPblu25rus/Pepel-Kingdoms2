@@ -339,7 +339,7 @@ func _open_create() -> void :
 			data["name"] = "Странник"
 		data["look"] = _look()
 		main.start_new(data), Vector2(0, 36), 15)
-	right.add_child(start)
+	v.add_child(start)
 	_refresh_preview()
 
 

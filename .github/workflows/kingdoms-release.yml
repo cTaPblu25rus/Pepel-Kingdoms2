@@ -6,6 +6,8 @@ on:
     tags: ['v1.0.0']
     paths:
       - 'game/**'
+      - 'tools/qa/**'
+      - 'docs/MULTIPLAYER.md'
       - '.github/workflows/kingdoms-release.yml'
 permissions:
   contents: read
@@ -178,6 +180,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: PepelKingdoms2-1.0.0-rc1-Android
@@ -191,23 +194,14 @@ jobs:
           api-level: 30
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: |
-            adb install "${{ env.APK_NAME }}"
-            adb logcat -c
-            adb shell monkey -p "${{ env.APP_ID }}" 1
-            sleep 18
-            adb shell pidof "${{ env.APP_ID }}"
-            adb logcat -d > android-start.log
-            grep -F 'Godot Engine' android-start.log
-            if grep -E 'FATAL EXCEPTION|SCRIPT ERROR|Parse Error|Failed to load script' android-start.log; then exit 1; fi
-            adb exec-out screencap -p > android-title.png
+          script: bash tools/qa/android-play.sh "${{ env.APP_ID }}" "${{ env.APK_NAME }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: android-device-test
           path: |
             android-start.log
-            android-title.png
+            android-*.png
   publish:
     needs: [windows-test, android-test]
     runs-on: ubuntu-latest

@@ -72,12 +72,16 @@ func start_new(char_data: Dictionary) -> void :
 	Game.delete_save()
 	Game.new_state(char_data)
 	_start_world()
+	current.autosave()
+	if Game.has_save():
+		print("Kingdoms: new world saved")
 
 
 func continue_game() -> void :
 	if not Game.load_game():
 		return
 	_start_world()
+	print("Kingdoms: saved world resumed")
 
 
 func _start_world() -> void :
