@@ -14,8 +14,14 @@ jobs:
         with:
           node-version: '22'
       - run: bash tools/export_pixelfx.sh
-      - run: godot --headless --path . --editor --import --quit
-      - run: godot --headless --path . --quit-after 120
+      - shell: bash
+        run: |
+          godot --headless --path . --editor --import --quit 2>&1 | tee /tmp/import.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' /tmp/import.log
+      - shell: bash
+        run: |
+          godot --headless --path . --quit-after 120 2>&1 | tee /tmp/game.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' /tmp/game.log
       - uses: actions/upload-artifact@v4
         with:
           name: pixelfx-atlases
