@@ -1,0 +1,22 @@
+name: Validate prototype and export PixelFX
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash tools/export_pixelfx.sh
+      - run: godot --headless --path . --editor --import --quit
+      - run: godot --headless --path . --quit-after 120
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixelfx-atlases
+          path: assets/fx/
