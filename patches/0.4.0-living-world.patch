@@ -1,3 +1,31 @@
+diff --git a/scripts/game.gd b/scripts/game.gd
+index 950601c..f3d7fe5 100644
+--- a/scripts/game.gd
++++ b/scripts/game.gd
+@@ -268,7 +268,7 @@ func is_night() -> bool:
+ func clock_text() -> String:
+ 	var h: = int(hour())
+ 	var m: = int(fmod(minutes(), 60.0))
+-	return "День %d  %02d:%02d" % [day(), h, m]
++	return "%s • День %d  %02d:%02d" % [preload("res://scripts/living_world.gd").season(day()), day(), h, m]
+ 
+ 
+ 
+diff --git a/scripts/hud.gd b/scripts/hud.gd
+index c99ce76..accaba1 100644
+--- a/scripts/hud.gd
++++ b/scripts/hud.gd
+@@ -1198,6 +1198,7 @@ func _inv_hero(v: VBoxContainer) -> void :
+ 
+ 
+ func open_npc(npc) -> void :
++	preload("res://scripts/living_world.gd").remember(npc.nid)
+ 	if window != null:
+ 		_close()
+ 	talks.talk(npc)
+diff --git a/scripts/living_world.gd b/scripts/living_world.gd
+new file mode 100644
+index 0000000..310a235
 --- /dev/null
 +++ b/scripts/living_world.gd
 @@ -0,0 +1,50 @@
@@ -51,38 +79,35 @@
 +static func familiar(npc_id: String) -> bool:
 +	var history: Dictionary = Game.state.get("living_contacts", {})
 +	return int(history.get(npc_id, {}).get("visits", 0)) >= 3
+diff --git a/scripts/npc.gd b/scripts/npc.gd
+index e8a77e3..e1cd170 100644
 --- a/scripts/npc.gd
 +++ b/scripts/npc.gd
-@@ -352,2 +352,4 @@
--func rumor() -> String:
--	var tips: = [
-+func rumor() -> String:
+@@ -350,6 +350,8 @@ func greeting() -> String:
+ 
+ 
+ func rumor() -> String:
 +	if not town.is_empty() and randf() < 0.55:
 +		return preload("res://scripts/living_world.gd").news(town)
-+	var tips: = [
-@@ -406,2 +406,2 @@
--func price_mul() -> float:
+ 	var tips: = [
+ 		"Кстати, я слышал%s, что в пещерах полно руды и сундуков." % ("а" if gender == "f" else ""), 
+ 		"Если приручить корову морковкой, она будет давать молоко каждый день.", 
+@@ -404,7 +406,7 @@ func _shop_base() -> Array:
+ 
+ 
+ func price_mul() -> float:
 -	var m: = 1.0
-+func price_mul() -> float:
 +	var m: = preload("res://scripts/living_world.gd").price_factor(town)
-@@ -558,2 +558,5 @@
--	var r: = randf()
--	if chat_cd <= 0.0 and r < (0.5 if not job in ["lumberjack", "adventurer", "farmer", "hunter"] else 0.15) and _try_chat():
+ 	m *= Game.perk("buy")
+ 	var rep: = int(Game.state["rep"].get(str(town.get("kkey", "")), 0))
+ 	if rep >= 60:
+@@ -555,6 +557,9 @@ func _choose() -> void :
+ 		_poi_free()
+ 		_set_act("rest", randf_range(15, 30), home + Vector2(randf_range(-30, 30), randf_range(-6, 16)))
+ 		return
 +	if h >= 18.0 and h < 21.0 and job != "guard":
 +		_set_act("stroll", randf_range(8, 15), _poi_take())
 +		return
-+	var r: = randf()
-+	if chat_cd <= 0.0 and r < (0.5 if not job in ["lumberjack", "adventurer", "farmer", "hunter"] else 0.15) and _try_chat():
---- a/scripts/hud.gd
-+++ b/scripts/hud.gd
-@@ -1200,2 +1200,3 @@
--func open_npc(npc) -> void :
--	if window != null:
-+func open_npc(npc) -> void :
-+	preload("res://scripts/living_world.gd").remember(npc.nid)
-+	if window != null:
---- a/scripts/game.gd
-+++ b/scripts/game.gd
-@@ -271,1 +271,1 @@
--	return "День %d  %02d:%02d" % [day(), h, m]
-+	return "%s • День %d  %02d:%02d" % [preload("res://scripts/living_world.gd").season(day()), day(), h, m]
+ 	var r: = randf()
+ 	if chat_cd <= 0.0 and r < (0.5 if not job in ["lumberjack", "adventurer", "farmer", "hunter"] else 0.15) and _try_chat():
+ 		return
