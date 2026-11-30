@@ -23,6 +23,10 @@ var cooldown := 0.0
 var enemies: Array[Vector2] = [Vector2(220, 240), Vector2(730, 340), Vector2(600, 180)]
 var effects: Array[Dictionary] = []
 var elapsed := 0.0
+var walking := false
+var facing := 1.0
+var walk_phase := 0.0
+var terrain: ImageTexture
 var quality := 1
 var day := 1
 var day_time := 0.0
@@ -33,6 +37,7 @@ func _ready() -> void:
 	# Creator tools are intentionally opt-in for test builds only.
 	creator_mode = OS.is_debug_build() and OS.get_environment("PEPEL_CREATOR_BUILD") == "1"
 	_reset_resources()
+	_make_terrain()
 	_load_game()
 
 func _process(delta: float) -> void:
@@ -61,6 +66,7 @@ func _process(delta: float) -> void:
 		player_position = Vector2(480, 290)
 		enemies.assign([Vector2(220, 240), Vector2(730, 340), Vector2(600, 180)])
 		target_position = Vector2(-1, -1)
+	var old_position := player_position
 	var direction := Vector2.ZERO
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): direction.x -= 1
 	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): direction.x += 1
@@ -78,6 +84,10 @@ func _process(delta: float) -> void:
 			player_position = player_position.move_toward(target_position, PLAYER_SPEED * delta)
 	player_position.x = clampf(player_position.x, 24, WORLD_SIZE.x - 24)
 	player_position.y = clampf(player_position.y, 100, WORLD_SIZE.y - 36)
+	var motion := player_position - old_position
+	walking = motion.length_squared() > 0.01
+	if absf(motion.x) > 0.01: facing = signf(motion.x)
+	if walking: walk_phase += delta * 14.0
 	queue_redraw()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -126,43 +136,86 @@ func _draw() -> void:
 	_draw_resources()
 	_draw_enemies()
 	_draw_player()
+	_draw_atmosphere()
 	_draw_effects()
 	_draw_hud()
 	_draw_resource_hud()
 	if creator_mode:
 		_draw_creator_panel()
 
+func _make_terrain() -> void:
+	var image := Image.create(480, 270, false, Image.FORMAT_RGBA8)
+	var noise := FastNoiseLite.new()
+	noise.seed = 24671
+	noise.frequency = 0.027
+	for y in range(270):
+		for x in range(480):
+			var n := noise.get_noise_2d(float(x), float(y))
+			var c := Color("#304b39").lerp(Color("#536047"), clampf(n + 0.4, 0.0, 1.0))
+			var road := absf(float(y) - (145.0 + sin(float(x) * 0.018) * 24.0))
+			if road < 10.0 + n * 4.0: c = Color("#76694d").lerp(Color("#4b4838"), absf(n))
+			if x > 340 and y < 130 and n > 0.05: c = Color("#334651").lerp(Color("#486067"), n)
+			if (x * 37 + y * 61) % 97 == 0: c = c.lightened(0.13)
+			image.set_pixel(x, y, c)
+	terrain = ImageTexture.create_from_image(image)
+
 func _draw_world() -> void:
-	var night := sin(day_time * TAU) * 0.5 + 0.5
-	var grass := Color(0.20, 0.43, 0.25).lerp(Color(0.10, 0.19, 0.28), night * 0.65)
-	draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), grass)
-	# Temporary handcrafted tile patterns; replace with the original game's art in the port.
-	for y in range(110, 540, TILE):
-		for x in range(0, 960, TILE):
-			var n := (x * 17 + y * 31) % 11
-			if n < 3:
-				draw_rect(Rect2(x + 7, y + 8, 3, 3), Color(0.39, 0.56, 0.29, 0.45))
-	
-	draw_rect(Rect2(0, 78, WORLD_SIZE.x, 34), Color(0.10, 0.12, 0.13, 0.92))
-	draw_rect(Rect2(0, 110, WORLD_SIZE.x, 3), Color(0.79, 0.63, 0.34))
-	draw_rect(Rect2(0, WORLD_SIZE.y - 20, WORLD_SIZE.x, 20), Color(0.08, 0.10, 0.12, 0.78))
+	var night := (1.0 - cos(day_time * TAU)) * 0.5
+	if terrain != null:
+		draw_texture_rect(terrain, Rect2(Vector2.ZERO, WORLD_SIZE), false, Color.WHITE.lerp(Color("#586994"), night * 0.72))
+	else:
+		draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color("#304b39"))
+	draw_rect(Rect2(0, 0, 960, 112), Color("#111820"))
+	draw_rect(Rect2(0, 110, 960, 2), Color("#a38958"))
+	draw_rect(Rect2(0, 520, 960, 20), Color("#111820"))
 
 func _draw_tree(pos: Vector2) -> void:
-	draw_rect(Rect2(pos.x - 4, pos.y + 7, 9, 18), Color(0.31, 0.19, 0.12))
-	draw_rect(Rect2(pos.x - 15, pos.y - 5, 30, 18), Color(0.12, 0.28, 0.16))
-	draw_rect(Rect2(pos.x - 11, pos.y - 13, 22, 12), Color(0.18, 0.37, 0.20))
-	draw_rect(Rect2(pos.x - 8, pos.y - 9, 4, 3), Color(0.36, 0.51, 0.25))
+	var shade := Color("#142b25")
+	var leaf := Color("#34583e")
+	draw_rect(Rect2(pos + Vector2(-22, 12), Vector2(44, 9)), Color(0.04, 0.09, 0.08, 0.45))
+	draw_rect(Rect2(pos + Vector2(-5, -12), Vector2(10, 34)), Color("#473628"))
+	draw_rect(Rect2(pos + Vector2(-3, -9), Vector2(3, 29)), Color("#886447"))
+	for layer in range(4):
+		var w := 20 + layer * 10
+		var p := pos + Vector2(-w * 0.5, -49 + layer * 11)
+		draw_rect(Rect2(p, Vector2(w, 16)), shade)
+		draw_rect(Rect2(p + Vector2(4, 0), Vector2(w - 8, 8)), leaf.lightened(0.05 * float(3-layer)))
+	draw_rect(Rect2(pos + Vector2(-7, -45), Vector2(5, 5)), Color("#76905a"))
 
 func _draw_player() -> void:
-	var p := player_position
-	draw_rect(Rect2(p.x - 8, p.y - 13, 16, 20), Color(0.23, 0.37, 0.69))
-	draw_rect(Rect2(p.x - 7, p.y - 21, 14, 11), Color(0.88, 0.69, 0.48))
-	draw_rect(Rect2(p.x - 9, p.y - 23, 18, 5), Color(0.68, 0.22, 0.16))
-	draw_rect(Rect2(p.x - 5, p.y + 7, 4, 8), Color(0.18, 0.15, 0.14))
-	draw_rect(Rect2(p.x + 2, p.y + 7, 4, 8), Color(0.18, 0.15, 0.14))
+	var p := player_position.round()
+	var stride := roundf(sin(walk_phase) * 4.0) if walking else 0.0
+	var bob := roundf(absf(sin(walk_phase)) * 2.0) if walking else 0.0
+	draw_rect(Rect2(p + Vector2(-12, 12), Vector2(24, 5)), Color(0.04, 0.06, 0.08, 0.55))
+	p.y -= bob
+	draw_rect(Rect2(p + Vector2(-6, 4), Vector2(5, 9 + stride)), Color("#21242e"))
+	draw_rect(Rect2(p + Vector2(2, 4), Vector2(5, 9 - stride)), Color("#21242e"))
+	draw_rect(Rect2(p + Vector2(-11, -13), Vector2(22, 18)), Color("#202837"))
+	draw_rect(Rect2(p + Vector2(-8, -12), Vector2(16, 15)), Color("#526582"))
+	draw_rect(Rect2(p + Vector2(-8, 0), Vector2(16, 3)), Color("#b38a4a"))
+	draw_rect(Rect2(p + Vector2(-8, -25), Vector2(16, 13)), Color("#252e3d"))
+	draw_rect(Rect2(p + Vector2(-5, -21), Vector2(10, 7)), Color("#d9aa79"))
+	draw_rect(Rect2(p + Vector2(facing * 3, -19), Vector2(2, 2)), Color("#25212a"))
+	draw_rect(Rect2(p + Vector2(facing * 12 - 2, -17), Vector2(4, 29)), Color("#7d6248"))
+	draw_rect(Rect2(p + Vector2(facing * 12 - 4, -22), Vector2(8, 8)), Color("#7ee1e9"))
+	draw_rect(Rect2(p + Vector2(facing * 12 - 2, -22), Vector2(3, 3)), Color("#e8ffff"))
+
+func _draw_atmosphere() -> void:
+	if quality == 0: return
+	var night := (1.0 - cos(day_time * TAU)) * 0.5
+	for i in range(12 + quality * 12):
+		var x := fposmod(float(i * 83) + elapsed * (4.0 + float(i % 3)), 940.0) + 10.0
+		var y := 128.0 + fposmod(float(i * 47) + sin(elapsed * 0.7 + float(i)) * 8.0, 375.0)
+		var pulse := (sin(elapsed * 2.0 + float(i)) + 1.0) * 0.5
+		draw_rect(Rect2(Vector2(x,y).round(), Vector2(2,2)), Color(0.85, 0.89, 0.52, pulse * night * 0.8))
 
 func _draw_hud() -> void:
 	var font := ThemeDB.fallback_font
+	draw_rect(Rect2(490, 60, 200, 8), Color("#34252d"))
+	draw_rect(Rect2(490, 60, health * 2.0, 8), Color("#bd5154"))
+	draw_rect(Rect2(490, 75, 200, 8), Color("#263849"))
+	draw_rect(Rect2(490, 75, mana * 2.0, 8), Color("#59bcd9"))
+	draw_string(font, Vector2(700, 80), "FPS %d | FX %d" % [Engine.get_frames_per_second(), quality], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#b9c9cc"))
 	draw_string(font, Vector2(24, 43), "PEPEL KINGDOMS II", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color(0.96, 0.84, 0.59))
 	draw_string(font, Vector2(28, 98), "Day %d  |  Coins: %03d  |  HP: %d  |  MP: %d" % [day, coins, int(health), int(mana)], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.94, 0.90, 0.78))
 	draw_string(font, Vector2(680, 43), "WASD / tap • SPACE / magic", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.87, 0.86, 0.80))
@@ -318,5 +371,5 @@ func _load_game() -> void:
 		if resource_nodes.is_empty(): _reset_resources()
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
+	if is_node_ready() and (what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED):
 		_save_game()
