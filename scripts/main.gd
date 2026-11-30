@@ -3,6 +3,7 @@ extends Node2D
 const WORLD_SIZE := Vector2(960, 540)
 const PLAYER_SPEED := 190.0
 const TILE := 32
+const PixelFX = preload("res://scripts/pixel_fx.gd")
 
 var player_position := Vector2(480, 290)
 var creator_mode := false
@@ -57,7 +58,7 @@ func _process(delta: float) -> void:
 			player_position = target_position
 			target_position = Vector2(-1, -1)
 		else:
-			player_position += step.normalized() * PLAYER_SPEED * delta
+			player_position = player_position.move_toward(target_position, PLAYER_SPEED * delta)
 	player_position.x = clampf(player_position.x, 24, WORLD_SIZE.x - 24)
 	player_position.y = clampf(player_position.y, 100, WORLD_SIZE.y - 36)
 	queue_redraw()
@@ -150,7 +151,8 @@ func _cast() -> void:
 	if cooldown > 0.0 or mana < 20.0: return
 	mana -= 20.0
 	cooldown = 0.6
-	effects.append({"pos": player_position, "age": 0.0})
+	if not PixelFX.play(self, "frost-nova", player_position):
+		effects.append({"pos": player_position, "age": 0.0})
 	for i in range(enemies.size() - 1, -1, -1):
 		if enemies[i].distance_to(player_position) < 112.0:
 			enemies.remove_at(i)
