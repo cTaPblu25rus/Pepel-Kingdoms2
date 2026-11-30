@@ -1,0 +1,44 @@
+name: Inspect original game 3.9
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/recover-original.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download original APK read-only
+        run: |
+          curl -fL --retry 3 'https://raw.githubusercontent.com/cTaPblu25rus/Pepel-Kingdoms/main/download/PepelKingdoms_v3.9.apk' -o original.apk
+          echo 'Original APK SHA256:'
+          sha256sum original.apk
+      - name: Inventory game files
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, collections
+          z = zipfile.ZipFile('original.apk')
+          out = pathlib.Path('recovery')
+          out.mkdir()
+          entries = z.infolist()
+          (out/'inventory.txt').write_text('\n'.join(f'{i.file_size:12d} {i.filename}' for i in entries))
+          counts = collections.Counter(pathlib.PurePosixPath(i.filename).suffix for i in entries)
+          print('Extensions:', counts)
+          print('Native libraries:', [i.filename for i in entries if i.filename.endswith('.so')])
+          for i in entries:
+              p = pathlib.PurePosixPath(i.filename)
+              if i.is_dir() or p.is_absolute() or '..' in p.parts: continue
+              if i.filename.startswith('assets/'):
+                  dest = out/'apk-assets'/p
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  dest.write_bytes(z.read(i))
+              if p.suffix in ('.pck','.gd','.gdc','.gdscript','.js','.html','.tscn','.json','.wasm','.py','.lua'):
+                  print(i.filename, i.file_size)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-game-recovery
+          path: recovery/
+          if-no-files-found: error
