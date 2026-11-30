@@ -1549,6 +1549,9 @@ func _all_bodies(n: Node) -> Array:
 
 
 func _run() -> void :
+	if mode == "--auto-dedicatedguest":
+		await _dedicated_guest()
+		return
 	if mode == "--auto-frontier":
 		await _frontier()
 		return
@@ -2093,3 +2096,26 @@ func _frontier() -> void:
 	_chk(int(Game.state.rift_chapter) == 2, "recovered campaign intact")
 	say("FRONTIER DONE")
 	get_tree().quit()
+
+func _dedicated_guest() -> void:
+	Game.new_state({"name": "Путник", "gender": "m", "prof": "hunter", "seed": 128})
+	Game.P()["look"] = main.current._look()
+	Game.save_game()
+	var err := Net.join(OS.get_environment("PEPEL_TEST_SERVER"))
+	if not err.is_empty():
+		say("FAIL " + err)
+		get_tree().quit(1)
+		return
+	for tick in 160:
+		await wait(0.1)
+		if Net.world != null and is_instance_valid(Net.world) and Net.world == main.current:
+			_chk(int(Game.state.seed) == 7761, "dedicated server owns the world")
+			_chk(Game.P().name == "Путник", "dedicated server preserves guest hero")
+			Net.world.autosave()
+			_chk(int(Game.read_save().seed) == 128, "guest save keeps home world")
+			Net.stop()
+			say("DEDICATED DONE")
+			get_tree().quit()
+			return
+	say("FAIL dedicated connection timed out")
+	get_tree().quit(1)

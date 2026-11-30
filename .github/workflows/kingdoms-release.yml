@@ -1,13 +1,18 @@
-name: Build and verify Kingdoms II release candidate
+name: Build and verify Kingdoms II
 on:
   workflow_dispatch:
   push:
     branches: ['release/1.0']
+    tags: ['v1.0.0']
     paths:
       - 'game/**'
       - '.github/workflows/kingdoms-release.yml'
 permissions:
   contents: read
+env:
+  STABLE: ${{ github.ref == 'refs/tags/v1.0.0' }}
+  APP_ID: ${{ github.ref == 'refs/tags/v1.0.0' && 'com.pepel.kingdoms2.game' || 'com.pepel.kingdoms2.rc1' }}
+  APK_NAME: ${{ github.ref == 'refs/tags/v1.0.0' && 'PepelKingdoms2-1.0.0.apk' || 'PepelKingdoms2-1.0.0-rc1.apk' }}
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,6 +23,20 @@ jobs:
         env:
           SIGNING_CONFIGURED: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 != '' && secrets.ANDROID_RELEASE_ALIAS != '' && secrets.ANDROID_RELEASE_PASSWORD != '' }}
         run: echo "Production signing configured=$SIGNING_CONFIGURED" >> "$GITHUB_STEP_SUMMARY"
+      - name: Configure production version and signing
+        if: github.ref == 'refs/tags/v1.0.0'
+        shell: bash
+        env:
+          SIGNING_STORE: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          SIGNING_ALIAS: ${{ secrets.ANDROID_RELEASE_ALIAS }}
+          SIGNING_PASSWORD: ${{ secrets.ANDROID_RELEASE_PASSWORD }}
+        run: |
+          test -n "$SIGNING_STORE" && test -n "$SIGNING_ALIAS" && test -n "$SIGNING_PASSWORD" || { echo "Production signing credentials are required."; exit 1; }
+          umask 077
+          printf '%s' "$SIGNING_STORE" | base64 --decode > "$RUNNER_TEMP/kingdoms.keystore"
+          keytool -list -keystore "$RUNNER_TEMP/kingdoms.keystore" -storepass:env SIGNING_PASSWORD -alias "$SIGNING_ALIAS" > /dev/null
+          sed -i "s/com.pepel.kingdoms2.rc1/$APP_ID/;s/1.0.0-rc.1/1.0.0/;s/Пепел и Чары II RC/Пепел и Чары II/" game/export_presets.cfg
+          sed -i 's/config\/version="1.0.0-rc.1"/config\/version="1.0.0"/' game/project.godot
       - name: Configure export templates and debug signing
         shell: bash
         run: |
@@ -72,13 +91,21 @@ jobs:
           timeout 160 godot --headless --path game -- --auto-soak 2>&1 | tee validation-soak.log
           grep -F '[TEST] ALL DONE' validation-soak.log
           ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' validation-soak.log
-      - name: Export restored Android APK
+      - name: Export Android APK
+        env:
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.ANDROID_RELEASE_ALIAS }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.ANDROID_RELEASE_PASSWORD }}
         shell: bash
         run: |
           mkdir -p game/build
-          godot --headless --path game --export-debug Android build/PepelKingdoms2-1.0.0-rc1.apk 2>&1 | tee validation-export.log
-          test -s game/build/PepelKingdoms2-1.0.0-rc1.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose game/build/PepelKingdoms2-1.0.0-rc1.apk
+          mode=--export-debug
+          if [[ "$STABLE" == true ]]; then
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/kingdoms.keystore"
+            mode=--export-release
+          fi
+          godot --headless --path game "$mode" Android "build/$APK_NAME" 2>&1 | tee validation-export.log
+          test -s game/build/$APK_NAME
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose game/build/$APK_NAME
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -88,17 +115,43 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: PepelKingdoms2-1.0.0-rc1-Android
-          path: game/build/PepelKingdoms2-1.0.0-rc1.apk
+          path: game/build/${{ env.APK_NAME }}
           if-no-files-found: error
 
+      - name: Export Linux game and test the dedicated server
+        shell: bash
+        run: |
+          linux="$RUNNER_TEMP/kingdoms-linux"
+          mkdir -p "$linux"
+          mode=--export-debug
+          if [[ "$STABLE" == true ]]; then mode=--export-release; fi
+          godot --headless --path game "$mode" Linux "$linux/PepelKingdoms2.x86_64"
+          cp game/tools/start-server.sh docs/MULTIPLAYER.md game/CREDITS.txt "$linux/"
+          chmod +x "$linux/start-server.sh" "$linux/PepelKingdoms2.x86_64"
+          XDG_DATA_HOME=/tmp/rc-server timeout 90 "$linux/start-server.sh" --websocket --seed=7761 --port=7789 > validation-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do grep -q 'порт 7789' validation-server.log && break; sleep 1; done
+          grep -q 'порт 7789' validation-server.log
+          XDG_DATA_HOME=/tmp/rc-dedicated-guest PEPEL_TEST_SERVER=ws://127.0.0.1:7789 timeout 60 "$linux/PepelKingdoms2.x86_64" --headless -- --auto-dedicatedguest > validation-dedicated.log 2>&1
+          grep -q 'DEDICATED DONE' validation-dedicated.log
+          if grep -E 'SCRIPT ERROR|\[TEST\] FAIL' validation-{server,dedicated}.log; then exit 1; fi
+          tar -czf "$GITHUB_WORKSPACE/PepelKingdoms2-Linux.tar.gz" -C "$linux" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PepelKingdoms2-Linux
+          path: PepelKingdoms2-Linux.tar.gz
       - name: Export Windows preview
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/windows"
-          godot --headless --path game --export-debug Windows "$RUNNER_TEMP/windows/PepelKingdoms2.exe"
+          mode=--export-debug
+          if [[ "$STABLE" == true ]]; then mode=--export-release; fi
+          godot --headless --path game "$mode" Windows "$RUNNER_TEMP/windows/PepelKingdoms2.exe"
           test -s "$RUNNER_TEMP/windows/PepelKingdoms2.pck"
           cd "$RUNNER_TEMP/windows"
-          zip "$GITHUB_WORKSPACE/PepelKingdoms2-Windows.zip" PepelKingdoms2.exe PepelKingdoms2.pck
+          cp "$GITHUB_WORKSPACE/game/CREDITS.txt" .
+          zip "$GITHUB_WORKSPACE/PepelKingdoms2-Windows.zip" PepelKingdoms2.exe PepelKingdoms2.pck CREDITS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: PepelKingdoms2-Windows
@@ -139,11 +192,11 @@ jobs:
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
-            adb install PepelKingdoms2-1.0.0-rc1.apk
+            adb install "${{ env.APK_NAME }}"
             adb logcat -c
-            adb shell monkey -p com.pepel.kingdoms2.rc1 1
+            adb shell monkey -p "${{ env.APP_ID }}" 1
             sleep 18
-            adb shell pidof com.pepel.kingdoms2.rc1
+            adb shell pidof "${{ env.APP_ID }}"
             adb logcat -d > android-start.log
             grep -F 'Godot Engine' android-start.log
             if grep -E 'FATAL EXCEPTION|SCRIPT ERROR|Parse Error|Failed to load script' android-start.log; then exit 1; fi
@@ -155,7 +208,7 @@ jobs:
           path: |
             android-start.log
             android-title.png
-  publish-preview:
+  publish:
     needs: [windows-test, android-test]
     runs-on: ubuntu-latest
     permissions:
@@ -169,11 +222,23 @@ jobs:
         with:
           name: PepelKingdoms2-Windows
           path: package
-      - name: Publish verified preview for direct download
+      - uses: actions/download-artifact@v4
+        with:
+          name: PepelKingdoms2-Linux
+          path: package
+      - name: Publish verified packages for direct download
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "rc1-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" package/*.apk package/*.zip \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Пепел и Чары II · Пепельный рубеж 1.0 RC1 · сборка $GITHUB_RUN_NUMBER" \
-            --notes "Тестовая сборка для Android. Подпись APK проверена apksigner."
+          tag="rc1-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          title="Пепел и Чары II · 1.0 RC1 · сборка $GITHUB_RUN_NUMBER"
+          flags=(--prerelease)
+          if [[ "$STABLE" == true ]]; then
+            tag="$GITHUB_REF_NAME"
+            title="Пепел и Чары II: Королевства · 1.0"
+            flags=(--verify-tag)
+          fi
+          (cd package && sha256sum *.apk *.zip *.tar.gz > SHA256SUMS.txt)
+          gh release create "$tag" package/*.apk package/*.zip package/*.tar.gz package/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" "${flags[@]}" \
+            --title "$title" --notes "Android и Windows x64. Кампания: Сумка → Герой → Пограничный совет. Моды рецептов: Настройки → Моды рецептов."

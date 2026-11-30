@@ -96,9 +96,10 @@ func host(as_dedicated: bool = false, port: int = PORT, websocket: bool = false)
 	is_host = true
 	dedicated = as_dedicated
 	_mob_seq = 0
-	_disc = PacketPeerUDP.new()
-	_disc.set_broadcast_enabled(true)
-	_disc.set_dest_address("255.255.255.255", DISC_PORT)
+	if not websocket and port == PORT:
+		_disc = PacketPeerUDP.new()
+		_disc.set_broadcast_enabled(true)
+		_disc.set_dest_address("255.255.255.255", DISC_PORT)
 	return ""
 
 

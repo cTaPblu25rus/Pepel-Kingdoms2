@@ -16,6 +16,7 @@ var music_player: AudioStreamPlayer
 var _music_name: = ""
 var _cache: Dictionary = {}
 var _sfx_count: = 0
+var no_audio := DisplayServer.get_name() == "headless"
 const GRAPHICS_NAMES = ["Низкая", "Средняя", "Высокая", "Ультра"]
 const FPS_LIMITS = [30, 60, 90, 120, 0]
 var settings: = {"music": 0.7, "sfx": 0.9, "joy": 1.0, "last_ip": "", "server_address": "", "server_port": 7777, "quality": 1, "fps_limit": 60, "show_fps": false}
@@ -468,7 +469,7 @@ func res(path: String):
 
 
 func sfx(sname: String, vol: float = 0.0, pitch_var: float = 0.08) -> void :
-	if _sfx_count > 16 or float(settings["sfx"]) <= 0.01:
+	if no_audio or _sfx_count > 16 or float(settings["sfx"]) <= 0.01:
 		return
 	var st: AudioStream = res("res://assets/sfx/" + sname)
 	if st == null:
@@ -489,7 +490,7 @@ func _on_sfx_done(p: AudioStreamPlayer) -> void :
 
 
 func music(mname: String) -> void :
-	if mname == _music_name:
+	if no_audio or mname == _music_name:
 		return
 	_music_name = mname
 	if mname == "":
