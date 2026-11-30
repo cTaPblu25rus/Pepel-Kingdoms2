@@ -531,7 +531,7 @@ func _coop_fail(msg: String) -> void :
 
 func _coop_internet() -> void :
 	var v := _panel("Интернет-сервер", 440, 260)
-	var info := UI.label("Введите домен или публичный IPv4 сервера. На стороне хоста указанный UDP-порт должен быть доступен из интернета.", 11)
+	var info := UI.label("Введите ссылку wss:// от хоста или домен/IP и UDP-порт сервера.", 11)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(info)
 	var address := LineEdit.new()
@@ -543,6 +543,8 @@ func _coop_internet() -> void :
 	port.max_value = 65535
 	port.value = int(Game.settings.get("server_port", Net.PORT))
 	port.prefix = "UDP"
+	address.text_changed.connect(func(value: String): port.visible = not "://" in value)
+	port.visible = not "://" in address.text
 	v.add_child(port)
 	_coop_msg = UI.label("", 11)
 	v.add_child(_coop_msg)

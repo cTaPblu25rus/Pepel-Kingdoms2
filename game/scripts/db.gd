@@ -615,6 +615,12 @@ func _init() -> void :
 	RECIPES = RECIPES_BASE.duplicate(true)
 	MOBS = MOBS_BASE.duplicate(true)
 	GenScript.build(ITEMS, RECIPES, MOBS)
+	var scout: Dictionary = MOBS["bandit"].duplicate(true)
+	scout.n = "Пограничный разведчик"
+	scout.look.hat = "helm_nasal"
+	scout.look.cape = "b24839"
+	scout.look.weapon = "spear"
+	MOBS["border_scout"] = scout
 	for spec in [["ash_regent", "Пепельный регент", "b74b36", 750], ["glass_oracle", "Оракул стекла", "51c2c8", 1050]]:
 		var boss: Dictionary = MOBS["witch"].duplicate(true)
 		boss["n"] = spec[1]

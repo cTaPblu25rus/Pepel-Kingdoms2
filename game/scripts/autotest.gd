@@ -1031,7 +1031,7 @@ func _v38() -> void :
 
 func _nethost() -> void :
 	await wait(0.5)
-	var err: String = Net.host()
+	var err: String = Net.host(false, Net.PORT, OS.get_environment("PEPEL_TEST_WS") == "1")
 	_chk(err == "", "host started " + err)
 	var data: = {"name": "Хост", "gender": "m", "prof": "warrior", "seed": 777}
 	data["look"] = main.current._look()
@@ -1104,7 +1104,8 @@ func _netguest() -> void :
 	main.current.autosave()
 	main.show_menu()
 	await wait(0.6)
-	var err: String = Net.join("127.0.0.1")
+	var address := OS.get_environment("PEPEL_TEST_SERVER")
+	var err: String = Net.join("127.0.0.1" if address.is_empty() else address)
 	_chk(err == "", "join started " + err)
 	var t: = 0.0
 	while (Net.world == null or not is_instance_valid(Net.world) or Net.world != main.current) and t < 40.0:
@@ -2036,6 +2037,13 @@ func _frontier() -> void:
 	w = main.current
 	await _skip_cut()
 	close_ui()
+	const Town = preload("res://scripts/living_world.gd")
+	var market_town := {"rx": 0, "ry": 1}
+	var price := Town.price_factor(market_town)
+	Town.traded(market_town, 4)
+	_chk(Town.price_factor(market_town) > price, "buying moves market price")
+	Town.traded(market_town, -4)
+	_chk(is_equal_approx(Town.price_factor(market_town), price), "selling restores price")
 	var key: String = w.kingdom_key_here()
 	Game.P().gold = 100
 	w.hud.open_inventory("hero")
@@ -2073,5 +2081,15 @@ func _frontier() -> void:
 	_chk(recovered.size() > 0 and recovered[0].o == "potion_hp", "recipe survives reload")
 	_chk(Mods.recipe({"id":"bad","output":"missing"}, Db.ITEMS).is_empty(), "invalid mod rejected")
 	_chk(preload("res://scripts/living_world.gd").season(15) == "Лето", "season transition")
+	w.autosave()
+	var saved_gold := int(Game.P().gold)
+	Game.P().gold += 7
+	w.autosave()
+	_chk(int(Game.read_save().player.gold) == saved_gold + 7, "latest save committed")
+	var broken := FileAccess.open(Game.SAVE_PATH, FileAccess.WRITE)
+	broken.store_8(0)
+	broken.close()
+	_chk(Game.load_game() and int(Game.P().gold) == saved_gold, "interrupted write recovers previous hero")
+	_chk(int(Game.state.rift_chapter) == 2, "recovered campaign intact")
 	say("FRONTIER DONE")
 	get_tree().quit()

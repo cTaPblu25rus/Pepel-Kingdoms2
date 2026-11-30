@@ -1,0 +1,179 @@
+name: Build and verify Kingdoms II release candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/1.0']
+    paths:
+      - 'game/**'
+      - '.github/workflows/kingdoms-release.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release signing configuration
+        env:
+          SIGNING_CONFIGURED: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 != '' && secrets.ANDROID_RELEASE_ALIAS != '' && secrets.ANDROID_RELEASE_PASSWORD != '' }}
+        run: echo "Production signing configured=$SIGNING_CONFIGURED" >> "$GITHUB_STEP_SUMMARY"
+      - name: Configure export templates and debug signing
+        shell: bash
+        run: |
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
+          mkdir -p "$HOME/.local/share/godot/export_templates" "$HOME/.config/godot" "$HOME/.android" build
+          if [ ! -d "$HOME/.local/share/godot/export_templates/4.3.stable" ]; then
+            cp -a /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/"
+          fi
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk}}"
+          JAVA="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")}"
+          keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$SDK" "$JAVA" "$HOME/.android/debug.keystore" > "$HOME/.config/godot/editor_settings-4.3.tres"
+      - name: Install Android SDK components
+        shell: bash
+        run: |
+          sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0"
+      - name: Import restored assets and check scripts
+        shell: bash
+        run: |
+          godot --headless --path game --editor --import 2>&1 | tee validation-import.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' validation-import.log; then exit 1; fi
+      - name: Smoke test restored main scene
+        shell: bash
+        run: |
+          timeout 90 godot --headless --path game --quit-after 180 2>&1 | tee validation-run.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' validation-run.log; then exit 1; fi
+      - name: Test frontier campaign and mod persistence
+        shell: bash
+        run: |
+          timeout 140 godot --headless --path game -- --auto-frontier 2>&1 | tee validation-frontier.log
+          grep -F '[TEST] FRONTIER DONE' validation-frontier.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|\[TEST\] FAIL' validation-frontier.log
+      - name: Verify two-player game over WebSocket
+        shell: bash
+        run: |
+          PEPEL_TEST_WS=1 XDG_DATA_HOME=/tmp/host timeout 160 godot --headless --path game -- --auto-nethost > validation-host.log 2>&1 &
+          host_pid=$!
+          trap 'kill "$host_pid" 2>/dev/null || true' EXIT
+          for i in {1..45}; do grep -q 'HOST READY' validation-host.log && break; sleep 1; done
+          grep -q 'HOST READY' validation-host.log
+          PEPEL_TEST_SERVER=ws://127.0.0.1:7777 XDG_DATA_HOME=/tmp/guest timeout 100 godot --headless --path game -- --auto-netguest > validation-guest.log 2>&1
+          wait "$host_pid"
+          grep -q 'GUEST DONE' validation-guest.log
+          grep -q 'HOST DONE' validation-host.log
+          ! grep -E 'SCRIPT ERROR|\[TEST\] FAIL' validation-{host,guest}.log
+      - name: Exercise world and combat
+        shell: bash
+        run: |
+          timeout 160 godot --headless --path game -- --auto-soak 2>&1 | tee validation-soak.log
+          grep -F '[TEST] ALL DONE' validation-soak.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' validation-soak.log
+      - name: Export restored Android APK
+        shell: bash
+        run: |
+          mkdir -p game/build
+          godot --headless --path game --export-debug Android build/PepelKingdoms2-1.0.0-rc1.apk 2>&1 | tee validation-export.log
+          test -s game/build/PepelKingdoms2-1.0.0-rc1.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose game/build/PepelKingdoms2-1.0.0-rc1.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: living-world-validation-logs
+          path: validation-*.log
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PepelKingdoms2-1.0.0-rc1-Android
+          path: game/build/PepelKingdoms2-1.0.0-rc1.apk
+          if-no-files-found: error
+
+      - name: Export Windows preview
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/windows"
+          godot --headless --path game --export-debug Windows "$RUNNER_TEMP/windows/PepelKingdoms2.exe"
+          test -s "$RUNNER_TEMP/windows/PepelKingdoms2.pck"
+          cd "$RUNNER_TEMP/windows"
+          zip "$GITHUB_WORKSPACE/PepelKingdoms2-Windows.zip" PepelKingdoms2.exe PepelKingdoms2.pck
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PepelKingdoms2-Windows
+          path: PepelKingdoms2-Windows.zip
+  windows-test:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PepelKingdoms2-Windows
+      - name: Play campaign using the exported executable
+        shell: pwsh
+        run: |
+          Expand-Archive PepelKingdoms2-Windows.zip -DestinationPath game
+          $log = Join-Path $env:RUNNER_TEMP "frontier.log"
+          $process = Start-Process -PassThru -FilePath game/PepelKingdoms2.exe -ArgumentList "--headless --log-file `"$log`" -- --auto-frontier"
+          if (-not $process.WaitForExit(140000)) { $process.Kill(); throw "Game timeout" }
+          $result = Get-Content $log -Raw
+          Write-Output $result
+          if ($process.ExitCode -ne 0 -or $result -notmatch 'FRONTIER DONE' -or $result -match 'SCRIPT ERROR|\[TEST\] FAIL') { throw "Campaign failed" }
+  android-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PepelKingdoms2-1.0.0-rc1-Android
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb install PepelKingdoms2-1.0.0-rc1.apk
+            adb logcat -c
+            adb shell monkey -p com.pepel.kingdoms2.rc1 1
+            sleep 18
+            adb shell pidof com.pepel.kingdoms2.rc1
+            adb logcat -d > android-start.log
+            grep -F 'Godot Engine' android-start.log
+            if grep -E 'FATAL EXCEPTION|SCRIPT ERROR|Parse Error|Failed to load script' android-start.log; then exit 1; fi
+            adb exec-out screencap -p > android-title.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-device-test
+          path: |
+            android-start.log
+            android-title.png
+  publish-preview:
+    needs: [windows-test, android-test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PepelKingdoms2-1.0.0-rc1-Android
+          path: package
+      - uses: actions/download-artifact@v4
+        with:
+          name: PepelKingdoms2-Windows
+          path: package
+      - name: Publish verified preview for direct download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "rc1-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" package/*.apk package/*.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Пепел и Чары II · Пепельный рубеж 1.0 RC1 · сборка $GITHUB_RUN_NUMBER" \
+            --notes "Тестовая сборка для Android. Подпись APK проверена apksigner."

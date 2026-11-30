@@ -26,6 +26,24 @@ static func profile(town: Dictionary, day: int, seed: int) -> Dictionary:
 static func current(town: Dictionary) -> Dictionary:
 	return profile(town, Game.day(), int(Game.state.get("seed", 0)))
 
+# Markets recover three units of demand per game day.
+static func market(town: Dictionary) -> Dictionary:
+	var key := "%d,%d" % [town.get("rx", 0), town.get("ry", 0)]
+	var markets: Dictionary = Game.state.get("markets", {})
+	var book: Dictionary = markets.get(key, {"day": Game.day(), "demand": 0})
+	var elapsed := maxi(0, Game.day() - int(book.day))
+	book.demand = int(move_toward(float(book.demand), 0.0, elapsed * 3.0))
+	book.day = Game.day()
+	markets[key] = book
+	Game.state["markets"] = markets
+	return book
+
+static func traded(town: Dictionary, amount: int) -> void:
+	if town.is_empty() or Net.guest():
+		return
+	var book := market(town)
+	book.demand = clampi(int(book.demand) + amount, -20, 20)
+
 static func news(town: Dictionary) -> String:
 	var p := current(town)
 	return "%s • %s • Припасы: %d%%" % [p["season"], p["event"], p["supply"]]
@@ -33,7 +51,13 @@ static func news(town: Dictionary) -> String:
 static func price_factor(town: Dictionary) -> float:
 	if town.is_empty():
 		return 1.0
-	return float(current(town)["price"])
+	var modifier := 0.0
+	if not Net.guest():
+		modifier = market(town).demand * 0.012
+		var front: Dictionary = Game.state.get("frontiers", {}).get(town.get("kkey", ""), {})
+		if not front.is_empty():
+			modifier += -0.08 if front.truce or front.victory else 0.12
+	return clampf(float(current(town)["price"]) + modifier, 0.65, 1.65)
 
 static func remember(npc_id: String) -> void:
 	if Net.guest() or npc_id.is_empty():

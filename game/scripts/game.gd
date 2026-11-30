@@ -276,22 +276,49 @@ func save_game() -> void :
 	if Net.guest():
 		_save_guest()
 		return
-	var f: = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f == null:
-		return
-	f.store_var(state)
-	f.close()
+	_write_save(state)
 
+
+func _write_save(snapshot: Dictionary) -> void:
+	var temp := SAVE_PATH + ".tmp"
+	var file := FileAccess.open(temp, FileAccess.WRITE)
+	if file == null:
+		push_warning("Не удалось открыть временное сохранение.")
+		return
+	file.store_var(snapshot)
+	file.flush()
+	var ok := file.get_error() == OK
+	file.close()
+	if not ok:
+		push_warning("Не удалось записать сохранение.")
+		return
+	var current := ProjectSettings.globalize_path(SAVE_PATH)
+	var backup := current + ".bak"
+	if FileAccess.file_exists(current) and not _read_snapshot(current).is_empty():
+		if DirAccess.rename_absolute(current, backup) != OK:
+			push_warning("Не удалось обновить резервное сохранение.")
+			return
+	if DirAccess.rename_absolute(ProjectSettings.globalize_path(temp), current) != OK:
+		push_warning("Не удалось завершить сохранение.")
+
+
+func _read_snapshot(path: String) -> Dictionary:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null or file.get_length() < 4:
+		return {}
+	var length := file.get_32()
+	if length != file.get_length() - 4:
+		return {}
+	file.seek(0)
+	var snapshot = file.get_var(false)
+	if snapshot is Dictionary and snapshot.get("version") == 2 and snapshot.get("player") is Dictionary:
+		return snapshot
+	return {}
 
 
 func read_save() -> Dictionary:
-	var f: = FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if f == null:
-		return {}
-	var s = f.get_var()
-	f.close()
-	return s if s is Dictionary else {}
-
+	var snapshot := _read_snapshot(SAVE_PATH)
+	return _read_snapshot(SAVE_PATH + ".bak") if snapshot.is_empty() else snapshot
 
 
 func _save_guest() -> void :
@@ -306,24 +333,16 @@ func _save_guest() -> void :
 	for k in ["skills", "upg", "buffs", "stats", "flags"]:
 		if state.has(k):
 			own[k] = state[k]
-	var f: = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f == null:
-		return
-	f.store_var(own)
-	f.close()
+	_write_save(own)
 
 
 func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+	return FileAccess.file_exists(SAVE_PATH) or FileAccess.file_exists(SAVE_PATH + ".bak")
 
 
 func load_game() -> bool:
-	var f: = FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if f == null:
-		return false
-	var s = f.get_var()
-	f.close()
-	if s is Dictionary and int(s.get("version", 0)) == 2:
+	var s := read_save()
+	if not s.is_empty():
 		new_state({})
 		for k in s.keys():
 			state[k] = s[k]
@@ -346,8 +365,10 @@ func _fix_romance() -> void :
 
 
 func delete_save() -> void :
-	if has_save():
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	for suffix in ["", ".bak", ".tmp"]:
+		var path := ProjectSettings.globalize_path(SAVE_PATH + suffix)
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
 
 
 func _load_settings() -> void :

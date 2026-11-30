@@ -96,3 +96,32 @@ static func defeated(world, kind: String) -> void:
 	Game.P().gold += 50 * (chapter + 1)
 	world.hud.banner("Разлом запечатан", "Вернитесь в пограничный совет")
 	world.autosave()
+
+static func field_patrol(world, pos: Vector2) -> bool:
+	var key: String = world.kingdom_key_here()
+	var fronts: Dictionary = Game.state.get("frontiers", {})
+	if not fronts.has(key):
+		return false
+	var f := campaign(key)
+	if f.truce or f.victory or f.enemy <= 0 or f.get("patrol_day", 0) == Game.day():
+		return false
+	var positions: Array[Vector2] = []
+	for offset in [Vector2.ZERO, Vector2(32, 0), Vector2(0, 32)]:
+		var spot: Vector2 = pos + offset
+		if world.tile_code(floori(spot.x / 32), floori(spot.y / 32)) != world.gen.WATER and not world.safe_at(spot):
+			positions.append(spot)
+	if positions.is_empty():
+		return false
+	f.patrol_day = Game.day()
+	for i in mini(int(f.enemy), positions.size()):
+		world.spawn_mob("border_scout", positions[i], "patrol:" + key, 1.0)
+	world.hud.toast("Дозор противника вышел на тракт.", Color("#ffcf85"))
+	return true
+
+static func patrol_loss(tag: String) -> void:
+	if not tag.begins_with("patrol:"):
+		return
+	var f := campaign(tag.trim_prefix("patrol:"))
+	if not f.truce:
+		f.enemy = maxi(0, int(f.enemy) - 1)
+		f.victory = f.enemy == 0

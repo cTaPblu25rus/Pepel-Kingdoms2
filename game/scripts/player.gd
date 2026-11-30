@@ -17,6 +17,9 @@ var invuln: = 0.0
 var dead: = false
 var knock: = Vector2.ZERO
 var action_cd: = 0.0
+var swing_time := 0.0
+var swing_dir := Vector2.RIGHT
+var heavy_swing := false
 var combo_left := 0.0
 var combo_hits := 0
 var cur_weapon_look: = "?"
@@ -63,6 +66,15 @@ func _ready() -> void :
 func _draw() -> void :
 	draw_set_transform(Vector2(0, -1), 0.0, Vector2(1.0, 0.45))
 	draw_circle(Vector2.ZERO, 11.0, Color(0, 0, 0, 0.3))
+
+
+	if swing_time > 0.0:
+		draw_set_transform(Vector2(0, -22), 0.0, Vector2(1, 0.72))
+		var progress := 1.0 - swing_time / 0.22
+		var end := swing_dir.angle() - 1.2 + progress * 2.4
+		var tint := Color("#ffc66b") if heavy_swing else Color("#dcf3fa")
+		tint.a = sin(progress * PI)
+		draw_arc(Vector2.ZERO, 44 if heavy_swing else 34, end - 0.95, end, 12, tint, 3.5 if heavy_swing else 2.0)
 
 
 func P() -> Dictionary:
@@ -139,6 +151,9 @@ func _physics_process(delta: float) -> void :
 	var P: Dictionary = P()
 	warn_t -= delta
 	action_cd -= delta
+	if swing_time > 0:
+		swing_time = maxf(0.0, swing_time - delta)
+		queue_redraw()
 	combo_left = maxf(0, combo_left - delta)
 	invuln -= delta
 	_survival(delta, P)
@@ -346,7 +361,10 @@ func _attack(it: Dictionary) -> void :
 			var dmg: = float(it.get("dmg", 5)) * power_mul()
 			combo_hits = combo_hits + 1 if combo_left > 0.0 else 1
 			combo_left = action_cd + 0.48
-			if combo_hits == 3:
+			swing_time = 0.22
+			swing_dir = facing
+			heavy_swing = combo_hits == 3
+			if heavy_swing:
 				combo_hits = 0
 				combo_left = 0.0
 				dmg *= 1.6

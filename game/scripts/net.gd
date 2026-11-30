@@ -77,10 +77,18 @@ func local_ips() -> Array:
 
 
 
-func host(as_dedicated: bool = false, port: int = PORT) -> String:
+func host(as_dedicated: bool = false, port: int = PORT, websocket: bool = false) -> String:
 	stop()
-	var p: = ENetMultiplayerPeer.new()
-	var err: = p.create_server(port, MAX_PLAYERS - 1)
+	var p: MultiplayerPeer
+	var err: Error
+	if websocket:
+		var ws := WebSocketMultiplayerPeer.new()
+		err = ws.create_server(port)
+		p = ws
+	else:
+		var udp := ENetMultiplayerPeer.new()
+		err = udp.create_server(port, MAX_PLAYERS - 1)
+		p = udp
 	if err != OK:
 		return "Не удалось открыть игру (порт %d занят?)" % port
 	multiplayer.multiplayer_peer = p
@@ -103,8 +111,17 @@ func join(addr: String, port: int = PORT) -> String:
 	my_save = Game.read_save()
 	if my_save.is_empty():
 		return "Не удалось прочитать ваше сохранение."
-	var p: = ENetMultiplayerPeer.new()
-	var err: = p.create_client(addr.strip_edges(), port)
+	var server := addr.strip_edges()
+	var p: MultiplayerPeer
+	var err: Error
+	if server.begins_with("wss://") or server.begins_with("ws://"):
+		var ws := WebSocketMultiplayerPeer.new()
+		err = ws.create_client(server)
+		p = ws
+	else:
+		var udp := ENetMultiplayerPeer.new()
+		err = udp.create_client(server, port)
+		p = udp
 	if err != OK:
 		return "Неверный адрес: %s" % addr
 	multiplayer.multiplayer_peer = p
@@ -220,6 +237,8 @@ func hello(proto: int, info: Dictionary) -> void :
 	if not is_host:
 		return
 	var id: = multiplayer.get_remote_sender_id()
+	if peers.has(id) or info.size() > 8 or not info.get("look", {}) is Dictionary:
+		return
 	if proto != PROTO:
 		rpc_id(id, "refused", "Разные версии игры. Обновите игру у всех игроков.")
 		return
@@ -266,6 +285,10 @@ func refused(msg: String) -> void :
 
 @rpc("authority", "reliable")
 func welcome(bytes: PackedByteArray, raw_size: int) -> void :
+	if raw_size <= 0 or raw_size > 32 * 1024 * 1024:
+		stop()
+		join_failed.emit("Размер данных мира вне допустимого диапазона.")
+		return
 	var snap = bytes_to_var(bytes.decompress(raw_size, FileAccess.COMPRESSION_ZSTD))
 	if not snap is Dictionary:
 		join_failed.emit("Ошибка данных мира.")
@@ -386,6 +409,8 @@ func _send_me() -> void :
 
 @rpc("any_peer", "unreliable_ordered")
 func pstate(s: Array) -> void :
+	if s.size() != 11:
+		return
 	var id: = multiplayer.get_remote_sender_id()
 	var a = avatars.get(id, null)
 	if a != null and is_instance_valid(a):
@@ -547,6 +572,8 @@ func mob_hit(net_id: int, d: float, src: Vector2) -> void :
 	if not is_host or world == null:
 		return
 	var id: = multiplayer.get_remote_sender_id()
+	if not peers.has(id) or not is_finite(d) or d <= 0 or not src.is_finite():
+		return
 	for m in world.mobs():
 		if m.net_id == net_id and not m.dead:
 			m.set_meta("net_killer", id)
@@ -629,7 +656,7 @@ func on_rm_natural(ck: String, idx: String) -> void :
 
 @rpc("any_peer", "reliable")
 func w_place(x: int, y: int, oid: String, d: Dictionary, r: int) -> void :
-	if world == null:
+	if world == null or not peers.has(multiplayer.get_remote_sender_id()):
 		return
 	_applying = true
 	world.place_remote(Vector2i(x, y), oid, d, r)
@@ -638,7 +665,7 @@ func w_place(x: int, y: int, oid: String, d: Dictionary, r: int) -> void :
 
 @rpc("any_peer", "reliable")
 func w_unplace(x: int, y: int, oid: String) -> void :
-	if world == null:
+	if world == null or not peers.has(multiplayer.get_remote_sender_id()):
 		return
 	_applying = true
 	world.unplace_remote(Vector2i(x, y), oid)
@@ -647,7 +674,10 @@ func w_unplace(x: int, y: int, oid: String) -> void :
 
 @rpc("any_peer", "reliable")
 func w_rmnat(ck: String, idx: String) -> void :
-	if world == null:
+	var xy := ck.split(",")
+	if xy.size() != 2 or not xy[0].is_valid_int() or not xy[1].is_valid_int():
+		return
+	if world == null or not peers.has(multiplayer.get_remote_sender_id()):
 		return
 	_applying = true
 	world.rm_natural_remote(ck, idx)

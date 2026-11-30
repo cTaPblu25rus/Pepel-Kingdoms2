@@ -41,7 +41,7 @@ func _run_server() -> void :
 		Game.new_state({"name": "Сервер", "gender": "m", "prof": "warrior", "seed": sd})
 		Game.set_flag("intro")
 		Game.save_game()
-	var err: = Net.host(true, port)
+	var err: = Net.host(true, port, "--websocket" in OS.get_cmdline_user_args())
 	if err != "":
 		printerr(err)
 		get_tree().quit(1)

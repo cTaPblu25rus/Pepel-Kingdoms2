@@ -57,6 +57,9 @@ var adv
 var visual_director
 var foliage_material: ShaderMaterial
 var foliage_quality := -1
+var season_index := -1
+const LAND_COLORS := [Color("#deffee"), Color.WHITE, Color("#ffcb97"), Color("#c1d9fa")]
+const LEAF_COLORS := [Color("#d1ffbc"), Color.WHITE, Color("#ffae6e"), Color("#a9cccf")]
 
 
 func _ready() -> void :
@@ -156,6 +159,12 @@ func _process(delta: float) -> void :
 	tick_t -= delta
 	if tick_t <= 0.0:
 		tick_t = 0.5
+		var season := posmod(floori((Game.day() - 1) / 14.0), 4)
+		if season != season_index:
+			season_index = season
+			ground.modulate = LAND_COLORS[season]
+			for sprite in get_tree().get_nodes_in_group("foliage_visual"):
+				sprite.self_modulate = LEAF_COLORS[season]
 		if mode == "house" and house_node != null and player.position.y > house_node.position.y + int(house_data.get("h", 7)) * TS + 8:
 			exit_house()
 		if mode == "house" and Net.is_host and not Net.peers.is_empty():
@@ -338,8 +347,7 @@ func _update_chunks(sync: bool) -> void :
 					var d: Dictionary = gen.gen_chunk(cx, cy)
 					_finish_chunk(c, d)
 				else:
-					pending[c] = true
-					WorkerThreadPool.add_task(_gen_task.bind(c))
+					pending[c] = WorkerThreadPool.add_task(_gen_task.bind(c))
 	for c in chunks.keys():
 		if not need.has(c):
 			var cd: Dictionary = chunks[c]
@@ -368,6 +376,7 @@ func _collect_results() -> void :
 		take.append(results.pop_front())
 	res_mutex.unlock()
 	for r in take:
+		WorkerThreadPool.wait_for_task_completion(pending[r[0]])
 		pending.erase(r[0])
 		if mode == "over" or (mode == "house" and Net.is_host):
 			_finish_chunk(r[0], r[1])
@@ -474,6 +483,8 @@ func _make_obj(parent: Node, o: Dictionary, c: Vector2i) -> Node2D:
 	if kind in ["tree", "bush"]:
 		var sprite: Sprite2D = n.get_node("S")
 		sprite.add_to_group("foliage_visual")
+		if season_index >= 0:
+			sprite.self_modulate = LEAF_COLORS[season_index]
 		if Game.graphics_quality() >= 2:
 			sprite.material = foliage_material
 	match kind:
@@ -1624,7 +1635,7 @@ func _spawning(delta: float) -> void :
 			if m.position.distance_to(ap) <= 1300.0:
 				far = false
 				break
-		if far and m.tag == "wild":
+		if far and (m.tag == "wild" or m.tag.begins_with("patrol:")):
 			m.queue_free()
 			continue
 		if m.position.distance_to(p) > 1300.0:
@@ -1643,6 +1654,8 @@ func _spawning(delta: float) -> void :
 	if not gen.town_for_tile(floori(p.x / TS), floori(p.y / TS), 2).is_empty() and not night:
 		return
 	var b: String = gen.biome(tx, ty)
+	if not Net.guest() and hostile <= 4 and preload("res://scripts/frontier.gd").field_patrol(self, sp):
+		return
 	var cap_h: = 14 if night else 8
 	if b == "cursed":
 		cap_h += 6
@@ -1723,6 +1736,7 @@ func count_tag(tag: String) -> int:
 
 func on_mob_killed(m) -> void :
 	preload("res://scripts/frontier.gd").defeated(self, m.kind)
+	preload("res://scripts/frontier.gd").patrol_loss(m.tag)
 	Net.mob_died(m)
 	if Net.reward_killer(m):
 		return
@@ -2580,3 +2594,8 @@ func _notification(what: int) -> void :
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
 		if player != null:
 			autosave()
+
+func _exit_tree() -> void:
+	for task_id in pending.values():
+		WorkerThreadPool.wait_for_task_completion(task_id)
+	pending.clear()

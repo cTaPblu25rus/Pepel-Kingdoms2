@@ -119,6 +119,7 @@ class Joy extends Node2D:
 
 
 class Bars extends Control:
+	var frame := UI.box(Color("#192c37e8"), Color("#c4975e"), 4, 2, 4)
 	var hud
 
 	func _bar(pos: Vector2, w: float, h: float, r: float, col: Color, txt: String) -> void :
@@ -136,7 +137,7 @@ class Bars extends Control:
 	func _draw() -> void :
 		var P: Dictionary = Game.P()
 		var f: Font = Game.font
-		draw_style_box(UI.box(Color(0.07, 0.04, 0.1, 0.7), Color(0.5, 0.38, 0.7, 0.8), 8, 2, 4), Rect2(4, 4, 190, 58))
+		draw_style_box(frame, Rect2(4, 4, 190, 58))
 		draw_texture_rect(hud.prof_icon, Rect2(9, 9, 30, 30), false)
 		draw_string_outline(f, Vector2(8, 54), "Ур.%d" % int(P["level"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color.BLACK)
 		draw_string(f, Vector2(8, 54), "Ур.%d" % int(P["level"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UI.GOLD)
@@ -155,6 +156,8 @@ class Bars extends Control:
 		draw_string_outline(f, Vector2(vs.x - 210, 16), icon + " " + ct, HORIZONTAL_ALIGNMENT_RIGHT, 100, 10, 3, Color.BLACK)
 		draw_string(f, Vector2(vs.x - 210, 16), icon + " " + ct, HORIZONTAL_ALIGNMENT_RIGHT, 100, 10, Color(1, 0.95, 0.8))
 
+
+var bars_elapsed := 0.0
 
 class Reticle extends Node2D:
 	var t: = 0.0
@@ -420,7 +423,10 @@ func _process(_delta: float) -> void :
 	var p = world.player
 	if p == null:
 		return
-	bars.queue_redraw()
+	bars_elapsed += _delta
+	if bars_elapsed >= 0.1:
+		bars_elapsed = 0.0
+		bars.queue_redraw()
 	var P: Dictionary = Game.P()
 	if dev != null:
 		dev.tick()
@@ -1448,6 +1454,7 @@ func open_trade(npc) -> void :
 				toast("Инвентарь полон!", Color(1, 0.5, 0.5))
 				return
 			Game.P()["gold"] = int(Game.P()["gold"]) - price
+			preload("res://scripts/living_world.gd").traded(npc.town, 1)
 			Game.sfx("coin.ogg", -6)
 			world.quests.on_item()
 			open_trade(npc), Vector2(0, 28), 10)
@@ -1469,6 +1476,7 @@ func open_trade(npc) -> void :
 		var b2: = UI.button("%s ×%d — %d" % [Db.iname(id2), Game.count_item(id2), sp], Db.icon(id2), func():
 			if Game.remove_item(id2, 1):
 				Game.P()["gold"] = int(Game.P()["gold"]) + sp
+				preload("res://scripts/living_world.gd").traded(npc.town, -1)
 				Game.sfx("coin.ogg", -6)
 				open_trade(npc), Vector2(0, 28), 10)
 		b2.alignment = HORIZONTAL_ALIGNMENT_LEFT
