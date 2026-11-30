@@ -1,0 +1,1866 @@
+diff --git a/assets/chronicle/citadel.svg b/assets/chronicle/citadel.svg
+new file mode 100644
+index 0000000..9e7a4a2
+--- /dev/null
++++ b/assets/chronicle/citadel.svg
+@@ -0,0 +1,901 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="768" height="400" viewBox="0 0 768 400">
++<defs><linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#192347"/><stop offset=".42" stop-color="#a25167"/><stop offset=".67" stop-color="#ffac74"/><stop offset="1" stop-color="#68628c"/></linearGradient></defs>
++<rect x="0" y="0" width="768" height="400" fill="url(#sky)"/>
++<rect x="625" y="131" width="1" height="1" fill="#efc19c"/>
++<rect x="326" y="30" width="1" height="1" fill="#efc19c"/>
++<rect x="186" y="55" width="1" height="1" fill="#efc19c"/>
++<rect x="122" y="113" width="1" height="1" fill="#efc19c"/>
++<rect x="536" y="71" width="1" height="1" fill="#efc19c"/>
++<rect x="174" y="80" width="1" height="1" fill="#efc19c"/>
++<rect x="514" y="159" width="1" height="1" fill="#efc19c"/>
++<rect x="705" y="131" width="1" height="1" fill="#efc19c"/>
++<rect x="130" y="58" width="1" height="1" fill="#efc19c"/>
++<rect x="159" y="152" width="1" height="1" fill="#efc19c"/>
++<rect x="240" y="68" width="1" height="1" fill="#efc19c"/>
++<rect x="679" y="111" width="1" height="1" fill="#efc19c"/>
++<rect x="564" y="51" width="2" height="1" fill="#efc19c"/>
++<rect x="163" y="145" width="1" height="1" fill="#efc19c"/>
++<rect x="753" y="55" width="2" height="1" fill="#efc19c"/>
++<rect x="341" y="10" width="1" height="1" fill="#efc19c"/>
++<rect x="18" y="27" width="1" height="1" fill="#efc19c"/>
++<rect x="709" y="145" width="1" height="1" fill="#efc19c"/>
++<rect x="734" y="101" width="1" height="1" fill="#efc19c"/>
++<rect x="714" y="43" width="2" height="1" fill="#efc19c"/>
++<rect x="178" y="110" width="1" height="1" fill="#efc19c"/>
++<rect x="474" y="97" width="2" height="1" fill="#efc19c"/>
++<rect x="104" y="58" width="1" height="1" fill="#efc19c"/>
++<rect x="56" y="112" width="1" height="1" fill="#efc19c"/>
++<rect x="129" y="120" width="1" height="1" fill="#efc19c"/>
++<rect x="193" y="78" width="2" height="1" fill="#efc19c"/>
++<rect x="20" y="73" width="2" height="1" fill="#efc19c"/>
++<rect x="712" y="141" width="1" height="1" fill="#efc19c"/>
++<rect x="522" y="76" width="1" height="1" fill="#efc19c"/>
++<rect x="181" y="95" width="1" height="1" fill="#efc19c"/>
++<rect x="202" y="145" width="1" height="1" fill="#efc19c"/>
++<rect x="662" y="136" width="1" height="1" fill="#efc19c"/>
++<rect x="422" y="58" width="2" height="1" fill="#efc19c"/>
++<rect x="750" y="82" width="1" height="1" fill="#efc19c"/>
++<rect x="763" y="31" width="2" height="1" fill="#efc19c"/>
++<rect x="495" y="54" width="1" height="1" fill="#efc19c"/>
++<rect x="624" y="76" width="1" height="1" fill="#efc19c"/>
++<rect x="556" y="35" width="1" height="1" fill="#efc19c"/>
++<rect x="712" y="143" width="2" height="1" fill="#efc19c"/>
++<rect x="493" y="22" width="1" height="1" fill="#efc19c"/>
++<rect x="490" y="21" width="1" height="1" fill="#efc19c"/>
++<rect x="699" y="9" width="2" height="1" fill="#efc19c"/>
++<rect x="718" y="48" width="1" height="1" fill="#efc19c"/>
++<rect x="672" y="107" width="1" height="1" fill="#efc19c"/>
++<rect x="513" y="33" width="2" height="1" fill="#efc19c"/>
++<rect x="455" y="37" width="2" height="1" fill="#efc19c"/>
++<rect x="301" y="133" width="1" height="1" fill="#efc19c"/>
++<rect x="472" y="143" width="2" height="1" fill="#efc19c"/>
++<rect x="433" y="49" width="2" height="1" fill="#efc19c"/>
++<rect x="621" y="45" width="1" height="1" fill="#efc19c"/>
++<rect x="293" y="40" width="1" height="1" fill="#efc19c"/>
++<rect x="756" y="98" width="2" height="1" fill="#efc19c"/>
++<rect x="609" y="77" width="1" height="1" fill="#efc19c"/>
++<rect x="274" y="39" width="2" height="1" fill="#efc19c"/>
++<rect x="612" y="98" width="1" height="1" fill="#efc19c"/>
++<rect x="489" y="25" width="2" height="1" fill="#efc19c"/>
++<rect x="252" y="4" width="2" height="1" fill="#efc19c"/>
++<rect x="350" y="39" width="1" height="1" fill="#efc19c"/>
++<rect x="33" y="33" width="1" height="1" fill="#efc19c"/>
++<rect x="422" y="158" width="1" height="1" fill="#efc19c"/>
++<rect x="83" y="116" width="1" height="1" fill="#efc19c"/>
++<rect x="423" y="39" width="1" height="1" fill="#efc19c"/>
++<rect x="172" y="63" width="1" height="1" fill="#efc19c"/>
++<rect x="684" y="97" width="1" height="1" fill="#efc19c"/>
++<rect x="688" y="142" width="1" height="1" fill="#efc19c"/>
++<rect x="581" y="72" width="1" height="1" fill="#efc19c"/>
++<rect x="380" y="135" width="1" height="1" fill="#efc19c"/>
++<rect x="621" y="91" width="1" height="1" fill="#efc19c"/>
++<rect x="90" y="46" width="1" height="1" fill="#efc19c"/>
++<rect x="558" y="125" width="2" height="1" fill="#efc19c"/>
++<rect x="210" y="61" width="1" height="1" fill="#efc19c"/>
++<rect x="69" y="52" width="1" height="1" fill="#efc19c"/>
++<rect x="29" y="13" width="2" height="1" fill="#efc19c"/>
++<rect x="555" y="153" width="1" height="1" fill="#efc19c"/>
++<rect x="467" y="104" width="1" height="1" fill="#efc19c"/>
++<rect x="507" y="67" width="1" height="1" fill="#efc19c"/>
++<rect x="637" y="103" width="1" height="1" fill="#efc19c"/>
++<rect x="573" y="48" width="1" height="1" fill="#efc19c"/>
++<rect x="732" y="96" width="2" height="1" fill="#efc19c"/>
++<rect x="98" y="4" width="2" height="1" fill="#efc19c"/>
++<rect x="82" y="90" width="1" height="1" fill="#efc19c"/>
++<rect x="670" y="123" width="1" height="1" fill="#efc19c"/>
++<rect x="271" y="108" width="1" height="1" fill="#efc19c"/>
++<rect x="664" y="24" width="1" height="1" fill="#efc19c"/>
++<rect x="510" y="157" width="1" height="1" fill="#efc19c"/>
++<rect x="621" y="62" width="1" height="1" fill="#efc19c"/>
++<rect x="370" y="144" width="1" height="1" fill="#efc19c"/>
++<rect x="108" y="55" width="1" height="1" fill="#efc19c"/>
++<rect x="329" y="1" width="1" height="1" fill="#efc19c"/>
++<rect x="717" y="55" width="1" height="1" fill="#efc19c"/>
++<rect x="521" y="13" width="2" height="1" fill="#efc19c"/>
++<rect x="447" y="101" width="2" height="1" fill="#efc19c"/>
++<rect x="545" y="111" width="2" height="1" fill="#efc19c"/>
++<rect x="62" y="88" width="1" height="1" fill="#efc19c"/>
++<rect x="613" y="2" width="1" height="1" fill="#efc19c"/>
++<rect x="572" y="29" width="1" height="1" fill="#efc19c"/>
++<rect x="109" y="62" width="2" height="1" fill="#efc19c"/>
++<rect x="122" y="84" width="2" height="1" fill="#efc19c"/>
++<rect x="196" y="59" width="1" height="1" fill="#efc19c"/>
++<rect x="407" y="102" width="1" height="1" fill="#efc19c"/>
++<rect x="218" y="142" width="1" height="1" fill="#efc19c"/>
++<rect x="423" y="79" width="1" height="1" fill="#efc19c"/>
++<rect x="316" y="110" width="1" height="1" fill="#efc19c"/>
++<rect x="510" y="111" width="1" height="1" fill="#efc19c"/>
++<rect x="709" y="47" width="2" height="1" fill="#efc19c"/>
++<rect x="471" y="37" width="1" height="1" fill="#efc19c"/>
++<rect x="175" y="2" width="1" height="1" fill="#efc19c"/>
++<rect x="274" y="103" width="2" height="1" fill="#efc19c"/>
++<rect x="377" y="84" width="1" height="1" fill="#efc19c"/>
++<rect x="586" y="136" width="2" height="1" fill="#efc19c"/>
++<rect x="550" y="93" width="2" height="1" fill="#efc19c"/>
++<rect x="459" y="74" width="1" height="1" fill="#efc19c"/>
++<rect x="95" y="144" width="1" height="1" fill="#efc19c"/>
++<rect x="541" y="80" width="1" height="1" fill="#efc19c"/>
++<rect x="706" y="78" width="1" height="1" fill="#efc19c"/>
++<rect x="221" y="149" width="1" height="1" fill="#efc19c"/>
++<rect x="552" y="153" width="2" height="1" fill="#efc19c"/>
++<rect x="724" y="31" width="1" height="1" fill="#efc19c"/>
++<rect x="175" y="7" width="2" height="1" fill="#efc19c"/>
++<rect x="542" y="111" width="1" height="1" fill="#efc19c"/>
++<rect x="210" y="6" width="1" height="1" fill="#efc19c"/>
++<rect x="390" y="36" width="1" height="1" fill="#efc19c"/>
++<rect x="655" y="106" width="1" height="1" fill="#efc19c"/>
++<rect x="706" y="138" width="2" height="1" fill="#efc19c"/>
++<rect x="468" y="52" width="2" height="1" fill="#efc19c"/>
++<circle cx="554" cy="145" r="51" fill="#ffce98"/><circle cx="563" cy="136" r="45" fill="#d88172"/>
++<rect x="592" y="125" width="47" height="3" fill="#be7982"/>
++<rect x="555" y="62" width="38" height="2" fill="#be7982"/>
++<rect x="506" y="182" width="24" height="2" fill="#be7982"/>
++<rect x="358" y="142" width="90" height="3" fill="#be7982"/>
++<rect x="150" y="149" width="17" height="2" fill="#be7982"/>
++<rect x="194" y="167" width="33" height="3" fill="#be7982"/>
++<rect x="723" y="103" width="68" height="3" fill="#be7982"/>
++<rect x="200" y="109" width="19" height="3" fill="#be7982"/>
++<rect x="196" y="71" width="53" height="3" fill="#be7982"/>
++<rect x="167" y="174" width="29" height="3" fill="#be7982"/>
++<rect x="109" y="127" width="23" height="3" fill="#be7982"/>
++<rect x="379" y="158" width="48" height="3" fill="#be7982"/>
++<rect x="398" y="73" width="72" height="2" fill="#be7982"/>
++<rect x="222" y="92" width="54" height="1" fill="#be7982"/>
++<rect x="682" y="132" width="93" height="1" fill="#be7982"/>
++<rect x="482" y="103" width="16" height="3" fill="#be7982"/>
++<rect x="147" y="183" width="94" height="1" fill="#be7982"/>
++<rect x="216" y="117" width="87" height="3" fill="#be7982"/>
++<rect x="557" y="179" width="92" height="1" fill="#be7982"/>
++<rect x="414" y="99" width="70" height="1" fill="#be7982"/>
++<rect x="104" y="135" width="34" height="1" fill="#be7982"/>
++<rect x="237" y="67" width="69" height="3" fill="#be7982"/>
++<rect x="342" y="194" width="78" height="2" fill="#be7982"/>
++<rect x="208" y="83" width="40" height="3" fill="#be7982"/>
++<rect x="104" y="193" width="18" height="3" fill="#be7982"/>
++<rect x="232" y="82" width="78" height="2" fill="#be7982"/>
++<rect x="11" y="167" width="15" height="2" fill="#be7982"/>
++<polygon points="-8,199 0,205 8,202 16,194 24,189 32,184 40,176 48,176 56,168 64,171 72,167 80,172 88,173 96,181 104,189 112,190 120,201 128,204 136,203 144,190 152,185 160,184 168,179 176,172 184,172 192,169 200,173 208,175 216,175 224,178 232,185 240,188 248,200 256,208 264,201 272,194 280,189 288,186 296,181 304,170 312,174 320,174 328,167 336,176 344,173 352,183 360,183 368,187 376,199 384,205 392,200 400,196 408,185 416,181 424,177 432,174 440,168 448,167 456,168 464,172 472,178 480,177 488,182 496,190 504,194 512,203 520,205 528,195 536,191 544,181 552,175 560,171 568,174 576,173 584,169 592,170 600,173 608,179 616,182 624,193 632,197 640,201 648,205 656,195 664,190 672,187 680,175 688,172 696,168 704,174 712,174 720,171 728,174 736,178 744,186 752,192 760,196 768,202 776,202 784,198 790,400 -8,400" fill="#8a6c89"/>
++<polygon points="-8,224 0,229 8,227 16,221 24,223 32,220 40,215 48,206 56,207 64,205 72,207 80,204 88,200 96,203 104,202 112,205 120,211 128,211 136,212 144,219 152,222 160,222 168,233 176,233 184,223 192,222 200,220 208,212 216,214 224,210 232,204 240,208 248,200 256,204 264,202 272,201 280,202 288,210 296,206 304,210 312,212 320,221 328,219 336,228 344,229 352,226 360,223 368,218 376,214 384,211 392,210 400,211 408,204 416,207 424,200 432,204 440,202 448,203 456,202 464,206 472,214 480,215 488,219 496,217 504,221 512,231 520,234 528,224 536,224 544,215 552,214 560,212 568,209 576,203 584,203 592,203 600,202 608,204 616,201 624,205 632,203 640,207 648,215 656,218 664,217 672,224 680,229 688,228 696,231 704,227 712,225 720,219 728,215 736,207 744,206 752,204 760,206 768,205 776,202 784,204 790,400 -8,400" fill="#615d7a"/>
++<polygon points="-8,251 0,255 8,251 16,249 24,246 32,240 40,235 48,240 56,235 64,231 72,234 80,234 88,226 96,230 104,228 112,227 120,233 128,234 136,229 144,232 152,237 160,236 168,235 176,240 184,244 192,249 200,252 208,251 216,251 224,248 232,246 240,241 248,235 256,237 264,237 272,231 280,232 288,234 296,229 304,232 312,231 320,230 328,232 336,227 344,228 352,237 360,233 368,239 376,239 384,244 392,241 400,247 408,245 416,250 424,245 432,246 440,242 448,243 456,237 464,236 472,236 480,229 488,229 496,234 504,232 512,231 520,232 528,230 536,228 544,232 552,229 560,231 568,231 576,236 584,236 592,242 600,246 608,244 616,251 624,250 632,244 640,249 648,241 656,243 664,239 672,236 680,234 688,236 696,231 704,229 712,229 720,230 728,228 736,231 744,232 752,229 760,232 768,236 776,232 784,240 790,400 -8,400" fill="#394963"/>
++<rect x="0" y="256" width="768" height="144" fill="#58657b"/>
++<rect x="705" y="368" width="15" height="1" fill="#bd9291"/>
++<rect x="233" y="348" width="7" height="1" fill="#827888"/>
++<rect x="346" y="285" width="20" height="1" fill="#827888"/>
++<rect x="236" y="279" width="11" height="1" fill="#827888"/>
++<rect x="545" y="317" width="10" height="1" fill="#bd9291"/>
++<rect x="743" y="322" width="18" height="1" fill="#bd9291"/>
++<rect x="684" y="309" width="18" height="1" fill="#bd9291"/>
++<rect x="614" y="280" width="21" height="1" fill="#bd9291"/>
++<rect x="567" y="308" width="15" height="1" fill="#bd9291"/>
++<rect x="43" y="345" width="19" height="1" fill="#827888"/>
++<rect x="568" y="346" width="15" height="1" fill="#bd9291"/>
++<rect x="577" y="346" width="13" height="1" fill="#bd9291"/>
++<rect x="295" y="265" width="9" height="1" fill="#827888"/>
++<rect x="483" y="322" width="17" height="1" fill="#bd9291"/>
++<rect x="316" y="340" width="12" height="1" fill="#827888"/>
++<rect x="308" y="332" width="20" height="1" fill="#827888"/>
++<rect x="96" y="292" width="6" height="1" fill="#827888"/>
++<rect x="73" y="274" width="3" height="1" fill="#827888"/>
++<rect x="460" y="322" width="7" height="1" fill="#bd9291"/>
++<rect x="453" y="360" width="15" height="1" fill="#bd9291"/>
++<rect x="264" y="382" width="10" height="1" fill="#827888"/>
++<rect x="380" y="370" width="19" height="1" fill="#827888"/>
++<rect x="242" y="323" width="20" height="1" fill="#827888"/>
++<rect x="723" y="363" width="5" height="1" fill="#bd9291"/>
++<rect x="255" y="308" width="8" height="1" fill="#827888"/>
++<rect x="448" y="369" width="8" height="1" fill="#827888"/>
++<rect x="747" y="333" width="6" height="1" fill="#bd9291"/>
++<rect x="327" y="298" width="4" height="1" fill="#827888"/>
++<rect x="626" y="295" width="15" height="1" fill="#bd9291"/>
++<rect x="478" y="363" width="5" height="1" fill="#bd9291"/>
++<rect x="554" y="313" width="18" height="1" fill="#bd9291"/>
++<rect x="610" y="267" width="16" height="1" fill="#bd9291"/>
++<rect x="731" y="381" width="13" height="1" fill="#bd9291"/>
++<rect x="527" y="317" width="15" height="1" fill="#bd9291"/>
++<rect x="146" y="327" width="17" height="1" fill="#827888"/>
++<rect x="522" y="326" width="15" height="1" fill="#bd9291"/>
++<rect x="681" y="349" width="5" height="1" fill="#bd9291"/>
++<rect x="682" y="322" width="17" height="1" fill="#bd9291"/>
++<rect x="727" y="263" width="10" height="1" fill="#bd9291"/>
++<rect x="551" y="277" width="5" height="1" fill="#bd9291"/>
++<rect x="732" y="289" width="4" height="1" fill="#bd9291"/>
++<rect x="460" y="329" width="19" height="1" fill="#bd9291"/>
++<rect x="355" y="368" width="4" height="1" fill="#827888"/>
++<rect x="355" y="274" width="12" height="1" fill="#827888"/>
++<rect x="170" y="301" width="15" height="1" fill="#827888"/>
++<rect x="620" y="313" width="9" height="1" fill="#bd9291"/>
++<rect x="298" y="267" width="17" height="1" fill="#827888"/>
++<rect x="587" y="338" width="8" height="1" fill="#bd9291"/>
++<rect x="552" y="297" width="12" height="1" fill="#bd9291"/>
++<rect x="241" y="325" width="7" height="1" fill="#827888"/>
++<rect x="485" y="262" width="9" height="1" fill="#bd9291"/>
++<rect x="327" y="268" width="10" height="1" fill="#827888"/>
++<rect x="271" y="269" width="7" height="1" fill="#827888"/>
++<rect x="767" y="290" width="17" height="1" fill="#bd9291"/>
++<rect x="754" y="310" width="11" height="1" fill="#bd9291"/>
++<rect x="159" y="283" width="5" height="1" fill="#827888"/>
++<rect x="627" y="336" width="20" height="1" fill="#bd9291"/>
++<rect x="123" y="373" width="11" height="1" fill="#827888"/>
++<rect x="451" y="371" width="20" height="1" fill="#bd9291"/>
++<rect x="605" y="311" width="17" height="1" fill="#bd9291"/>
++<rect x="138" y="289" width="18" height="1" fill="#827888"/>
++<rect x="458" y="311" width="4" height="1" fill="#bd9291"/>
++<rect x="281" y="318" width="7" height="1" fill="#827888"/>
++<rect x="583" y="383" width="5" height="1" fill="#bd9291"/>
++<rect x="398" y="362" width="19" height="1" fill="#827888"/>
++<rect x="459" y="374" width="11" height="1" fill="#bd9291"/>
++<rect x="99" y="297" width="11" height="1" fill="#827888"/>
++<rect x="592" y="325" width="17" height="1" fill="#bd9291"/>
++<rect x="650" y="282" width="14" height="1" fill="#bd9291"/>
++<rect x="124" y="301" width="13" height="1" fill="#827888"/>
++<rect x="352" y="375" width="3" height="1" fill="#827888"/>
++<rect x="573" y="297" width="3" height="1" fill="#bd9291"/>
++<rect x="743" y="320" width="12" height="1" fill="#bd9291"/>
++<rect x="77" y="274" width="8" height="1" fill="#827888"/>
++<rect x="244" y="261" width="5" height="1" fill="#827888"/>
++<rect x="190" y="292" width="15" height="1" fill="#827888"/>
++<rect x="681" y="299" width="19" height="1" fill="#bd9291"/>
++<rect x="322" y="287" width="10" height="1" fill="#827888"/>
++<rect x="688" y="369" width="16" height="1" fill="#bd9291"/>
++<rect x="629" y="336" width="4" height="1" fill="#bd9291"/>
++<rect x="608" y="359" width="13" height="1" fill="#bd9291"/>
++<rect x="195" y="261" width="17" height="1" fill="#827888"/>
++<rect x="408" y="342" width="4" height="1" fill="#827888"/>
++<rect x="494" y="288" width="19" height="1" fill="#bd9291"/>
++<rect x="467" y="359" width="18" height="1" fill="#bd9291"/>
++<rect x="758" y="296" width="9" height="1" fill="#bd9291"/>
++<rect x="705" y="380" width="10" height="1" fill="#bd9291"/>
++<rect x="117" y="328" width="8" height="1" fill="#827888"/>
++<rect x="67" y="292" width="10" height="1" fill="#827888"/>
++<rect x="420" y="380" width="19" height="1" fill="#827888"/>
++<rect x="500" y="318" width="20" height="1" fill="#bd9291"/>
++<rect x="95" y="297" width="6" height="1" fill="#827888"/>
++<rect x="250" y="322" width="4" height="1" fill="#827888"/>
++<rect x="718" y="281" width="18" height="1" fill="#bd9291"/>
++<rect x="263" y="369" width="14" height="1" fill="#827888"/>
++<rect x="645" y="353" width="13" height="1" fill="#bd9291"/>
++<rect x="678" y="371" width="12" height="1" fill="#bd9291"/>
++<rect x="216" y="347" width="20" height="1" fill="#827888"/>
++<rect x="347" y="293" width="4" height="1" fill="#827888"/>
++<rect x="430" y="293" width="16" height="1" fill="#827888"/>
++<rect x="253" y="264" width="19" height="1" fill="#827888"/>
++<rect x="355" y="343" width="10" height="1" fill="#827888"/>
++<rect x="675" y="382" width="9" height="1" fill="#bd9291"/>
++<rect x="738" y="357" width="18" height="1" fill="#bd9291"/>
++<rect x="27" y="306" width="5" height="1" fill="#827888"/>
++<rect x="200" y="310" width="4" height="1" fill="#827888"/>
++<rect x="761" y="383" width="11" height="1" fill="#bd9291"/>
++<rect x="588" y="265" width="6" height="1" fill="#bd9291"/>
++<rect x="477" y="366" width="20" height="1" fill="#bd9291"/>
++<rect x="534" y="372" width="11" height="1" fill="#bd9291"/>
++<rect x="7" y="355" width="7" height="1" fill="#827888"/>
++<rect x="102" y="304" width="13" height="1" fill="#827888"/>
++<rect x="613" y="278" width="21" height="1" fill="#bd9291"/>
++<rect x="498" y="336" width="13" height="1" fill="#bd9291"/>
++<rect x="386" y="262" width="6" height="1" fill="#827888"/>
++<rect x="428" y="288" width="20" height="1" fill="#827888"/>
++<rect x="495" y="366" width="19" height="1" fill="#bd9291"/>
++<rect x="508" y="382" width="12" height="1" fill="#bd9291"/>
++<rect x="119" y="299" width="9" height="1" fill="#827888"/>
++<rect x="563" y="282" width="20" height="1" fill="#bd9291"/>
++<rect x="590" y="320" width="4" height="1" fill="#bd9291"/>
++<rect x="0" y="383" width="4" height="1" fill="#827888"/>
++<rect x="744" y="274" width="9" height="1" fill="#bd9291"/>
++<rect x="56" y="319" width="13" height="1" fill="#827888"/>
++<rect x="74" y="367" width="19" height="1" fill="#827888"/>
++<rect x="566" y="346" width="10" height="1" fill="#bd9291"/>
++<rect x="661" y="317" width="14" height="1" fill="#bd9291"/>
++<rect x="472" y="381" width="20" height="1" fill="#bd9291"/>
++<rect x="423" y="340" width="11" height="1" fill="#827888"/>
++<rect x="455" y="300" width="12" height="1" fill="#bd9291"/>
++<rect x="722" y="343" width="19" height="1" fill="#bd9291"/>
++<rect x="689" y="309" width="21" height="1" fill="#bd9291"/>
++<rect x="128" y="366" width="18" height="1" fill="#827888"/>
++<rect x="290" y="350" width="17" height="1" fill="#827888"/>
++<rect x="700" y="302" width="6" height="1" fill="#bd9291"/>
++<polygon points="420,252 485,238 505,216 585,208 618,187 739,173 768,169 768,290 568,276" fill="#32364e"/>
++<rect x="530" y="181" width="16" height="34" fill="#323449"/>
++<rect x="530" y="181" width="3" height="34" fill="#775668"/>
++<polygon points="527,181 538,159 549,181" fill="#4e3e58"/>
++<rect x="538" y="147" width="1" height="16" fill="#393249"/>
++<polygon points="538,147 550,149 538,153" fill="#dd996d"/>
++<rect x="536" y="187" width="2" height="5" fill="#ffd691"/>
++<rect x="536" y="200" width="2" height="5" fill="#ffd691"/>
++<rect x="548" y="187" width="31" height="33" fill="#323449"/>
++<rect x="548" y="187" width="3" height="33" fill="#775668"/>
++<polygon points="545,187 563,165 582,187" fill="#4e3e58"/>
++<rect x="563" y="153" width="1" height="16" fill="#393249"/>
++<polygon points="563,153 575,155 563,159" fill="#dd996d"/>
++<rect x="554" y="193" width="2" height="5" fill="#ffd691"/>
++<rect x="554" y="206" width="2" height="5" fill="#ffd691"/>
++<rect x="570" y="163" width="19" height="58" fill="#323449"/>
++<rect x="570" y="163" width="3" height="58" fill="#775668"/>
++<polygon points="567,163 579,141 592,163" fill="#4e3e58"/>
++<rect x="579" y="129" width="1" height="16" fill="#393249"/>
++<polygon points="579,129 591,131 579,135" fill="#dd996d"/>
++<rect x="576" y="169" width="2" height="5" fill="#ffd691"/>
++<rect x="576" y="182" width="2" height="5" fill="#ffd691"/>
++<rect x="592" y="165" width="30" height="45" fill="#323449"/>
++<rect x="592" y="165" width="3" height="45" fill="#775668"/>
++<polygon points="589,165 607,143 625,165" fill="#4e3e58"/>
++<rect x="607" y="131" width="1" height="16" fill="#393249"/>
++<polygon points="607,131 619,133 607,137" fill="#dd996d"/>
++<rect x="598" y="171" width="2" height="5" fill="#ffd691"/>
++<rect x="598" y="184" width="2" height="5" fill="#ffd691"/>
++<rect x="615" y="133" width="22" height="74" fill="#323449"/>
++<rect x="615" y="133" width="3" height="74" fill="#775668"/>
++<polygon points="612,133 626,111 640,133" fill="#4e3e58"/>
++<rect x="626" y="99" width="1" height="16" fill="#393249"/>
++<polygon points="626,99 638,101 626,105" fill="#dd996d"/>
++<rect x="621" y="139" width="2" height="5" fill="#ffd691"/>
++<rect x="621" y="152" width="2" height="5" fill="#ffd691"/>
++<rect x="642" y="151" width="19" height="52" fill="#323449"/>
++<rect x="642" y="151" width="3" height="52" fill="#775668"/>
++<polygon points="639,151 651,129 664,151" fill="#4e3e58"/>
++<rect x="651" y="117" width="1" height="16" fill="#393249"/>
++<polygon points="651,117 663,119 651,123" fill="#dd996d"/>
++<rect x="648" y="157" width="2" height="5" fill="#ffd691"/>
++<rect x="648" y="170" width="2" height="5" fill="#ffd691"/>
++<rect x="668" y="115" width="22" height="73" fill="#323449"/>
++<rect x="668" y="115" width="3" height="73" fill="#775668"/>
++<polygon points="665,115 679,93 693,115" fill="#4e3e58"/>
++<rect x="679" y="81" width="1" height="16" fill="#393249"/>
++<polygon points="679,81 691,83 679,87" fill="#dd996d"/>
++<rect x="674" y="121" width="2" height="5" fill="#ffd691"/>
++<rect x="674" y="134" width="2" height="5" fill="#ffd691"/>
++<rect x="688" y="150" width="49" height="42" fill="#323449"/>
++<rect x="688" y="150" width="3" height="42" fill="#775668"/>
++<polygon points="685,150 712,128 740,150" fill="#4e3e58"/>
++<rect x="712" y="116" width="1" height="16" fill="#393249"/>
++<polygon points="712,116 724,118 712,122" fill="#dd996d"/>
++<rect x="694" y="156" width="2" height="5" fill="#ffd691"/>
++<rect x="694" y="169" width="2" height="5" fill="#ffd691"/>
++<rect x="729" y="125" width="18" height="64" fill="#323449"/>
++<rect x="729" y="125" width="3" height="64" fill="#775668"/>
++<polygon points="726,125 738,103 750,125" fill="#4e3e58"/>
++<rect x="738" y="91" width="1" height="16" fill="#393249"/>
++<polygon points="738,91 750,93 738,97" fill="#dd996d"/>
++<rect x="735" y="131" width="2" height="5" fill="#ffd691"/>
++<rect x="735" y="144" width="2" height="5" fill="#ffd691"/>
++<rect x="21" y="307" width="3" height="29" fill="#202e40"/>
++<polygon points="22,292 18,306 27,306" fill="#223749"/>
++<polygon points="22,297 15,313 30,313" fill="#223749"/>
++<polygon points="22,303 12,321 33,321" fill="#223749"/>
++<rect x="212" y="340" width="3" height="43" fill="#202e40"/>
++<polygon points="213,318 209,339 218,339" fill="#223749"/>
++<polygon points="213,326 206,350 221,350" fill="#223749"/>
++<polygon points="213,335 203,361 224,361" fill="#223749"/>
++<rect x="216" y="352" width="3" height="36" fill="#202e40"/>
++<polygon points="217,334 213,352 222,352" fill="#223749"/>
++<polygon points="217,341 210,361 225,361" fill="#223749"/>
++<polygon points="217,348 207,370 228,370" fill="#223749"/>
++<rect x="152" y="330" width="3" height="35" fill="#202e40"/>
++<polygon points="153,312 149,329 158,329" fill="#223749"/>
++<polygon points="153,319 146,338 161,338" fill="#223749"/>
++<polygon points="153,326 143,347 164,347" fill="#223749"/>
++<rect x="226" y="337" width="3" height="40" fill="#202e40"/>
++<polygon points="227,317 223,337 232,337" fill="#223749"/>
++<polygon points="227,325 220,347 235,347" fill="#223749"/>
++<polygon points="227,333 217,357 238,357" fill="#223749"/>
++<rect x="268" y="348" width="3" height="53" fill="#202e40"/>
++<polygon points="269,321 265,347 274,347" fill="#223749"/>
++<polygon points="269,331 262,360 277,360" fill="#223749"/>
++<polygon points="269,342 259,374 280,374" fill="#223749"/>
++<rect x="3" y="291" width="3" height="35" fill="#202e40"/>
++<polygon points="4,273 0,290 9,290" fill="#223749"/>
++<polygon points="4,280 -3,299 12,299" fill="#223749"/>
++<polygon points="4,287 -6,308 15,308" fill="#223749"/>
++<rect x="31" y="295" width="3" height="49" fill="#202e40"/>
++<polygon points="32,270 28,294 37,294" fill="#223749"/>
++<polygon points="32,279 25,306 40,306" fill="#223749"/>
++<polygon points="32,289 22,319 43,319" fill="#223749"/>
++<rect x="199" y="344" width="3" height="36" fill="#202e40"/>
++<polygon points="200,326 196,344 205,344" fill="#223749"/>
++<polygon points="200,333 193,353 208,353" fill="#223749"/>
++<polygon points="200,340 190,362 211,362" fill="#223749"/>
++<rect x="239" y="351" width="3" height="52" fill="#202e40"/>
++<polygon points="240,325 236,351 245,351" fill="#223749"/>
++<polygon points="240,335 233,364 248,364" fill="#223749"/>
++<polygon points="240,345 230,377 251,377" fill="#223749"/>
++<rect x="177" y="334" width="3" height="49" fill="#202e40"/>
++<polygon points="178,309 174,333 183,333" fill="#223749"/>
++<polygon points="178,318 171,345 186,345" fill="#223749"/>
++<polygon points="178,328 168,358 189,358" fill="#223749"/>
++<rect x="26" y="305" width="3" height="35" fill="#202e40"/>
++<polygon points="27,287 23,304 32,304" fill="#223749"/>
++<polygon points="27,294 20,313 35,313" fill="#223749"/>
++<polygon points="27,301 17,322 38,322" fill="#223749"/>
++<rect x="32" y="304" width="3" height="33" fill="#202e40"/>
++<polygon points="33,287 29,303 38,303" fill="#223749"/>
++<polygon points="33,293 26,311 41,311" fill="#223749"/>
++<polygon points="33,300 23,320 44,320" fill="#223749"/>
++<rect x="143" y="339" width="3" height="26" fill="#202e40"/>
++<polygon points="144,326 140,339 149,339" fill="#223749"/>
++<polygon points="144,331 137,345 152,345" fill="#223749"/>
++<polygon points="144,336 134,352 155,352" fill="#223749"/>
++<rect x="85" y="310" width="3" height="53" fill="#202e40"/>
++<polygon points="86,283 82,309 91,309" fill="#223749"/>
++<polygon points="86,293 79,322 94,322" fill="#223749"/>
++<polygon points="86,304 76,336 97,336" fill="#223749"/>
++<rect x="147" y="333" width="3" height="33" fill="#202e40"/>
++<polygon points="148,316 144,332 153,332" fill="#223749"/>
++<polygon points="148,322 141,340 156,340" fill="#223749"/>
++<polygon points="148,329 138,349 159,349" fill="#223749"/>
++<rect x="40" y="299" width="3" height="56" fill="#202e40"/>
++<polygon points="41,271 37,299 46,299" fill="#223749"/>
++<polygon points="41,282 34,313 49,313" fill="#223749"/>
++<polygon points="41,293 31,327 52,327" fill="#223749"/>
++<rect x="174" y="335" width="3" height="24" fill="#202e40"/>
++<polygon points="175,323 171,335 180,335" fill="#223749"/>
++<polygon points="175,327 168,341 183,341" fill="#223749"/>
++<polygon points="175,332 165,347 186,347" fill="#223749"/>
++<rect x="78" y="305" width="3" height="59" fill="#202e40"/>
++<polygon points="79,275 75,304 84,304" fill="#223749"/>
++<polygon points="79,286 72,319 87,319" fill="#223749"/>
++<polygon points="79,298 69,334 90,334" fill="#223749"/>
++<rect x="21" y="297" width="3" height="21" fill="#202e40"/>
++<polygon points="22,286 18,296 27,296" fill="#223749"/>
++<polygon points="22,290 15,301 30,301" fill="#223749"/>
++<polygon points="22,294 12,307 33,307" fill="#223749"/>
++<rect x="70" y="296" width="3" height="47" fill="#202e40"/>
++<polygon points="71,272 67,295 76,295" fill="#223749"/>
++<polygon points="71,281 64,307 79,307" fill="#223749"/>
++<polygon points="71,290 61,319 82,319" fill="#223749"/>
++<rect x="4" y="295" width="3" height="37" fill="#202e40"/>
++<polygon points="5,276 1,294 10,294" fill="#223749"/>
++<polygon points="5,283 -2,303 13,303" fill="#223749"/>
++<polygon points="5,290 -5,313 16,313" fill="#223749"/>
++<rect x="148" y="322" width="3" height="39" fill="#202e40"/>
++<polygon points="149,302 145,321 154,321" fill="#223749"/>
++<polygon points="149,309 142,331 157,331" fill="#223749"/>
++<polygon points="149,317 139,341 160,341" fill="#223749"/>
++<rect x="238" y="338" width="3" height="49" fill="#202e40"/>
++<polygon points="239,313 235,337 244,337" fill="#223749"/>
++<polygon points="239,322 232,349 247,349" fill="#223749"/>
++<polygon points="239,332 229,362 250,362" fill="#223749"/>
++<rect x="14" y="301" width="3" height="35" fill="#202e40"/>
++<polygon points="15,283 11,300 20,300" fill="#223749"/>
++<polygon points="15,290 8,309 23,309" fill="#223749"/>
++<polygon points="15,297 5,318 26,318" fill="#223749"/>
++<rect x="100" y="312" width="3" height="48" fill="#202e40"/>
++<polygon points="101,288 97,312 106,312" fill="#223749"/>
++<polygon points="101,297 94,324 109,324" fill="#223749"/>
++<polygon points="101,307 91,336 112,336" fill="#223749"/>
++<rect x="205" y="344" width="3" height="37" fill="#202e40"/>
++<polygon points="206,325 202,343 211,343" fill="#223749"/>
++<polygon points="206,332 199,352 214,352" fill="#223749"/>
++<polygon points="206,339 196,362 217,362" fill="#223749"/>
++<rect x="227" y="361" width="3" height="27" fill="#202e40"/>
++<polygon points="228,347 224,360 233,360" fill="#223749"/>
++<polygon points="228,352 221,367 236,367" fill="#223749"/>
++<polygon points="228,357 218,374 239,374" fill="#223749"/>
++<rect x="55" y="305" width="3" height="45" fill="#202e40"/>
++<polygon points="56,282 52,304 61,304" fill="#223749"/>
++<polygon points="56,291 49,315 64,315" fill="#223749"/>
++<polygon points="56,300 46,327 67,327" fill="#223749"/>
++<rect x="112" y="320" width="3" height="31" fill="#202e40"/>
++<polygon points="113,304 109,319 118,319" fill="#223749"/>
++<polygon points="113,310 106,327 121,327" fill="#223749"/>
++<polygon points="113,316 103,335 124,335" fill="#223749"/>
++<rect x="145" y="318" width="3" height="50" fill="#202e40"/>
++<polygon points="146,293 142,318 151,318" fill="#223749"/>
++<polygon points="146,303 139,330 154,330" fill="#223749"/>
++<polygon points="146,313 136,343 157,343" fill="#223749"/>
++<rect x="132" y="321" width="3" height="59" fill="#202e40"/>
++<polygon points="133,291 129,320 138,320" fill="#223749"/>
++<polygon points="133,302 126,335 141,335" fill="#223749"/>
++<polygon points="133,314 123,350 144,350" fill="#223749"/>
++<rect x="232" y="343" width="3" height="57" fill="#202e40"/>
++<polygon points="233,314 229,342 238,342" fill="#223749"/>
++<polygon points="233,325 226,356 241,356" fill="#223749"/>
++<polygon points="233,336 223,371 244,371" fill="#223749"/>
++<rect x="51" y="302" width="3" height="56" fill="#202e40"/>
++<polygon points="52,274 48,302 57,302" fill="#223749"/>
++<polygon points="52,285 45,316 60,316" fill="#223749"/>
++<polygon points="52,296 42,330 63,330" fill="#223749"/>
++<rect x="196" y="327" width="3" height="45" fill="#202e40"/>
++<polygon points="197,304 193,326 202,326" fill="#223749"/>
++<polygon points="197,313 190,337 205,337" fill="#223749"/>
++<polygon points="197,322 187,349 208,349" fill="#223749"/>
++<rect x="67" y="306" width="3" height="57" fill="#202e40"/>
++<polygon points="68,277 64,305 73,305" fill="#223749"/>
++<polygon points="68,288 61,319 76,319" fill="#223749"/>
++<polygon points="68,299 58,334 79,334" fill="#223749"/>
++<rect x="64" y="290" width="3" height="57" fill="#202e40"/>
++<polygon points="65,261 61,289 70,289" fill="#223749"/>
++<polygon points="65,272 58,303 73,303" fill="#223749"/>
++<polygon points="65,283 55,318 76,318" fill="#223749"/>
++<rect x="82" y="303" width="3" height="61" fill="#202e40"/>
++<polygon points="83,272 79,302 88,302" fill="#223749"/>
++<polygon points="83,284 76,317 91,317" fill="#223749"/>
++<polygon points="83,296 73,333 94,333" fill="#223749"/>
++<rect x="41" y="296" width="3" height="48" fill="#202e40"/>
++<polygon points="42,272 38,296 47,296" fill="#223749"/>
++<polygon points="42,281 35,308 50,308" fill="#223749"/>
++<polygon points="42,291 32,320 53,320" fill="#223749"/>
++<rect x="85" y="320" width="3" height="20" fill="#202e40"/>
++<polygon points="86,310 82,320 91,320" fill="#223749"/>
++<polygon points="86,314 79,325 94,325" fill="#223749"/>
++<polygon points="86,318 76,330 97,330" fill="#223749"/>
++<rect x="73" y="316" width="3" height="37" fill="#202e40"/>
++<polygon points="74,297 70,315 79,315" fill="#223749"/>
++<polygon points="74,304 67,324 82,324" fill="#223749"/>
++<polygon points="74,311 64,334 85,334" fill="#223749"/>
++<rect x="149" y="335" width="3" height="38" fill="#202e40"/>
++<polygon points="150,316 146,335 155,335" fill="#223749"/>
++<polygon points="150,323 143,344 158,344" fill="#223749"/>
++<polygon points="150,331 140,354 161,354" fill="#223749"/>
++<rect x="257" y="341" width="3" height="49" fill="#202e40"/>
++<polygon points="258,316 254,340 263,340" fill="#223749"/>
++<polygon points="258,325 251,352 266,352" fill="#223749"/>
++<polygon points="258,335 248,365 269,365" fill="#223749"/>
++<rect x="104" y="302" width="3" height="58" fill="#202e40"/>
++<polygon points="105,273 101,302 110,302" fill="#223749"/>
++<polygon points="105,284 98,316 113,316" fill="#223749"/>
++<polygon points="105,296 95,331 116,331" fill="#223749"/>
++<rect x="100" y="323" width="3" height="35" fill="#202e40"/>
++<polygon points="101,305 97,322 106,322" fill="#223749"/>
++<polygon points="101,312 94,331 109,331" fill="#223749"/>
++<polygon points="101,319 91,340 112,340" fill="#223749"/>
++<rect x="128" y="315" width="3" height="39" fill="#202e40"/>
++<polygon points="129,295 125,314 134,314" fill="#223749"/>
++<polygon points="129,302 122,324 137,324" fill="#223749"/>
++<polygon points="129,310 119,334 140,334" fill="#223749"/>
++<rect x="115" y="325" width="3" height="27" fill="#202e40"/>
++<polygon points="116,311 112,324 121,324" fill="#223749"/>
++<polygon points="116,316 109,331 124,331" fill="#223749"/>
++<polygon points="116,321 106,338 127,338" fill="#223749"/>
++<rect x="206" y="341" width="3" height="53" fill="#202e40"/>
++<polygon points="207,314 203,340 212,340" fill="#223749"/>
++<polygon points="207,324 200,353 215,353" fill="#223749"/>
++<polygon points="207,335 197,367 218,367" fill="#223749"/>
++<rect x="28" y="306" width="3" height="28" fill="#202e40"/>
++<polygon points="29,292 25,306 34,306" fill="#223749"/>
++<polygon points="29,297 22,313 37,313" fill="#223749"/>
++<polygon points="29,303 19,320 40,320" fill="#223749"/>
++<rect x="120" y="330" width="3" height="29" fill="#202e40"/>
++<polygon points="121,315 117,329 126,329" fill="#223749"/>
++<polygon points="121,320 114,336 129,336" fill="#223749"/>
++<polygon points="121,326 111,344 132,344" fill="#223749"/>
++<rect x="637" y="334" width="3" height="27" fill="#202e40"/>
++<polygon points="638,320 634,333 643,333" fill="#223749"/>
++<polygon points="638,325 631,340 646,340" fill="#223749"/>
++<polygon points="638,330 628,347 649,347" fill="#223749"/>
++<rect x="647" y="329" width="3" height="26" fill="#202e40"/>
++<polygon points="648,316 644,329 653,329" fill="#223749"/>
++<polygon points="648,321 641,335 656,335" fill="#223749"/>
++<polygon points="648,326 638,342 659,342" fill="#223749"/>
++<rect x="699" y="303" width="3" height="56" fill="#202e40"/>
++<polygon points="700,275 696,303 705,303" fill="#223749"/>
++<polygon points="700,286 693,317 708,317" fill="#223749"/>
++<polygon points="700,297 690,331 711,331" fill="#223749"/>
++<rect x="706" y="303" width="3" height="57" fill="#202e40"/>
++<polygon points="707,274 703,302 712,302" fill="#223749"/>
++<polygon points="707,285 700,316 715,316" fill="#223749"/>
++<polygon points="707,296 697,331 718,331" fill="#223749"/>
++<rect x="664" y="311" width="3" height="55" fill="#202e40"/>
++<polygon points="665,283 661,310 670,310" fill="#223749"/>
++<polygon points="665,294 658,324 673,324" fill="#223749"/>
++<polygon points="665,305 655,338 676,338" fill="#223749"/>
++<rect x="717" y="304" width="3" height="51" fill="#202e40"/>
++<polygon points="718,278 714,303 723,303" fill="#223749"/>
++<polygon points="718,288 711,316 726,316" fill="#223749"/>
++<polygon points="718,298 708,329 729,329" fill="#223749"/>
++<rect x="657" y="313" width="3" height="38" fill="#202e40"/>
++<polygon points="658,294 654,313 663,313" fill="#223749"/>
++<polygon points="658,301 651,322 666,322" fill="#223749"/>
++<polygon points="658,309 648,332 669,332" fill="#223749"/>
++<rect x="638" y="306" width="3" height="61" fill="#202e40"/>
++<polygon points="639,275 635,305 644,305" fill="#223749"/>
++<polygon points="639,287 632,320 647,320" fill="#223749"/>
++<polygon points="639,299 629,336 650,336" fill="#223749"/>
++<rect x="745" y="293" width="3" height="30" fill="#202e40"/>
++<polygon points="746,278 742,293 751,293" fill="#223749"/>
++<polygon points="746,284 739,300 754,300" fill="#223749"/>
++<polygon points="746,290 736,308 757,308" fill="#223749"/>
++<rect x="708" y="299" width="3" height="47" fill="#202e40"/>
++<polygon points="709,275 705,298 714,298" fill="#223749"/>
++<polygon points="709,284 702,310 717,310" fill="#223749"/>
++<polygon points="709,293 699,322 720,322" fill="#223749"/>
++<rect x="655" y="312" width="3" height="32" fill="#202e40"/>
++<polygon points="656,296 652,312 661,312" fill="#223749"/>
++<polygon points="656,302 649,320 664,320" fill="#223749"/>
++<polygon points="656,308 646,328 667,328" fill="#223749"/>
++<rect x="703" y="295" width="3" height="60" fill="#202e40"/>
++<polygon points="704,265 700,295 709,295" fill="#223749"/>
++<polygon points="704,277 697,310 712,310" fill="#223749"/>
++<polygon points="704,289 694,325 715,325" fill="#223749"/>
++<rect x="681" y="311" width="3" height="53" fill="#202e40"/>
++<polygon points="682,284 678,310 687,310" fill="#223749"/>
++<polygon points="682,294 675,323 690,323" fill="#223749"/>
++<polygon points="682,305 672,337 693,337" fill="#223749"/>
++<rect x="748" y="298" width="3" height="27" fill="#202e40"/>
++<polygon points="749,284 745,297 754,297" fill="#223749"/>
++<polygon points="749,289 742,304 757,304" fill="#223749"/>
++<polygon points="749,294 739,311 760,311" fill="#223749"/>
++<rect x="719" y="306" width="3" height="23" fill="#202e40"/>
++<polygon points="720,294 716,305 725,305" fill="#223749"/>
++<polygon points="720,298 713,311 728,311" fill="#223749"/>
++<polygon points="720,303 710,317 731,317" fill="#223749"/>
++<rect x="651" y="307" width="3" height="54" fill="#202e40"/>
++<polygon points="652,280 648,307 657,307" fill="#223749"/>
++<polygon points="652,290 645,320 660,320" fill="#223749"/>
++<polygon points="652,301 642,334 663,334" fill="#223749"/>
++<rect x="773" y="302" width="3" height="26" fill="#202e40"/>
++<polygon points="774,289 770,302 779,302" fill="#223749"/>
++<polygon points="774,294 767,308 782,308" fill="#223749"/>
++<polygon points="774,299 764,315 785,315" fill="#223749"/>
++<rect x="761" y="295" width="3" height="46" fill="#202e40"/>
++<polygon points="762,272 758,295 767,295" fill="#223749"/>
++<polygon points="762,281 755,306 770,306" fill="#223749"/>
++<polygon points="762,290 752,318 773,318" fill="#223749"/>
++<rect x="762" y="298" width="3" height="27" fill="#202e40"/>
++<polygon points="763,284 759,297 768,297" fill="#223749"/>
++<polygon points="763,289 756,304 771,304" fill="#223749"/>
++<polygon points="763,294 753,311 774,311" fill="#223749"/>
++<rect x="784" y="287" width="3" height="30" fill="#202e40"/>
++<polygon points="785,272 781,287 790,287" fill="#223749"/>
++<polygon points="785,278 778,294 793,294" fill="#223749"/>
++<polygon points="785,284 775,302 796,302" fill="#223749"/>
++<rect x="628" y="326" width="3" height="40" fill="#202e40"/>
++<polygon points="629,306 625,326 634,326" fill="#223749"/>
++<polygon points="629,314 622,336 637,336" fill="#223749"/>
++<polygon points="629,322 619,346 640,346" fill="#223749"/>
++<rect x="616" y="329" width="3" height="31" fill="#202e40"/>
++<polygon points="617,313 613,328 622,328" fill="#223749"/>
++<polygon points="617,319 610,336 625,336" fill="#223749"/>
++<polygon points="617,325 607,344 628,344" fill="#223749"/>
++<rect x="630" y="327" width="3" height="44" fill="#202e40"/>
++<polygon points="631,305 627,327 636,327" fill="#223749"/>
++<polygon points="631,313 624,338 639,338" fill="#223749"/>
++<polygon points="631,322 621,349 642,349" fill="#223749"/>
++<rect x="632" y="311" width="3" height="60" fill="#202e40"/>
++<polygon points="633,281 629,311 638,311" fill="#223749"/>
++<polygon points="633,293 626,326 641,326" fill="#223749"/>
++<polygon points="633,305 623,341 644,341" fill="#223749"/>
++<rect x="770" y="289" width="3" height="37" fill="#202e40"/>
++<polygon points="771,270 767,288 776,288" fill="#223749"/>
++<polygon points="771,277 764,297 779,297" fill="#223749"/>
++<polygon points="771,284 761,307 782,307" fill="#223749"/>
++<rect x="707" y="302" width="3" height="33" fill="#202e40"/>
++<polygon points="708,285 704,301 713,301" fill="#223749"/>
++<polygon points="708,291 701,309 716,309" fill="#223749"/>
++<polygon points="708,298 698,318 719,318" fill="#223749"/>
++<rect x="695" y="311" width="3" height="36" fill="#202e40"/>
++<polygon points="696,293 692,311 701,311" fill="#223749"/>
++<polygon points="696,300 689,320 704,320" fill="#223749"/>
++<polygon points="696,307 686,329 707,329" fill="#223749"/>
++<rect x="765" y="297" width="3" height="33" fill="#202e40"/>
++<polygon points="766,280 762,296 771,296" fill="#223749"/>
++<polygon points="766,286 759,304 774,304" fill="#223749"/>
++<polygon points="766,293 756,313 777,313" fill="#223749"/>
++<rect x="766" y="296" width="3" height="33" fill="#202e40"/>
++<polygon points="767,279 763,295 772,295" fill="#223749"/>
++<polygon points="767,285 760,303 775,303" fill="#223749"/>
++<polygon points="767,292 757,312 778,312" fill="#223749"/>
++<rect x="613" y="313" width="3" height="50" fill="#202e40"/>
++<polygon points="614,288 610,313 619,313" fill="#223749"/>
++<polygon points="614,298 607,325 622,325" fill="#223749"/>
++<polygon points="614,308 604,338 625,338" fill="#223749"/>
++<rect x="783" y="270" width="3" height="52" fill="#202e40"/>
++<polygon points="784,244 780,270 789,270" fill="#223749"/>
++<polygon points="784,254 777,283 792,283" fill="#223749"/>
++<polygon points="784,264 774,296 795,296" fill="#223749"/>
++<rect x="721" y="289" width="3" height="61" fill="#202e40"/>
++<polygon points="722,258 718,288 727,288" fill="#223749"/>
++<polygon points="722,270 715,303 730,303" fill="#223749"/>
++<polygon points="722,282 712,319 733,319" fill="#223749"/>
++<rect x="597" y="340" width="3" height="25" fill="#202e40"/>
++<polygon points="598,327 594,339 603,339" fill="#223749"/>
++<polygon points="598,332 591,345 606,345" fill="#223749"/>
++<polygon points="598,337 588,352 609,352" fill="#223749"/>
++<rect x="598" y="330" width="3" height="36" fill="#202e40"/>
++<polygon points="599,312 595,330 604,330" fill="#223749"/>
++<polygon points="599,319 592,339 607,339" fill="#223749"/>
++<polygon points="599,326 589,348 610,348" fill="#223749"/>
++<rect x="768" y="277" width="3" height="50" fill="#202e40"/>
++<polygon points="769,252 765,277 774,277" fill="#223749"/>
++<polygon points="769,262 762,289 777,289" fill="#223749"/>
++<polygon points="769,272 759,302 780,302" fill="#223749"/>
++<rect x="599" y="318" width="3" height="56" fill="#202e40"/>
++<polygon points="600,290 596,318 605,318" fill="#223749"/>
++<polygon points="600,301 593,332 608,332" fill="#223749"/>
++<polygon points="600,312 590,346 611,346" fill="#223749"/>
++<rect x="601" y="326" width="3" height="45" fill="#202e40"/>
++<polygon points="602,303 598,325 607,325" fill="#223749"/>
++<polygon points="602,312 595,336 610,336" fill="#223749"/>
++<polygon points="602,321 592,348 613,348" fill="#223749"/>
++<rect x="622" y="319" width="3" height="44" fill="#202e40"/>
++<polygon points="623,297 619,319 628,319" fill="#223749"/>
++<polygon points="623,305 616,330 631,330" fill="#223749"/>
++<polygon points="623,314 613,341 634,341" fill="#223749"/>
++<rect x="608" y="324" width="3" height="58" fill="#202e40"/>
++<polygon points="609,295 605,324 614,324" fill="#223749"/>
++<polygon points="609,306 602,338 617,338" fill="#223749"/>
++<polygon points="609,318 599,353 620,353" fill="#223749"/>
++<rect x="648" y="319" width="3" height="26" fill="#202e40"/>
++<polygon points="649,306 645,319 654,319" fill="#223749"/>
++<polygon points="649,311 642,325 657,325" fill="#223749"/>
++<polygon points="649,316 639,332 660,332" fill="#223749"/>
++<rect x="686" y="318" width="3" height="35" fill="#202e40"/>
++<polygon points="687,300 683,317 692,317" fill="#223749"/>
++<polygon points="687,307 680,326 695,326" fill="#223749"/>
++<polygon points="687,314 677,335 698,335" fill="#223749"/>
++<rect x="766" y="279" width="3" height="44" fill="#202e40"/>
++<polygon points="767,257 763,279 772,279" fill="#223749"/>
++<polygon points="767,265 760,290 775,290" fill="#223749"/>
++<polygon points="767,274 757,301 778,301" fill="#223749"/>
++<rect x="634" y="319" width="3" height="30" fill="#202e40"/>
++<polygon points="635,304 631,319 640,319" fill="#223749"/>
++<polygon points="635,310 628,326 643,326" fill="#223749"/>
++<polygon points="635,316 625,334 646,334" fill="#223749"/>
++<rect x="771" y="279" width="3" height="50" fill="#202e40"/>
++<polygon points="772,254 768,279 777,279" fill="#223749"/>
++<polygon points="772,264 765,291 780,291" fill="#223749"/>
++<polygon points="772,274 762,304 783,304" fill="#223749"/>
++<rect x="718" y="298" width="3" height="51" fill="#202e40"/>
++<polygon points="719,272 715,297 724,297" fill="#223749"/>
++<polygon points="719,282 712,310 727,310" fill="#223749"/>
++<polygon points="719,292 709,323 730,323" fill="#223749"/>
++<rect x="598" y="323" width="3" height="58" fill="#202e40"/>
++<polygon points="599,294 595,323 604,323" fill="#223749"/>
++<polygon points="599,305 592,337 607,337" fill="#223749"/>
++<polygon points="599,317 589,352 610,352" fill="#223749"/>
++<rect x="761" y="282" width="3" height="63" fill="#202e40"/>
++<polygon points="762,250 758,281 767,281" fill="#223749"/>
++<polygon points="762,262 755,297 770,297" fill="#223749"/>
++<polygon points="762,275 752,313 773,313" fill="#223749"/>
++<rect x="620" y="324" width="3" height="34" fill="#202e40"/>
++<polygon points="621,307 617,324 626,324" fill="#223749"/>
++<polygon points="621,313 614,332 629,332" fill="#223749"/>
++<polygon points="621,320 611,341 632,341" fill="#223749"/>
++<rect x="651" y="322" width="3" height="27" fill="#202e40"/>
++<polygon points="652,308 648,321 657,321" fill="#223749"/>
++<polygon points="652,313 645,328 660,328" fill="#223749"/>
++<polygon points="652,318 642,335 663,335" fill="#223749"/>
++<rect x="656" y="318" width="3" height="40" fill="#202e40"/>
++<polygon points="657,298 653,318 662,318" fill="#223749"/>
++<polygon points="657,306 650,328 665,328" fill="#223749"/>
++<polygon points="657,314 647,338 668,338" fill="#223749"/>
++<polygon points="0,309 112,321 245,351 373,393 521,372 641,337 768,318 768,400 0,400" fill="#192639"/>
++<rect x="115" y="399" width="2" height="1" fill="#916c65"/>
++<rect x="159" y="390" width="3" height="1" fill="#4a5059"/>
++<rect x="305" y="369" width="3" height="1" fill="#916c65"/>
++<rect x="420" y="387" width="1" height="1" fill="#4a5059"/>
++<rect x="264" y="386" width="1" height="1" fill="#916c65"/>
++<rect x="342" y="371" width="3" height="1" fill="#916c65"/>
++<rect x="102" y="386" width="3" height="1" fill="#4a5059"/>
++<rect x="57" y="384" width="1" height="1" fill="#4a5059"/>
++<rect x="300" y="391" width="3" height="1" fill="#916c65"/>
++<rect x="107" y="390" width="1" height="1" fill="#4a5059"/>
++<rect x="616" y="395" width="1" height="1" fill="#4a5059"/>
++<rect x="253" y="380" width="1" height="1" fill="#4a5059"/>
++<rect x="677" y="382" width="2" height="1" fill="#4a5059"/>
++<rect x="128" y="392" width="2" height="1" fill="#916c65"/>
++<rect x="620" y="368" width="1" height="1" fill="#4a5059"/>
++<rect x="302" y="398" width="1" height="1" fill="#916c65"/>
++<rect x="342" y="397" width="2" height="1" fill="#4a5059"/>
++<rect x="288" y="388" width="1" height="1" fill="#4a5059"/>
++<rect x="600" y="380" width="3" height="1" fill="#916c65"/>
++<rect x="760" y="394" width="3" height="1" fill="#4a5059"/>
++<rect x="468" y="396" width="1" height="1" fill="#4a5059"/>
++<rect x="248" y="375" width="3" height="1" fill="#916c65"/>
++<rect x="487" y="369" width="3" height="1" fill="#916c65"/>
++<rect x="594" y="379" width="1" height="1" fill="#4a5059"/>
++<rect x="389" y="374" width="2" height="1" fill="#916c65"/>
++<rect x="569" y="395" width="1" height="1" fill="#916c65"/>
++<rect x="338" y="377" width="2" height="1" fill="#4a5059"/>
++<rect x="570" y="386" width="1" height="1" fill="#4a5059"/>
++<rect x="767" y="382" width="2" height="1" fill="#4a5059"/>
++<rect x="312" y="373" width="2" height="1" fill="#916c65"/>
++<rect x="150" y="370" width="3" height="1" fill="#4a5059"/>
++<rect x="360" y="387" width="1" height="1" fill="#916c65"/>
++<rect x="75" y="376" width="2" height="1" fill="#4a5059"/>
++<rect x="748" y="368" width="2" height="1" fill="#4a5059"/>
++<rect x="657" y="389" width="3" height="1" fill="#4a5059"/>
++<rect x="263" y="396" width="3" height="1" fill="#916c65"/>
++<rect x="660" y="390" width="3" height="1" fill="#4a5059"/>
++<rect x="534" y="379" width="2" height="1" fill="#4a5059"/>
++<rect x="739" y="380" width="2" height="1" fill="#4a5059"/>
++<rect x="739" y="385" width="3" height="1" fill="#916c65"/>
++<rect x="46" y="391" width="2" height="1" fill="#916c65"/>
++<rect x="153" y="375" width="3" height="1" fill="#916c65"/>
++<rect x="299" y="368" width="1" height="1" fill="#4a5059"/>
++<rect x="19" y="395" width="3" height="1" fill="#4a5059"/>
++<rect x="232" y="378" width="1" height="1" fill="#916c65"/>
++<rect x="160" y="395" width="1" height="1" fill="#4a5059"/>
++<rect x="459" y="392" width="2" height="1" fill="#4a5059"/>
++<rect x="437" y="396" width="2" height="1" fill="#4a5059"/>
++<rect x="481" y="390" width="1" height="1" fill="#916c65"/>
++<rect x="629" y="387" width="1" height="1" fill="#916c65"/>
++<rect x="424" y="387" width="3" height="1" fill="#4a5059"/>
++<rect x="358" y="389" width="3" height="1" fill="#4a5059"/>
++<rect x="639" y="394" width="3" height="1" fill="#4a5059"/>
++<rect x="392" y="398" width="3" height="1" fill="#916c65"/>
++<rect x="258" y="372" width="2" height="1" fill="#916c65"/>
++<rect x="25" y="381" width="1" height="1" fill="#916c65"/>
++<rect x="170" y="377" width="2" height="1" fill="#4a5059"/>
++<rect x="426" y="384" width="2" height="1" fill="#4a5059"/>
++<rect x="222" y="369" width="2" height="1" fill="#916c65"/>
++<rect x="724" y="396" width="2" height="1" fill="#916c65"/>
++<rect x="398" y="385" width="2" height="1" fill="#916c65"/>
++<rect x="430" y="384" width="1" height="1" fill="#916c65"/>
++<rect x="140" y="373" width="3" height="1" fill="#916c65"/>
++<rect x="176" y="371" width="1" height="1" fill="#916c65"/>
++<rect x="661" y="371" width="1" height="1" fill="#916c65"/>
++<rect x="438" y="375" width="2" height="1" fill="#4a5059"/>
++<rect x="346" y="396" width="3" height="1" fill="#4a5059"/>
++<rect x="682" y="386" width="3" height="1" fill="#4a5059"/>
++<rect x="515" y="399" width="3" height="1" fill="#916c65"/>
++<rect x="138" y="377" width="1" height="1" fill="#916c65"/>
++<rect x="254" y="369" width="1" height="1" fill="#4a5059"/>
++<rect x="282" y="370" width="1" height="1" fill="#916c65"/>
++<rect x="619" y="397" width="2" height="1" fill="#4a5059"/>
++<rect x="750" y="378" width="2" height="1" fill="#916c65"/>
++<rect x="579" y="372" width="2" height="1" fill="#4a5059"/>
++<rect x="309" y="371" width="1" height="1" fill="#916c65"/>
++<rect x="674" y="387" width="1" height="1" fill="#4a5059"/>
++<rect x="79" y="382" width="3" height="1" fill="#916c65"/>
++<rect x="167" y="374" width="3" height="1" fill="#4a5059"/>
++<rect x="723" y="378" width="2" height="1" fill="#4a5059"/>
++<rect x="589" y="391" width="2" height="1" fill="#916c65"/>
++<rect x="365" y="386" width="1" height="1" fill="#916c65"/>
++<rect x="186" y="386" width="3" height="1" fill="#4a5059"/>
++<rect x="383" y="387" width="2" height="1" fill="#4a5059"/>
++<rect x="325" y="371" width="1" height="1" fill="#916c65"/>
++<rect x="179" y="395" width="3" height="1" fill="#916c65"/>
++<rect x="378" y="383" width="2" height="1" fill="#4a5059"/>
++<rect x="695" y="376" width="3" height="1" fill="#4a5059"/>
++<rect x="617" y="382" width="3" height="1" fill="#916c65"/>
++<rect x="571" y="372" width="1" height="1" fill="#4a5059"/>
++<rect x="152" y="385" width="3" height="1" fill="#4a5059"/>
++<rect x="485" y="386" width="1" height="1" fill="#4a5059"/>
++<rect x="184" y="396" width="2" height="1" fill="#4a5059"/>
++<rect x="691" y="389" width="1" height="1" fill="#916c65"/>
++<rect x="135" y="371" width="3" height="1" fill="#916c65"/>
++<rect x="152" y="393" width="1" height="1" fill="#4a5059"/>
++<rect x="418" y="388" width="3" height="1" fill="#4a5059"/>
++<rect x="422" y="390" width="1" height="1" fill="#916c65"/>
++<rect x="609" y="375" width="2" height="1" fill="#916c65"/>
++<rect x="679" y="397" width="3" height="1" fill="#916c65"/>
++<rect x="30" y="385" width="1" height="1" fill="#916c65"/>
++<rect x="316" y="371" width="1" height="1" fill="#916c65"/>
++<rect x="202" y="375" width="2" height="1" fill="#4a5059"/>
++<rect x="217" y="371" width="3" height="1" fill="#916c65"/>
++<rect x="692" y="399" width="1" height="1" fill="#4a5059"/>
++<rect x="432" y="368" width="3" height="1" fill="#4a5059"/>
++<rect x="731" y="372" width="1" height="1" fill="#4a5059"/>
++<rect x="209" y="391" width="1" height="1" fill="#4a5059"/>
++<rect x="527" y="390" width="2" height="1" fill="#916c65"/>
++<rect x="84" y="377" width="3" height="1" fill="#4a5059"/>
++<rect x="127" y="379" width="2" height="1" fill="#4a5059"/>
++<rect x="418" y="390" width="2" height="1" fill="#4a5059"/>
++<rect x="584" y="375" width="2" height="1" fill="#916c65"/>
++<rect x="671" y="397" width="3" height="1" fill="#4a5059"/>
++<rect x="326" y="374" width="1" height="1" fill="#4a5059"/>
++<rect x="165" y="389" width="1" height="1" fill="#4a5059"/>
++<rect x="0" y="396" width="3" height="1" fill="#4a5059"/>
++<rect x="282" y="368" width="3" height="1" fill="#916c65"/>
++<rect x="618" y="369" width="2" height="1" fill="#916c65"/>
++<rect x="41" y="382" width="1" height="1" fill="#916c65"/>
++<rect x="744" y="371" width="2" height="1" fill="#4a5059"/>
++<rect x="274" y="380" width="2" height="1" fill="#4a5059"/>
++<rect x="634" y="377" width="2" height="1" fill="#916c65"/>
++<rect x="421" y="385" width="3" height="1" fill="#4a5059"/>
++<rect x="204" y="397" width="2" height="1" fill="#916c65"/>
++<rect x="522" y="375" width="3" height="1" fill="#4a5059"/>
++<rect x="75" y="373" width="3" height="1" fill="#4a5059"/>
++<rect x="669" y="392" width="3" height="1" fill="#916c65"/>
++<rect x="32" y="381" width="3" height="1" fill="#916c65"/>
++<rect x="218" y="369" width="1" height="1" fill="#4a5059"/>
++<rect x="423" y="398" width="2" height="1" fill="#4a5059"/>
++<rect x="86" y="372" width="3" height="1" fill="#4a5059"/>
++<rect x="425" y="394" width="2" height="1" fill="#916c65"/>
++<rect x="235" y="392" width="2" height="1" fill="#916c65"/>
++<rect x="97" y="376" width="2" height="1" fill="#4a5059"/>
++<rect x="619" y="370" width="3" height="1" fill="#4a5059"/>
++<rect x="688" y="368" width="1" height="1" fill="#4a5059"/>
++<rect x="397" y="390" width="3" height="1" fill="#916c65"/>
++<rect x="466" y="376" width="1" height="1" fill="#916c65"/>
++<rect x="614" y="391" width="1" height="1" fill="#916c65"/>
++</svg>
+diff --git a/assets/chronicle/standard.svg b/assets/chronicle/standard.svg
+new file mode 100644
+index 0000000..b31252d
+--- /dev/null
++++ b/assets/chronicle/standard.svg
+@@ -0,0 +1,202 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="256" height="48" viewBox="0 0 256 48">
++<g transform="translate(0 0)"><path fill="#342c39" d="M3 6h4v39H3z"/><path fill="#daae65" d="M4 5h1v39H4zM3 2h3v4H3z"/>
++<path fill="#bd5053" d="M6 8h1v14h-1z"/><path fill="#f5bb76" d="M6 9h1v1h-1z"/>
++<path fill="#bd5053" d="M7 8h1v14h-1z"/><path fill="#f5bb76" d="M7 9h1v1h-1z"/>
++<path fill="#d76b58" d="M8 8h1v14h-1z"/><path fill="#f5bb76" d="M8 9h1v1h-1z"/>
++<path fill="#d76b58" d="M9 8h1v14h-1z"/><path fill="#f5bb76" d="M9 9h1v1h-1z"/>
++<path fill="#d76b58" d="M10 8h1v14h-1z"/><path fill="#f5bb76" d="M10 9h1v1h-1z"/>
++<path fill="#d76b58" d="M11 8h1v14h-1z"/><path fill="#f5bb76" d="M11 9h1v1h-1z"/>
++<path fill="#ab414e" d="M12 9h1v14h-1z"/><path fill="#f5bb76" d="M12 10h1v1h-1z"/>
++<path fill="#ab414e" d="M13 9h1v14h-1z"/><path fill="#f5bb76" d="M13 10h1v1h-1z"/>
++<path fill="#ab414e" d="M14 9h1v14h-1z"/><path fill="#f5bb76" d="M14 10h1v1h-1z"/>
++<path fill="#ab414e" d="M15 8h1v14h-1z"/><path fill="#f5bb76" d="M15 9h1v1h-1z"/>
++<path fill="#883d4f" d="M16 8h1v14h-1z"/><path fill="#f5bb76" d="M16 9h1v1h-1z"/>
++<path fill="#883d4f" d="M17 8h1v14h-1z"/><path fill="#f5bb76" d="M17 9h1v1h-1z"/>
++<path fill="#883d4f" d="M18 8h1v14h-1z"/><path fill="#f5bb76" d="M18 9h1v1h-1z"/>
++<path fill="#883d4f" d="M19 7h1v14h-1z"/><path fill="#f5bb76" d="M19 8h1v1h-1z"/>
++<path fill="#ab414e" d="M20 7h1v14h-1z"/><path fill="#f5bb76" d="M20 8h1v1h-1z"/>
++<path fill="#ab414e" d="M21 7h1v14h-1z"/><path fill="#f5bb76" d="M21 8h1v1h-1z"/>
++<path fill="#ab414e" d="M22 7h1v14h-1z"/><path fill="#f5bb76" d="M22 8h1v1h-1z"/>
++<path fill="#ab414e" d="M23 6h1v14h-1z"/><path fill="#f5bb76" d="M23 7h1v1h-1z"/>
++<path fill="#bd5053" d="M24 6h1v7h-1z"/><path fill="#f5bb76" d="M24 7h1v1h-1z"/>
++<path fill="#bd5053" d="M25 7h1v7h-1z"/><path fill="#f5bb76" d="M25 8h1v1h-1z"/>
++<path fill="#bd5053" d="M26 7h1v7h-1z"/><path fill="#f5bb76" d="M26 8h1v1h-1z"/>
++<path fill="#bd5053" d="M27 7h1v14h-1z"/><path fill="#f5bb76" d="M27 8h1v1h-1z"/>
++<path fill="#d76b58" d="M28 8h1v14h-1z"/><path fill="#f5bb76" d="M28 9h1v1h-1z"/>
++<path fill="#ffdf9e" d="M14 11h2v3h2v2h-2v3h-2v-3h-2v-2h2z"/></g>
++<g transform="translate(32 0)"><path fill="#342c39" d="M3 6h4v39H3z"/><path fill="#daae65" d="M4 5h1v39H4zM3 2h3v4H3z"/>
++<path fill="#bd5053" d="M6 8h1v14h-1z"/><path fill="#f5bb76" d="M6 9h1v1h-1z"/>
++<path fill="#bd5053" d="M7 8h1v14h-1z"/><path fill="#f5bb76" d="M7 9h1v1h-1z"/>
++<path fill="#d76b58" d="M8 8h1v14h-1z"/><path fill="#f5bb76" d="M8 9h1v1h-1z"/>
++<path fill="#d76b58" d="M9 8h1v14h-1z"/><path fill="#f5bb76" d="M9 9h1v1h-1z"/>
++<path fill="#d76b58" d="M10 8h1v14h-1z"/><path fill="#f5bb76" d="M10 9h1v1h-1z"/>
++<path fill="#d76b58" d="M11 8h1v14h-1z"/><path fill="#f5bb76" d="M11 9h1v1h-1z"/>
++<path fill="#ab414e" d="M12 8h1v14h-1z"/><path fill="#f5bb76" d="M12 9h1v1h-1z"/>
++<path fill="#ab414e" d="M13 8h1v14h-1z"/><path fill="#f5bb76" d="M13 9h1v1h-1z"/>
++<path fill="#ab414e" d="M14 8h1v14h-1z"/><path fill="#f5bb76" d="M14 9h1v1h-1z"/>
++<path fill="#ab414e" d="M15 8h1v14h-1z"/><path fill="#f5bb76" d="M15 9h1v1h-1z"/>
++<path fill="#883d4f" d="M16 8h1v14h-1z"/><path fill="#f5bb76" d="M16 9h1v1h-1z"/>
++<path fill="#883d4f" d="M17 7h1v14h-1z"/><path fill="#f5bb76" d="M17 8h1v1h-1z"/>
++<path fill="#883d4f" d="M18 7h1v14h-1z"/><path fill="#f5bb76" d="M18 8h1v1h-1z"/>
++<path fill="#883d4f" d="M19 7h1v14h-1z"/><path fill="#f5bb76" d="M19 8h1v1h-1z"/>
++<path fill="#ab414e" d="M20 7h1v14h-1z"/><path fill="#f5bb76" d="M20 8h1v1h-1z"/>
++<path fill="#ab414e" d="M21 7h1v14h-1z"/><path fill="#f5bb76" d="M21 8h1v1h-1z"/>
++<path fill="#ab414e" d="M22 7h1v14h-1z"/><path fill="#f5bb76" d="M22 8h1v1h-1z"/>
++<path fill="#ab414e" d="M23 7h1v14h-1z"/><path fill="#f5bb76" d="M23 8h1v1h-1z"/>
++<path fill="#bd5053" d="M24 7h1v7h-1z"/><path fill="#f5bb76" d="M24 8h1v1h-1z"/>
++<path fill="#bd5053" d="M25 8h1v7h-1z"/><path fill="#f5bb76" d="M25 9h1v1h-1z"/>
++<path fill="#bd5053" d="M26 8h1v7h-1z"/><path fill="#f5bb76" d="M26 9h1v1h-1z"/>
++<path fill="#bd5053" d="M27 9h1v14h-1z"/><path fill="#f5bb76" d="M27 10h1v1h-1z"/>
++<path fill="#d76b58" d="M28 9h1v14h-1z"/><path fill="#f5bb76" d="M28 10h1v1h-1z"/>
++<path fill="#ffdf9e" d="M14 11h2v3h2v2h-2v3h-2v-3h-2v-2h2z"/></g>
++<g transform="translate(64 0)"><path fill="#342c39" d="M3 6h4v39H3z"/><path fill="#daae65" d="M4 5h1v39H4zM3 2h3v4H3z"/>
++<path fill="#d76b58" d="M6 8h1v14h-1z"/><path fill="#f5bb76" d="M6 9h1v1h-1z"/>
++<path fill="#d76b58" d="M7 8h1v14h-1z"/><path fill="#f5bb76" d="M7 9h1v1h-1z"/>
++<path fill="#ab414e" d="M8 8h1v14h-1z"/><path fill="#f5bb76" d="M8 9h1v1h-1z"/>
++<path fill="#ab414e" d="M9 8h1v14h-1z"/><path fill="#f5bb76" d="M9 9h1v1h-1z"/>
++<path fill="#ab414e" d="M10 8h1v14h-1z"/><path fill="#f5bb76" d="M10 9h1v1h-1z"/>
++<path fill="#ab414e" d="M11 8h1v14h-1z"/><path fill="#f5bb76" d="M11 9h1v1h-1z"/>
++<path fill="#883d4f" d="M12 8h1v14h-1z"/><path fill="#f5bb76" d="M12 9h1v1h-1z"/>
++<path fill="#883d4f" d="M13 8h1v14h-1z"/><path fill="#f5bb76" d="M13 9h1v1h-1z"/>
++<path fill="#883d4f" d="M14 8h1v14h-1z"/><path fill="#f5bb76" d="M14 9h1v1h-1z"/>
++<path fill="#883d4f" d="M15 7h1v14h-1z"/><path fill="#f5bb76" d="M15 8h1v1h-1z"/>
++<path fill="#ab414e" d="M16 7h1v14h-1z"/><path fill="#f5bb76" d="M16 8h1v1h-1z"/>
++<path fill="#ab414e" d="M17 7h1v14h-1z"/><path fill="#f5bb76" d="M17 8h1v1h-1z"/>
++<path fill="#ab414e" d="M18 7h1v14h-1z"/><path fill="#f5bb76" d="M18 8h1v1h-1z"/>
++<path fill="#ab414e" d="M19 7h1v14h-1z"/><path fill="#f5bb76" d="M19 8h1v1h-1z"/>
++<path fill="#bd5053" d="M20 7h1v14h-1z"/><path fill="#f5bb76" d="M20 8h1v1h-1z"/>
++<path fill="#bd5053" d="M21 7h1v14h-1z"/><path fill="#f5bb76" d="M21 8h1v1h-1z"/>
++<path fill="#bd5053" d="M22 8h1v14h-1z"/><path fill="#f5bb76" d="M22 9h1v1h-1z"/>
++<path fill="#bd5053" d="M23 8h1v14h-1z"/><path fill="#f5bb76" d="M23 9h1v1h-1z"/>
++<path fill="#d76b58" d="M24 9h1v7h-1z"/><path fill="#f5bb76" d="M24 10h1v1h-1z"/>
++<path fill="#d76b58" d="M25 9h1v7h-1z"/><path fill="#f5bb76" d="M25 10h1v1h-1z"/>
++<path fill="#d76b58" d="M26 9h1v7h-1z"/><path fill="#f5bb76" d="M26 10h1v1h-1z"/>
++<path fill="#d76b58" d="M27 10h1v14h-1z"/><path fill="#f5bb76" d="M27 11h1v1h-1z"/>
++<path fill="#ab414e" d="M28 10h1v14h-1z"/><path fill="#f5bb76" d="M28 11h1v1h-1z"/>
++<path fill="#ffdf9e" d="M14 11h2v3h2v2h-2v3h-2v-3h-2v-2h2z"/></g>
++<g transform="translate(96 0)"><path fill="#342c39" d="M3 6h4v39H3z"/><path fill="#daae65" d="M4 5h1v39H4zM3 2h3v4H3z"/>
++<path fill="#d76b58" d="M6 8h1v14h-1z"/><path fill="#f5bb76" d="M6 9h1v1h-1z"/>
++<path fill="#d76b58" d="M7 8h1v14h-1z"/><path fill="#f5bb76" d="M7 9h1v1h-1z"/>
++<path fill="#ab414e" d="M8 8h1v14h-1z"/><path fill="#f5bb76" d="M8 9h1v1h-1z"/>
++<path fill="#ab414e" d="M9 8h1v14h-1z"/><path fill="#f5bb76" d="M9 9h1v1h-1z"/>
++<path fill="#ab414e" d="M10 8h1v14h-1z"/><path fill="#f5bb76" d="M10 9h1v1h-1z"/>
++<path fill="#ab414e" d="M11 8h1v14h-1z"/><path fill="#f5bb76" d="M11 9h1v1h-1z"/>
++<path fill="#883d4f" d="M12 8h1v14h-1z"/><path fill="#f5bb76" d="M12 9h1v1h-1z"/>
++<path fill="#883d4f" d="M13 7h1v14h-1z"/><path fill="#f5bb76" d="M13 8h1v1h-1z"/>
++<path fill="#883d4f" d="M14 7h1v14h-1z"/><path fill="#f5bb76" d="M14 8h1v1h-1z"/>
++<path fill="#883d4f" d="M15 7h1v14h-1z"/><path fill="#f5bb76" d="M15 8h1v1h-1z"/>
++<path fill="#ab414e" d="M16 7h1v14h-1z"/><path fill="#f5bb76" d="M16 8h1v1h-1z"/>
++<path fill="#ab414e" d="M17 7h1v14h-1z"/><path fill="#f5bb76" d="M17 8h1v1h-1z"/>
++<path fill="#ab414e" d="M18 7h1v14h-1z"/><path fill="#f5bb76" d="M18 8h1v1h-1z"/>
++<path fill="#ab414e" d="M19 8h1v14h-1z"/><path fill="#f5bb76" d="M19 9h1v1h-1z"/>
++<path fill="#bd5053" d="M20 8h1v14h-1z"/><path fill="#f5bb76" d="M20 9h1v1h-1z"/>
++<path fill="#bd5053" d="M21 8h1v14h-1z"/><path fill="#f5bb76" d="M21 9h1v1h-1z"/>
++<path fill="#bd5053" d="M22 9h1v14h-1z"/><path fill="#f5bb76" d="M22 10h1v1h-1z"/>
++<path fill="#bd5053" d="M23 9h1v14h-1z"/><path fill="#f5bb76" d="M23 10h1v1h-1z"/>
++<path fill="#d76b58" d="M24 10h1v7h-1z"/><path fill="#f5bb76" d="M24 11h1v1h-1z"/>
++<path fill="#d76b58" d="M25 10h1v7h-1z"/><path fill="#f5bb76" d="M25 11h1v1h-1z"/>
++<path fill="#d76b58" d="M26 10h1v7h-1z"/><path fill="#f5bb76" d="M26 11h1v1h-1z"/>
++<path fill="#d76b58" d="M27 10h1v14h-1z"/><path fill="#f5bb76" d="M27 11h1v1h-1z"/>
++<path fill="#ab414e" d="M28 10h1v14h-1z"/><path fill="#f5bb76" d="M28 11h1v1h-1z"/>
++<path fill="#ffdf9e" d="M14 11h2v3h2v2h-2v3h-2v-3h-2v-2h2z"/></g>
++<g transform="translate(128 0)"><path fill="#342c39" d="M3 6h4v39H3z"/><path fill="#daae65" d="M4 5h1v39H4zM3 2h3v4H3z"/>
++<path fill="#ab414e" d="M6 8h1v14h-1z"/><path fill="#f5bb76" d="M6 9h1v1h-1z"/>
++<path fill="#ab414e" d="M7 8h1v14h-1z"/><path fill="#f5bb76" d="M7 9h1v1h-1z"/>
++<path fill="#883d4f" d="M8 8h1v14h-1z"/><path fill="#f5bb76" d="M8 9h1v1h-1z"/>
++<path fill="#883d4f" d="M9 8h1v14h-1z"/><path fill="#f5bb76" d="M9 9h1v1h-1z"/>
++<path fill="#883d4f" d="M10 8h1v14h-1z"/><path fill="#f5bb76" d="M10 9h1v1h-1z"/>
++<path fill="#883d4f" d="M11 8h1v14h-1z"/><path fill="#f5bb76" d="M11 9h1v1h-1z"/>
++<path fill="#ab414e" d="M12 7h1v14h-1z"/><path fill="#f5bb76" d="M12 8h1v1h-1z"/>
++<path fill="#ab414e" d="M13 7h1v14h-1z"/><path fill="#f5bb76" d="M13 8h1v1h-1z"/>
++<path fill="#ab414e" d="M14 7h1v14h-1z"/><path fill="#f5bb76" d="M14 8h1v1h-1z"/>
++<path fill="#ab414e" d="M15 8h1v14h-1z"/><path fill="#f5bb76" d="M15 9h1v1h-1z"/>
++<path fill="#bd5053" d="M16 8h1v14h-1z"/><path fill="#f5bb76" d="M16 9h1v1h-1z"/>
++<path fill="#bd5053" d="M17 8h1v14h-1z"/><path fill="#f5bb76" d="M17 9h1v1h-1z"/>
++<path fill="#bd5053" d="M18 8h1v14h-1z"/><path fill="#f5bb76" d="M18 9h1v1h-1z"/>
++<path fill="#bd5053" d="M19 9h1v14h-1z"/><path fill="#f5bb76" d="M19 10h1v1h-1z"/>
++<path fill="#d76b58" d="M20 9h1v14h-1z"/><path fill="#f5bb76" d="M20 10h1v1h-1z"/>
++<path fill="#d76b58" d="M21 9h1v14h-1z"/><path fill="#f5bb76" d="M21 10h1v1h-1z"/>
++<path fill="#d76b58" d="M22 9h1v14h-1z"/><path fill="#f5bb76" d="M22 10h1v1h-1z"/>
++<path fill="#d76b58" d="M23 10h1v14h-1z"/><path fill="#f5bb76" d="M23 11h1v1h-1z"/>
++<path fill="#ab414e" d="M24 10h1v7h-1z"/><path fill="#f5bb76" d="M24 11h1v1h-1z"/>
++<path fill="#ab414e" d="M25 9h1v7h-1z"/><path fill="#f5bb76" d="M25 10h1v1h-1z"/>
++<path fill="#ab414e" d="M26 9h1v7h-1z"/><path fill="#f5bb76" d="M26 10h1v1h-1z"/>
++<path fill="#ab414e" d="M27 9h1v14h-1z"/><path fill="#f5bb76" d="M27 10h1v1h-1z"/>
++<path fill="#883d4f" d="M28 8h1v14h-1z"/><path fill="#f5bb76" d="M28 9h1v1h-1z"/>
++<path fill="#ffdf9e" d="M14 11h2v3h2v2h-2v3h-2v-3h-2v-2h2z"/></g>
++<g transform="translate(160 0)"><path fill="#342c39" d="M3 6h4v39H3z"/><path fill="#daae65" d="M4 5h1v39H4zM3 2h3v4H3z"/>
++<path fill="#ab414e" d="M6 8h1v14h-1z"/><path fill="#f5bb76" d="M6 9h1v1h-1z"/>
++<path fill="#ab414e" d="M7 8h1v14h-1z"/><path fill="#f5bb76" d="M7 9h1v1h-1z"/>
++<path fill="#883d4f" d="M8 8h1v14h-1z"/><path fill="#f5bb76" d="M8 9h1v1h-1z"/>
++<path fill="#883d4f" d="M9 8h1v14h-1z"/><path fill="#f5bb76" d="M9 9h1v1h-1z"/>
++<path fill="#883d4f" d="M10 8h1v14h-1z"/><path fill="#f5bb76" d="M10 9h1v1h-1z"/>
++<path fill="#883d4f" d="M11 8h1v14h-1z"/><path fill="#f5bb76" d="M11 9h1v1h-1z"/>
++<path fill="#ab414e" d="M12 8h1v14h-1z"/><path fill="#f5bb76" d="M12 9h1v1h-1z"/>
++<path fill="#ab414e" d="M13 8h1v14h-1z"/><path fill="#f5bb76" d="M13 9h1v1h-1z"/>
++<path fill="#ab414e" d="M14 8h1v14h-1z"/><path fill="#f5bb76" d="M14 9h1v1h-1z"/>
++<path fill="#ab414e" d="M15 8h1v14h-1z"/><path fill="#f5bb76" d="M15 9h1v1h-1z"/>
++<path fill="#bd5053" d="M16 8h1v14h-1z"/><path fill="#f5bb76" d="M16 9h1v1h-1z"/>
++<path fill="#bd5053" d="M17 9h1v14h-1z"/><path fill="#f5bb76" d="M17 10h1v1h-1z"/>
++<path fill="#bd5053" d="M18 9h1v14h-1z"/><path fill="#f5bb76" d="M18 10h1v1h-1z"/>
++<path fill="#bd5053" d="M19 9h1v14h-1z"/><path fill="#f5bb76" d="M19 10h1v1h-1z"/>
++<path fill="#d76b58" d="M20 9h1v14h-1z"/><path fill="#f5bb76" d="M20 10h1v1h-1z"/>
++<path fill="#d76b58" d="M21 9h1v14h-1z"/><path fill="#f5bb76" d="M21 10h1v1h-1z"/>
++<path fill="#d76b58" d="M22 9h1v14h-1z"/><path fill="#f5bb76" d="M22 10h1v1h-1z"/>
++<path fill="#d76b58" d="M23 9h1v14h-1z"/><path fill="#f5bb76" d="M23 10h1v1h-1z"/>
++<path fill="#ab414e" d="M24 9h1v7h-1z"/><path fill="#f5bb76" d="M24 10h1v1h-1z"/>
++<path fill="#ab414e" d="M25 8h1v7h-1z"/><path fill="#f5bb76" d="M25 9h1v1h-1z"/>
++<path fill="#ab414e" d="M26 8h1v7h-1z"/><path fill="#f5bb76" d="M26 9h1v1h-1z"/>
++<path fill="#ab414e" d="M27 7h1v14h-1z"/><path fill="#f5bb76" d="M27 8h1v1h-1z"/>
++<path fill="#883d4f" d="M28 7h1v14h-1z"/><path fill="#f5bb76" d="M28 8h1v1h-1z"/>
++<path fill="#ffdf9e" d="M14 11h2v3h2v2h-2v3h-2v-3h-2v-2h2z"/></g>
++<g transform="translate(192 0)"><path fill="#342c39" d="M3 6h4v39H3z"/><path fill="#daae65" d="M4 5h1v39H4zM3 2h3v4H3z"/>
++<path fill="#883d4f" d="M6 8h1v14h-1z"/><path fill="#f5bb76" d="M6 9h1v1h-1z"/>
++<path fill="#883d4f" d="M7 8h1v14h-1z"/><path fill="#f5bb76" d="M7 9h1v1h-1z"/>
++<path fill="#ab414e" d="M8 8h1v14h-1z"/><path fill="#f5bb76" d="M8 9h1v1h-1z"/>
++<path fill="#ab414e" d="M9 8h1v14h-1z"/><path fill="#f5bb76" d="M9 9h1v1h-1z"/>
++<path fill="#ab414e" d="M10 8h1v14h-1z"/><path fill="#f5bb76" d="M10 9h1v1h-1z"/>
++<path fill="#ab414e" d="M11 8h1v14h-1z"/><path fill="#f5bb76" d="M11 9h1v1h-1z"/>
++<path fill="#bd5053" d="M12 8h1v14h-1z"/><path fill="#f5bb76" d="M12 9h1v1h-1z"/>
++<path fill="#bd5053" d="M13 8h1v14h-1z"/><path fill="#f5bb76" d="M13 9h1v1h-1z"/>
++<path fill="#bd5053" d="M14 8h1v14h-1z"/><path fill="#f5bb76" d="M14 9h1v1h-1z"/>
++<path fill="#bd5053" d="M15 9h1v14h-1z"/><path fill="#f5bb76" d="M15 10h1v1h-1z"/>
++<path fill="#d76b58" d="M16 9h1v14h-1z"/><path fill="#f5bb76" d="M16 10h1v1h-1z"/>
++<path fill="#d76b58" d="M17 9h1v14h-1z"/><path fill="#f5bb76" d="M17 10h1v1h-1z"/>
++<path fill="#d76b58" d="M18 9h1v14h-1z"/><path fill="#f5bb76" d="M18 10h1v1h-1z"/>
++<path fill="#d76b58" d="M19 9h1v14h-1z"/><path fill="#f5bb76" d="M19 10h1v1h-1z"/>
++<path fill="#ab414e" d="M20 9h1v14h-1z"/><path fill="#f5bb76" d="M20 10h1v1h-1z"/>
++<path fill="#ab414e" d="M21 9h1v14h-1z"/><path fill="#f5bb76" d="M21 10h1v1h-1z"/>
++<path fill="#ab414e" d="M22 8h1v14h-1z"/><path fill="#f5bb76" d="M22 9h1v1h-1z"/>
++<path fill="#ab414e" d="M23 8h1v14h-1z"/><path fill="#f5bb76" d="M23 9h1v1h-1z"/>
++<path fill="#883d4f" d="M24 7h1v7h-1z"/><path fill="#f5bb76" d="M24 8h1v1h-1z"/>
++<path fill="#883d4f" d="M25 7h1v7h-1z"/><path fill="#f5bb76" d="M25 8h1v1h-1z"/>
++<path fill="#883d4f" d="M26 7h1v7h-1z"/><path fill="#f5bb76" d="M26 8h1v1h-1z"/>
++<path fill="#883d4f" d="M27 6h1v14h-1z"/><path fill="#f5bb76" d="M27 7h1v1h-1z"/>
++<path fill="#ab414e" d="M28 6h1v14h-1z"/><path fill="#f5bb76" d="M28 7h1v1h-1z"/>
++<path fill="#ffdf9e" d="M14 11h2v3h2v2h-2v3h-2v-3h-2v-2h2z"/></g>
++<g transform="translate(224 0)"><path fill="#342c39" d="M3 6h4v39H3z"/><path fill="#daae65" d="M4 5h1v39H4zM3 2h3v4H3z"/>
++<path fill="#883d4f" d="M6 8h1v14h-1z"/><path fill="#f5bb76" d="M6 9h1v1h-1z"/>
++<path fill="#883d4f" d="M7 8h1v14h-1z"/><path fill="#f5bb76" d="M7 9h1v1h-1z"/>
++<path fill="#ab414e" d="M8 8h1v14h-1z"/><path fill="#f5bb76" d="M8 9h1v1h-1z"/>
++<path fill="#ab414e" d="M9 8h1v14h-1z"/><path fill="#f5bb76" d="M9 9h1v1h-1z"/>
++<path fill="#ab414e" d="M10 8h1v14h-1z"/><path fill="#f5bb76" d="M10 9h1v1h-1z"/>
++<path fill="#ab414e" d="M11 8h1v14h-1z"/><path fill="#f5bb76" d="M11 9h1v1h-1z"/>
++<path fill="#bd5053" d="M12 8h1v14h-1z"/><path fill="#f5bb76" d="M12 9h1v1h-1z"/>
++<path fill="#bd5053" d="M13 9h1v14h-1z"/><path fill="#f5bb76" d="M13 10h1v1h-1z"/>
++<path fill="#bd5053" d="M14 9h1v14h-1z"/><path fill="#f5bb76" d="M14 10h1v1h-1z"/>
++<path fill="#bd5053" d="M15 9h1v14h-1z"/><path fill="#f5bb76" d="M15 10h1v1h-1z"/>
++<path fill="#d76b58" d="M16 9h1v14h-1z"/><path fill="#f5bb76" d="M16 10h1v1h-1z"/>
++<path fill="#d76b58" d="M17 9h1v14h-1z"/><path fill="#f5bb76" d="M17 10h1v1h-1z"/>
++<path fill="#d76b58" d="M18 9h1v14h-1z"/><path fill="#f5bb76" d="M18 10h1v1h-1z"/>
++<path fill="#d76b58" d="M19 8h1v14h-1z"/><path fill="#f5bb76" d="M19 9h1v1h-1z"/>
++<path fill="#ab414e" d="M20 8h1v14h-1z"/><path fill="#f5bb76" d="M20 9h1v1h-1z"/>
++<path fill="#ab414e" d="M21 8h1v14h-1z"/><path fill="#f5bb76" d="M21 9h1v1h-1z"/>
++<path fill="#ab414e" d="M22 7h1v14h-1z"/><path fill="#f5bb76" d="M22 8h1v1h-1z"/>
++<path fill="#ab414e" d="M23 7h1v14h-1z"/><path fill="#f5bb76" d="M23 8h1v1h-1z"/>
++<path fill="#883d4f" d="M24 6h1v7h-1z"/><path fill="#f5bb76" d="M24 7h1v1h-1z"/>
++<path fill="#883d4f" d="M25 6h1v7h-1z"/><path fill="#f5bb76" d="M25 7h1v1h-1z"/>
++<path fill="#883d4f" d="M26 6h1v7h-1z"/><path fill="#f5bb76" d="M26 7h1v1h-1z"/>
++<path fill="#883d4f" d="M27 6h1v14h-1z"/><path fill="#f5bb76" d="M27 7h1v1h-1z"/>
++<path fill="#ab414e" d="M28 6h1v14h-1z"/><path fill="#f5bb76" d="M28 7h1v1h-1z"/>
++<path fill="#ffdf9e" d="M14 11h2v3h2v2h-2v3h-2v-3h-2v-2h2z"/></g>
++</svg>
+diff --git a/scripts/autotest.gd b/scripts/autotest.gd
+index 541fd11..b8cc5de 100644
+--- a/scripts/autotest.gd
++++ b/scripts/autotest.gd
+@@ -232,6 +232,8 @@ func _buttons(n) -> Array:
+ 
+ 
+ func shot(n: String) -> void :
++	if DisplayServer.get_name() == "headless":
++		return
+ 	await get_tree().process_frame
+ 	await get_tree().process_frame
+ 	var tex = get_viewport().get_texture()
+@@ -1546,6 +1548,9 @@ func _all_bodies(n: Node) -> Array:
+ 
+ 
+ func _run() -> void :
++	if mode == "--auto-frontier":
++		await _frontier()
++		return
+ 	if mode == "--auto-art":
+ 		await _art()
+ 		return
+@@ -2013,3 +2018,60 @@ func _select(id: String) -> void :
+ 	if Game.add_item(id, 1) > 0:
+ 		a[a.size() - 1] = {"id": id, "c": 1}
+ 	_select(id)
++
++func _press_named(label: String) -> bool:
++	for button in _buttons(w.hud.window):
++		if button.text.begins_with(label) and not button.disabled:
++			button.pressed.emit()
++			return true
++	return false
++
++func _frontier() -> void:
++	const Frontier = preload("res://scripts/frontier.gd")
++	const Mods = preload("res://scripts/recipe_mods.gd")
++	var data := {"name": "Летописец", "gender": "m", "prof": "warrior", "seed": 771}
++	data["look"] = main.current._look()
++	main.start_new(data)
++	await wait(0.8)
++	w = main.current
++	await _skip_cut()
++	close_ui()
++	var key: String = w.kingdom_key_here()
++	Game.P().gold = 100
++	w.hud.open_inventory("hero")
++	_chk(_press_named("Пограничный совет"), "council reachable from inventory")
++	_chk(_press_named("Снарядить"), "muster available")
++	_chk(Game.P().gold == 88 and Frontier.campaign(key).army == 23, "muster changes treasury and army")
++	Game.state.time += Game.DAY_MIN
++	_chk(Frontier.campaign(key).enemy < 24, "daily battle")
++	_chk(_press_named("Отправить посла"), "treaty available")
++	_chk(Game.P().gold == 64 and Frontier.campaign(key).truce, "paid treaty")
++	for chapter in 2:
++		_chk(_press_named("Открыть разлом"), "rift portal reachable")
++		await wait(0.3)
++		_chk(Game.state.cave == Frontier.REALMS[chapter], "correct realm")
++		var champion = null
++		for mob in w.mobs():
++			if mob.kind == Frontier.BOSSES[chapter]:
++				champion = mob
++		if champion == null:
++			say("FAIL missing champion")
++			get_tree().quit(1)
++			return
++		champion.take_damage(999999, w.player.position)
++		_chk(Game.state.rift_chapter == chapter + 1, "boss advances narrative")
++		w.exit_cave()
++		await wait(0.3)
++		w.autosave()
++		_chk(Game.read_save().rift_chapter == chapter + 1, "chapter persisted")
++		Frontier.council(w.hud)
++	close_ui()
++	var mod := Mods.install(Mods.EXAMPLE, Db.ITEMS, Db.RECIPES)
++	_chk(mod.begins_with("Готово"), "sample recipe installed")
++	var recovered := []
++	Mods.load_all(Db.ITEMS, recovered)
++	_chk(recovered.size() > 0 and recovered[0].o == "potion_hp", "recipe survives reload")
++	_chk(Mods.recipe({"id":"bad","output":"missing"}, Db.ITEMS).is_empty(), "invalid mod rejected")
++	_chk(preload("res://scripts/living_world.gd").season(15) == "Лето", "season transition")
++	say("FRONTIER DONE")
++	get_tree().quit()
+diff --git a/scripts/boss.gd b/scripts/boss.gd
+index 49ed472..71437f0 100644
+--- a/scripts/boss.gd
++++ b/scripts/boss.gd
+@@ -7,6 +7,7 @@ var t_cast: = 1.5
+ var t_summon: = 6.0
+ var t_special: = 4.0
+ var phase2: = false
++var seal_timer := 4.0
+ var _bob: = 0.0
+ var _swing: = -1.0
+ var _target_pos: = Vector2.ZERO
+@@ -94,6 +95,15 @@ func _physics_process(delta: float) -> void :
+ 		move_and_slide()
+ 		_anim_custom(delta, velocity.length() > 5.0)
+ 		return
++	if kind in ["ash_regent", "glass_oracle"]:
++		seal_timer -= delta
++		if seal_timer <= 0:
++			seal_timer = 3.0 if phase2 else 5.0
++			var glass := kind == "glass_oracle"
++			var tint := Color("#66ddeda0") if glass else Color("#ff924ba0")
++			for i in (6 if glass else 3):
++				var offset := Vector2.from_angle(i * TAU / 6.0) * 64.0 if glass else Vector2(i - 1, 0) * 56.0
++				_add_hazard(p.position + offset, 27, 2.5, dmg * 0.7, tint)
+ 	match big:
+ 		"witch":
+ 			_witch(delta, p)
+@@ -139,7 +149,7 @@ func _witch(delta: float, p) -> void :
+ 			var mm = world.spawn_mob("bat" if i % 2 == 0 else "slime", position + Vector2(cos(a), sin(a)) * 50.0, "minion", 1.2)
+ 			if mm != null:
+ 				mm.always_aggro = true
+-		world.hud.toast("Ведьма призывает слуг!", Color(0.7, 1, 0.6))
++		world.hud.toast("%s призывает слуг!" % data["n"], Color(0.7, 1, 0.6))
+ 	if phase2:
+ 		t_special -= delta
+ 		if t_special <= 0.0:
+@@ -423,3 +433,8 @@ func die() -> void :
+ 	world.hud.banner("%s повержен%s!" % [data["n"], "а" if big == "witch" else ""], "Великая победа! Трофеи ваши")
+ 	Game.sfx("levelup.ogg")
+ 	super.die()
++
++func _exit_tree() -> void:
++	for hazard in hazards:
++		if is_instance_valid(hazard.n):
++			hazard.n.queue_free()
+diff --git a/scripts/db.gd b/scripts/db.gd
+index 378d653..e1eccfb 100644
+--- a/scripts/db.gd
++++ b/scripts/db.gd
+@@ -615,6 +615,14 @@ func _init() -> void :
+ 	RECIPES = RECIPES_BASE.duplicate(true)
+ 	MOBS = MOBS_BASE.duplicate(true)
+ 	GenScript.build(ITEMS, RECIPES, MOBS)
++	for spec in [["ash_regent", "Пепельный регент", "b74b36", 750], ["glass_oracle", "Оракул стекла", "51c2c8", 1050]]:
++		var boss: Dictionary = MOBS["witch"].duplicate(true)
++		boss["n"] = spec[1]
++		boss["hp"] = spec[3]
++		boss["look"]["torso_col"] = spec[2]
++		boss["look"]["hat_col"] = spec[2]
++		MOBS[spec[0]] = boss
++	preload("res://scripts/recipe_mods.gd").load_all(ITEMS, RECIPES)
+ 
+ 
+ func item(id: String) -> Dictionary:
+diff --git a/scripts/frontier.gd b/scripts/frontier.gd
+new file mode 100644
+index 0000000..13bfd3d
+--- /dev/null
++++ b/scripts/frontier.gd
+@@ -0,0 +1,98 @@
++extends RefCounted
++
++const REALMS := ["rift:ember", "rift:glass"]
++const NAMES := ["Пепельная переправа", "Стеклянное море"]
++const BOSSES := ["ash_regent", "glass_oracle"]
++const UI := preload("res://scripts/ui.gd")
++
++static func campaign(key: String) -> Dictionary:
++	var fronts: Dictionary = Game.state.get("frontiers", {})
++	if not fronts.has(key):
++		fronts[key] = {"army": 15, "enemy": 24, "day": Game.day(), "truce": false, "victory": false}
++	Game.state["frontiers"] = fronts
++	var f: Dictionary = fronts[key]
++	var days := maxi(0, Game.day() - int(f.day))
++	if days > 0 and not f.truce and not f.victory:
++		var rounds := mini(days, 24)
++		for i in rounds:
++			var damage := maxi(1, int(f.army) / 5)
++			f.army = maxi(0, int(f.army) - maxi(1, int(f.enemy) / 8))
++			f.enemy = maxi(0, int(f.enemy) - damage) if damage > 1 or f.army > 0 else f.enemy
++			if f.enemy == 0:
++				f.victory = true
++				break
++	f.day = Game.day()
++	return f
++
++static func council(hud) -> void:
++	var list: VBoxContainer = hud._scroll(hud._window("Пограничный совет", 478, 320))
++	if Net.guest() or hud.world.mode != "over":
++		list.add_child(UI.label("Совет доступен хозяину мира на поверхности.", 12))
++		return
++	var key: String = hud.world.kingdom_key_here()
++	var xy := key.split(",")
++	var home := Vector2i(int(xy[0]), int(xy[1]))
++	var f := campaign(key)
++	var other: String = hud.world.gen.kingdom_name(home + Vector2i.RIGHT)
++	list.add_child(UI.title(hud.world.gen.kingdom_name(home) + "  ·  " + other, 14))
++	var status := "Соглашение о мире" if f.truce else ("Рубеж удержан" if f.victory else "Война за переправу")
++	list.add_child(UI.label("%s   ·   Ополчение %d   ·   Силы соседа %d" % [status, f.army, f.enemy], 11))
++	if not f.truce and not f.victory:
++		list.add_child(UI.label("На рассвете армии вступают в бой. Совет принимает ваше решение.", 10))
++		for option in [["Снарядить 8 бойцов · 12 зол.", 12], ["Отправить посла · 24 зол.", 24]]:
++			var cost: int = option[1]
++			var b := UI.button(option[0], null, func():
++				if Game.P().gold < cost or f.victory or f.truce or not list.is_visible_in_tree():
++					return
++				list.hide()
++				Game.P().gold -= cost
++				if cost == 12:
++					f.army += 8
++				else:
++					f.truce = true
++				hud.world.autosave()
++				council(hud))
++			b.disabled = Game.P().gold < cost
++			list.add_child(b)
++	var chapter := int(Game.state.get("rift_chapter", 0))
++	list.add_child(UI.title("Летопись переправы", 14))
++	var narrative := ["Гонец принёс оплавленную корону. За переправой кто-то снова зажёг погребальные башни.", "Регент пал. В его короне остался осколок моря. По ту сторону стекла вас ждёт Оракул.", "Оракул отпустил пленников. Караваны снова идут через переправу, и летопись хранит ваше имя."]
++	var story := UI.label(narrative[clampi(chapter, 0, 2)], 11)
++	story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	list.add_child(story)
++	if chapter < 2:
++		var gate := UI.button("Открыть разлом · " + str(NAMES[chapter]), null, func():
++			hud._close()
++			hud.world.enter_cave(REALMS[chapter])
++			hud.world.autosave())
++		gate.disabled = not f.truce and not f.victory
++		list.add_child(gate)
++		if gate.disabled:
++			list.add_child(UI.label("Чтобы открыть путь, заключите мир или удержите рубеж.", 10))
++
++static func populate(world, chapter: int) -> void:
++	var cells: Array = world.cave_data.floor
++	var champion := Vector2.ZERO
++	var distance := -1.0
++	for cell: Vector2i in cells:
++		var at: Vector2 = world.cave_node.position + Vector2(cell * 32) + Vector2(16,16)
++		var d := at.distance_squared_to(world.player.position)
++		if d > distance:
++			distance = d
++			champion = at
++	if distance >= 0 and int(Game.state.get("rift_chapter", 0)) == chapter:
++		world.spawn_mob(BOSSES[chapter], champion, "cave", 1.0)
++	for i in mini(12, cells.size()):
++		var at: Vector2 = world.cave_node.position + Vector2(cells[i] * 32) + Vector2(16,16)
++		if at.distance_to(world.player.position) > 240:
++			world.spawn_mob("skeleton" if chapter == 0 else "eyeball", at, "cave", 1.0 + chapter * 0.25)
++	world.hud.banner(NAMES[chapter], "Найдите хранителя разлома. Лестница ведёт обратно.")
++
++static func defeated(world, kind: String) -> void:
++	var chapter := BOSSES.find(kind)
++	if chapter < 0 or int(Game.state.get("rift_chapter", 0)) != chapter:
++		return
++	Game.state["rift_chapter"] = chapter + 1
++	Game.P().gold += 50 * (chapter + 1)
++	world.hud.banner("Разлом запечатан", "Вернитесь в пограничный совет")
++	world.autosave()
+diff --git a/scripts/game.gd b/scripts/game.gd
+index f3d7fe5..64b63a4 100644
+--- a/scripts/game.gd
++++ b/scripts/game.gd
+@@ -18,7 +18,7 @@ var _cache: Dictionary = {}
+ var _sfx_count: = 0
+ const GRAPHICS_NAMES = ["Низкая", "Средняя", "Высокая", "Ультра"]
+ const FPS_LIMITS = [30, 60, 90, 120, 0]
+-var settings: = {"music": 0.7, "sfx": 0.9, "joy": 1.0, "last_ip": "", "quality": 1, "fps_limit": 60, "show_fps": false}
++var settings: = {"music": 0.7, "sfx": 0.9, "joy": 1.0, "last_ip": "", "server_address": "", "server_port": 7777, "quality": 1, "fps_limit": 60, "show_fps": false}
+ var fps_overlay: CanvasLayer
+ var fps_label: Label
+ var fps_timer := 0.0
+diff --git a/scripts/hud.gd b/scripts/hud.gd
+index accaba1..c07b07c 100644
+--- a/scripts/hud.gd
++++ b/scripts/hud.gd
+@@ -1186,6 +1186,7 @@ func _inv_hero(v: VBoxContainer) -> void :
+ 		col.add_child(UI.label("♥ %s (в браке с %d дня)" % [sp["name"], int(sp.get("wed_day", 1))], 11, Color(1, 0.6, 0.75)))
+ 	for c in Game.state["children"]:
+ 		col.add_child(UI.label("  Ребёнок: %s" % c["name"], 10))
++	col.add_child(UI.button("Пограничный совет", null, func(): preload("res://scripts/frontier.gd").council(self)))
+ 	col.add_child(UI.label("Королевства", 13, UI.GOLD))
+ 	var rep: Dictionary = Game.state["rep"]
+ 	if rep.is_empty():
+diff --git a/scripts/lpc.gd b/scripts/lpc.gd
+index 70002bf..74e7b0a 100644
+--- a/scripts/lpc.gd
++++ b/scripts/lpc.gd
+@@ -21,6 +21,7 @@ var frame_f: = 0.0
+ var moving: = false
+ var playing_once: = false
+ var speed_mul: = 1.0
++var last_pose := -1
+ 
+ 
+ func set_look(l: Dictionary) -> void :
+@@ -84,6 +85,7 @@ static func tex_for(key: String, a: String) -> Texture2D:
+ 
+ 
+ func _apply_anim() -> void :
++	last_pose = -1
+ 	var spec: Dictionary = ANIM[anim]
+ 	for L in layers:
+ 		var s: Sprite2D = L["sprite"]
+@@ -104,6 +106,10 @@ func _apply_frame() -> void :
+ 	var col: = int(frame_f) % cols
+ 	if anim == "walk" and not moving:
+ 		col = 0
++	var pose := dir * 16 + col
++	if pose == last_pose:
++		return
++	last_pose = pose
+ 	for L in layers:
+ 		var s: Sprite2D = L["sprite"]
+ 		if not s.visible:
+diff --git a/scripts/menu.gd b/scripts/menu.gd
+index 909adba..c634d09 100644
+--- a/scripts/menu.gd
++++ b/scripts/menu.gd
+@@ -6,8 +6,6 @@ const WorldGen: = preload("res://scripts/worldgen.gd")
+ const LpcScript: = preload("res://scripts/lpc.gd")
+ 
+ var main
+-var scene: Node2D
+-var walkers: Array = []
+ var t: = 0.0
+ var letters: Array = []
+ var panel: Control = null
+@@ -57,52 +55,13 @@ func vp() -> Vector2:
+ 
+ 
+ func _build_background() -> void :
+-	var bgc: = ColorRect.new()
+-	bgc.color = Color(0.05, 0.03, 0.08)
+-	bgc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+-	add_child(bgc)
+-	scene = Node2D.new()
+-	add_child(scene)
+-	var gen: = WorldGen.new(4242)
+-	gen.load_images()
+-	var town: Dictionary = gen.town(1, 1)
+-	var cx: = floori(float(town["cx"]) / 16.0)
+-	var cy: = floori(float(town["cy"]) / 16.0) + 3
+-	var ents: = Node2D.new()
+-	ents.y_sort_enabled = true
+-	for dy in range(-1, 2):
+-		for dx in range(-1, 3):
+-			var d: Dictionary = gen.gen_chunk(cx + dx, cy + dy)
+-			var s: = Sprite2D.new()
+-			s.texture = ImageTexture.create_from_image(d["image"])
+-			s.centered = false
+-			s.position = Vector2((dx + 1) * 512, (dy + 1) * 512)
+-			scene.add_child(s)
+-			for o in d["objs"]:
+-				var tex: Texture2D = Game.res("res://assets/obj/%s.png" % o["s"])
+-				if tex == null:
+-					continue
+-				var n: = Node2D.new()
+-				n.position = Vector2(float(o["x"]) - (cx - 1) * 512, float(o["y"]) - (cy - 1) * 512)
+-				var sp: = Sprite2D.new()
+-				sp.texture = tex
+-				sp.centered = false
+-				sp.position = Vector2( - tex.get_width() / 2.0, - tex.get_height() + 4)
+-				n.add_child(sp)
+-				ents.add_child(n)
+-	scene.add_child(ents)
+-	var rng: = RandomNumberGenerator.new()
+-	rng.seed = 77
+-	for i in 9:
+-		var g: = "f" if i % 2 == 0 else "m"
+-		var w: = Node2D.new()
+-		w.set_script(LpcScript)
+-		ents.add_child(w)
+-		w.set_look(LpcScript.random_look(rng, g, ["villager", "guard", "hunter", "smith", "healer"][i % 5], i == 4))
+-		w.position = Vector2(rng.randf_range(300, 1500), rng.randf_range(300, 1100))
+-		w.set_meta("v", Vector2.from_angle(rng.randf() * TAU) * 30.0)
+-		w.moving = true
+-		walkers.append(w)
++	var panorama := TextureRect.new()
++	panorama.texture = preload("res://assets/chronicle/citadel.svg")
++	panorama.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
++	panorama.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
++	panorama.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	add_child(panorama)
++	panorama.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+ 	var shade: = ColorRect.new()
+ 	shade.color = Color(0.05, 0.0, 0.1, 0.18)
+ 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+@@ -128,7 +87,7 @@ func _build_title() -> void :
+ 	title_box = Control.new()
+ 	title_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	add_child(title_box)
+-	var text: = "ПЕПЕЛ И ЧАРЫ"
++	var text: = "ПЕПЕЛ И ЧАРЫ II"
+ 	var x: = 0.0
+ 	for ch in text:
+ 		var l: = Label.new()
+@@ -143,7 +102,7 @@ func _build_title() -> void :
+ 		letters.append(l)
+ 		x += 22.0 if ch != " " else 12.0
+ 	title_box.set_meta("w", x)
+-	var sub: = UI.label("К О Р О Л Е В С Т В А" + ("   [DEV]" if OS.has_feature("dev") or "--dev" in OS.get_cmdline_user_args() else ""), 14, Color(0.85, 0.75, 1), HORIZONTAL_ALIGNMENT_CENTER)
++	var sub: = UI.label("КОРОЛЕВСТВА  ·  ПЕПЕЛЬНЫЙ РУБЕЖ" + ("   [DEV]" if OS.has_feature("dev") or "--dev" in OS.get_cmdline_user_args() else ""), 14, Color(0.85, 0.75, 1), HORIZONTAL_ALIGNMENT_CENTER)
+ 	sub.add_theme_font_override("font", Game.bold_font)
+ 	sub.add_theme_color_override("font_outline_color", Color(0.15, 0.05, 0.25))
+ 	sub.add_theme_constant_override("outline_size", 6)
+@@ -179,23 +138,11 @@ func _build_buttons() -> void :
+ func _process(delta: float) -> void :
+ 	t += delta
+ 	var s: = vp()
+-	scene.position = Vector2(-300 + sin(t * 0.05) * 260, -360 + cos(t * 0.04) * 200)
+-	var h: float = fmod(t * 0.05, 1.0)
+-	var c: = Color(1, 1, 1).lerp(Color(0.55, 0.5, 0.78), (sin(h * TAU) + 1.0) / 2.0)
+-	scene.modulate = c
+-	for w in walkers:
+-		var v: Vector2 = w.get_meta("v")
+-		w.position += v * delta
+-		w.set_dir_vec(v)
+-		if randf() < 0.004:
+-			w.set_meta("v", Vector2.from_angle(randf() * TAU) * 30.0)
+-		if w.position.x < 200 or w.position.x > 1700 or w.position.y < 200 or w.position.y > 1300:
+-			w.set_meta("v", - v)
+ 	var tw: float = title_box.get_meta("w")
+ 	title_box.position = Vector2((s.x - tw) / 2.0, 18 if panel == null else -200)
+ 	title_box.visible = panel == null
+ 	for i in letters.size():
+-		letters[i].position.y = sin(t * 2.5 + i * 0.45) * 4.0
++		letters[i].position.y = sin(t * 1.5 + i * 0.35) * 0.8
+ 		letters[i].modulate = Color(1, 1, 1).lerp(Color(1, 0.85, 0.6), (sin(t * 3.0 + i * 0.6) + 1.0) / 2.0)
+ 	buttons_box.position = Vector2((s.x - 200) / 2.0, 108)
+ 	buttons_box.visible = panel == null
+@@ -452,10 +399,26 @@ func _open_settings() -> void :
+ 			Game.settings[key] = x
+ 			Game.save_settings())
+ 		v.add_child(sl)
++	v.add_child(UI.button("Моды рецептов", null, _open_mods, Vector2(0, 26)))
+ 	v.add_child(UI.button("Графика", null, _open_graphics, Vector2(0, 28)))
+ 	v.add_child(UI.button("Готово", null, _close_panel, Vector2(0, 32)))
+ 
+ 
++func _open_mods() -> void:
++	var v := _panel("Моды рецептов", 490, 310)
++	v.add_child(UI.label("Вставьте JSON или измените пример. Повторный ID обновляет рецепт.", 11))
++	var editor := TextEdit.new()
++	editor.text = preload("res://scripts/recipe_mods.gd").EXAMPLE
++	editor.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
++	editor.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	v.add_child(editor)
++	var result := UI.label("", 11)
++	v.add_child(result)
++	v.add_child(UI.button("Установить рецепт", null, func():
++		result.text = preload("res://scripts/recipe_mods.gd").install(editor.text, Db.ITEMS, Db.RECIPES)))
++	v.add_child(UI.button("Назад", null, _open_settings))
++
++
+ func _open_graphics() -> void:
+ 	var v := _panel("Графика", 360, 260)
+ 	UI.graphics_controls(v)
+@@ -493,8 +456,8 @@ func _open_coop() -> void :
+ 	c.add_child(row)
+ 	var hb: = UI.button("Создать игру по Wi‑Fi", load("res://assets/ui/ui_crown.png"), func(): _coop_host(), Vector2(250, 34), 12)
+ 	row.add_child(hb)
+-	var ib: = UI.button("Через интернет — скоро" if not Net.internet_ready() else "Через интернет", load("res://assets/ui/ui_map.png"), func(): _coop_internet(), Vector2(250, 34), 12)
+-	ib.disabled = not Net.internet_ready()
++	var ib: = UI.button("Интернет-сервер", load("res://assets/ui/ui_map.png"), func(): _coop_internet(), Vector2(250, 34), 12)
++	ib.disabled = not Game.has_save()
+ 	row.add_child(ib)
+ 	if not Game.has_save():
+ 		hb.disabled = true
+@@ -567,14 +530,34 @@ func _coop_fail(msg: String) -> void :
+ 
+ 
+ func _coop_internet() -> void :
+-	if not Net.internet_ready():
+-		return
+-	_coop_join_port(Net.INTERNET_SERVER, Net.INTERNET_PORT)
+-
+-
+-func _coop_join_port(addr: String, port: int) -> void :
+-	var err: String = Net.join(addr, port)
+-	_coop_msg.text = err if err != "" else "Подключаемся к серверу…"
++	var v := _panel("Интернет-сервер", 440, 260)
++	var info := UI.label("Введите домен или публичный IPv4 сервера. На стороне хоста указанный UDP-порт должен быть доступен из интернета.", 11)
++	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	v.add_child(info)
++	var address := LineEdit.new()
++	address.placeholder_text = "Адрес сервера"
++	address.text = str(Game.settings.get("server_address", ""))
++	v.add_child(address)
++	var port := SpinBox.new()
++	port.min_value = 1
++	port.max_value = 65535
++	port.value = int(Game.settings.get("server_port", Net.PORT))
++	port.prefix = "UDP"
++	v.add_child(port)
++	_coop_msg = UI.label("", 11)
++	v.add_child(_coop_msg)
++	v.add_child(UI.button("Подключиться", null, func():
++		var host := address.text.strip_edges()
++		if host.is_empty():
++			_coop_msg.text = "Введите адрес сервера."
++			return
++		var err: String = Net.join(host, int(port.value))
++		_coop_msg.text = err if err != "" else "Соединение с сервером…"
++		if err.is_empty():
++			Game.settings["server_address"] = host
++			Game.settings["server_port"] = int(port.value)
++			Game.save_settings()))
++	v.add_child(UI.button("Назад", null, _open_coop))
+ 
+ 
+ func _exit_tree() -> void :
+diff --git a/scripts/net.gd b/scripts/net.gd
+index a997365..fab3bc3 100644
+--- a/scripts/net.gd
++++ b/scripts/net.gd
+@@ -186,7 +186,7 @@ func _on_connected() -> void :
+ 
+ func _on_failed() -> void :
+ 	stop()
+-	join_failed.emit("Не удалось подключиться. Проверьте, что вы в одной сети Wi‑Fi и игра открыта.")
++	join_failed.emit("Не удалось подключиться. Проверьте адрес, UDP-порт и доступность хоста.")
+ 
+ 
+ func _on_server_gone() -> void :
+diff --git a/scripts/player.gd b/scripts/player.gd
+index 7ac251c..4a70fdc 100644
+--- a/scripts/player.gd
++++ b/scripts/player.gd
+@@ -17,6 +17,8 @@ var invuln: = 0.0
+ var dead: = false
+ var knock: = Vector2.ZERO
+ var action_cd: = 0.0
++var combo_left := 0.0
++var combo_hits := 0
+ var cur_weapon_look: = "?"
+ var fishing: = 0.0
+ var warn_t: = 0.0
+@@ -137,6 +139,7 @@ func _physics_process(delta: float) -> void :
+ 	var P: Dictionary = P()
+ 	warn_t -= delta
+ 	action_cd -= delta
++	combo_left = maxf(0, combo_left - delta)
+ 	invuln -= delta
+ 	_survival(delta, P)
+ 	var v: = move_input
+@@ -341,6 +344,15 @@ func _attack(it: Dictionary) -> void :
+ 			P["st"] = float(P["st"]) - 4.0
+ 			Game.sfx("swing.ogg", -8)
+ 			var dmg: = float(it.get("dmg", 5)) * power_mul()
++			combo_hits = combo_hits + 1 if combo_left > 0.0 else 1
++			combo_left = action_cd + 0.48
++			if combo_hits == 3:
++				combo_hits = 0
++				combo_left = 0.0
++				dmg *= 1.6
++				reach *= 1.2
++				body.play("thrust")
++				world.hud.float_text(position + Vector2(0, -48), "Прорыв!", Color("#ffe0a0"))
+ 			get_tree().create_timer(0.16).timeout.connect(_melee_hit.bind(dmg, reach, float(it.get("undead", 1.0))))
+ 		"bow":
+ 			var fire_ar: = Game.count_item("arrow_fire") > 0
+@@ -986,6 +998,7 @@ func take_damage(amount: float, src: Vector2) -> void :
+ 	amount = max(1.0, amount - def) * Game.perk("taken")
+ 	if Game.buff("shield"):
+ 		amount = max(1.0, amount * 0.5)
++	combo_left = 0.0
+ 	P["hp"] = float(P["hp"]) - amount
+ 	invuln = 0.45
+ 	knock = (position - src).normalized() * 170.0
+diff --git a/scripts/recipe_mods.gd b/scripts/recipe_mods.gd
+new file mode 100644
+index 0000000..c63f77d
+--- /dev/null
++++ b/scripts/recipe_mods.gd
+@@ -0,0 +1,62 @@
++extends RefCounted
++
++const FOLDER := "user://mods/"
++const EXAMPLE := '{"id":"field_medicine","output":"potion_hp","count":1,"ingredients":{"berries":6}}'
++
++static func recipe(data: Variant, items: Dictionary) -> Dictionary:
++	if not data is Dictionary:
++		return {}
++	var id = data.get("id")
++	var output = data.get("output")
++	var need = data.get("ingredients")
++	var count = data.get("count", 1)
++	if not id is String or not id.is_valid_identifier() or id.length() > 48:
++		return {}
++	if not output is String or not items.has(output) or not _quantity(count):
++		return {}
++	if not need is Dictionary or need.is_empty() or need.size() > 4:
++		return {}
++	var ingredients := {}
++	for item in need:
++		if not items.has(item) or not _quantity(need[item]):
++			return {}
++		ingredients[item] = int(need[item])
++	return {"o": output, "c": int(count), "need": ingredients, "st": "", "mod_id": id}
++
++static func _quantity(value: Variant) -> bool:
++	return (value is float or value is int) and value >= 1 and value <= 99 and int(value) == value
++
++static func load_all(items: Dictionary, recipes: Array) -> void:
++	if not DirAccess.dir_exists_absolute(FOLDER):
++		return
++	for file in DirAccess.get_files_at(FOLDER):
++		if file.get_extension() != "json":
++			continue
++		var handle := FileAccess.open(FOLDER + file, FileAccess.READ)
++		if handle == null or handle.get_length() > 8192:
++			continue
++		var r := recipe(JSON.parse_string(handle.get_as_text()), items)
++		if not r.is_empty() and file == str(r.mod_id) + ".json":
++			recipes.push_front(r)
++
++static func install(source: String, items: Dictionary, recipes: Array) -> String:
++	if source.to_utf8_buffer().size() > 8192:
++		return "Слишком большой рецепт."
++	var r := recipe(JSON.parse_string(source), items)
++	if r.is_empty():
++		return "Проверьте ID предметов, название мода и количества от 1 до 99."
++	if DirAccess.make_dir_recursive_absolute(FOLDER) != OK:
++		return "Не удалось создать папку модов."
++	var path := FOLDER + str(r.mod_id) + ".json"
++	var handle := FileAccess.open(path + ".tmp", FileAccess.WRITE)
++	if handle == null:
++		return "Не удалось записать файл."
++	handle.store_string(source)
++	handle.close()
++	if DirAccess.rename_absolute(path + ".tmp", path) != OK:
++		return "Не удалось сохранить рецепт."
++	for i in range(recipes.size() - 1, -1, -1):
++		if recipes[i].get("mod_id", "") == r.mod_id:
++			recipes.remove_at(i)
++	recipes.push_front(r)
++	return "Готово. Рецепт доступен в сумке на вкладке «Крафт»."
+diff --git a/scripts/ui.gd b/scripts/ui.gd
+index b8d7fd1..98e68fb 100644
+--- a/scripts/ui.gd
++++ b/scripts/ui.gd
+@@ -2,9 +2,9 @@ extends RefCounted
+ 
+ 
+ const GOLD: = Color(0.95, 0.78, 0.35)
+-const BG: = Color(0.09, 0.06, 0.13, 0.95)
++const BG: = Color("#172330f8")
+ const BG2: = Color(0.16, 0.11, 0.22, 0.95)
+-const BORDER: = Color(0.62, 0.48, 0.85)
++const BORDER: = Color("#ad895e")
+ 
+ 
+ static func graphics_controls(parent: Control) -> void:
+@@ -54,8 +54,8 @@ static func make_theme() -> Theme:
+ 	th.default_font_size = 12
+ 	th.set_stylebox("panel", "Panel", box(BG, BORDER))
+ 	th.set_stylebox("panel", "PanelContainer", box(BG, BORDER, 8, 2, 10))
+-	var n: = box(Color(0.22, 0.15, 0.3, 0.95), Color(0.45, 0.34, 0.62), 6, 2, 6)
+-	var h: = box(Color(0.3, 0.2, 0.42, 0.98), GOLD, 6, 2, 6)
++	var n: = box(Color("#233849"), Color("#987551"), 3, 2, 6)
++	var h: = box(Color("#345263"), GOLD, 3, 2, 6)
+ 	var p: = box(Color(0.38, 0.26, 0.15, 1.0), GOLD, 6, 2, 6)
+ 	var d: = box(Color(0.14, 0.12, 0.16, 0.8), Color(0.3, 0.28, 0.34), 6, 2, 6)
+ 	th.set_stylebox("normal", "Button", n)
+diff --git a/scripts/world.gd b/scripts/world.gd
+index 2bff7c4..8b06e45 100644
+--- a/scripts/world.gd
++++ b/scripts/world.gd
+@@ -246,7 +246,10 @@ func _update_light(instant: bool) -> void :
+ 	var col: = Color(1, 1, 1)
+ 	var dark: = 0.0
+ 	if mode == "cave":
+-		col = Color(0.32, 0.29, 0.42)
++		match Game.state.get("cave", ""):
++			"rift:ember": col = Color(1.0, 0.54, 0.36)
++			"rift:glass": col = Color(0.43, 0.85, 1.0)
++			_: col = Color(0.32, 0.29, 0.42)
+ 		dark = 1.0
+ 	elif mode == "house":
+ 		col = Color(0.95, 0.88, 0.78)
+@@ -1289,7 +1292,21 @@ func _spawn_town(t: Dictionary) -> void :
+ 		gates.remove_at(1)
+ 	if rk == "village":
+ 		gates = [Vector2(0, half)]
++	var frames := SpriteFrames.new()
++	var banner_sheet := preload("res://assets/chronicle/standard.svg")
++	for frame in 8:
++		var tile := AtlasTexture.new()
++		tile.atlas = banner_sheet
++		tile.region = Rect2(32 * frame, 0, 32, 48)
++		frames.add_frame("default", tile)
++	frames.set_animation_speed("default", 8.0)
+ 	for g in gates:
++		var flag := AnimatedSprite2D.new()
++		flag.sprite_frames = frames
++		flag.offset = Vector2(12, -23)
++		flag.position = center + g + Vector2(g.y, g.x).normalized() * 50.0
++		node.add_child(flag)
++		flag.play("default")
+ 		var side: Vector2 = Vector2(g.y, g.x).normalized() * 70.0
+ 		for sgn in [-1.0, 1.0]:
+ 			var gd = _make_town_npc(node, t, key, ni, "militia" if rk == "village" else "guard", rng, center + g - g.normalized() * 30.0 + side * sgn)
+@@ -1564,6 +1581,7 @@ func _check_region_names() -> void :
+ 			var sub: = "Королевство %s · король %s" % [t["kingdom"], t.get("kinfo", {}).get("king", "")]
+ 			if rk != "capital" and not ru.is_empty():
+ 				sub = "Владение: %s %s · королевство %s" % [ru["title"].to_lower(), ru["name"], t["kingdom"]]
++			hud.toast(preload("res://scripts/living_world.gd").news(t), Color("#ffdda3"))
+ 			hud.banner(tname + {"capital": " — столица", "city": " — город", "town": " — городок", "village": " — деревня"}.get(rk, ""), sub)
+ 		last_town = tname
+ 
+@@ -1704,6 +1722,7 @@ func count_tag(tag: String) -> int:
+ 
+ 
+ func on_mob_killed(m) -> void :
++	preload("res://scripts/frontier.gd").defeated(self, m.kind)
+ 	Net.mob_died(m)
+ 	if Net.reward_killer(m):
+ 		return
+@@ -1957,6 +1976,11 @@ func enter_cave(cid: String, restoring: bool = false) -> void :
+ 		n.set_meta("cave_key", key)
+ 	player.position = cave_node.position + cave_data["spawn"]
+ 	camera.reset_smoothing()
++	var realm := preload("res://scripts/frontier.gd").REALMS.find(cid)
++	if realm >= 0:
++		preload("res://scripts/frontier.gd").populate(self, realm)
++		_update_light(true)
++		return
+ 	if dg:
+ 		adv.setup_floor(cid, objs, cave_node.position)
+ 		_update_light(true)
+@@ -1984,7 +2008,7 @@ func exit_cave(silent: bool = false) -> void :
+ 	objs.queue_free()
+ 	cave_node.queue_free()
+ 	for cm in mobs():
+-		if cm.tag in ["cave", "dungeon", "dgboss"]:
++		if cm.tag in ["cave", "dungeon", "dgboss", "minion"]:
+ 			cm.queue_free()
+ 	cave_node = null
+ 	cave_data = {}
+diff --git a/scripts/worldgen.gd b/scripts/worldgen.gd
+index cd3e125..b6d0f54 100644
+--- a/scripts/worldgen.gd
++++ b/scripts/worldgen.gd
+@@ -644,6 +644,12 @@ func gen_cave(cave_id: String, depth_mul: float) -> Dictionary:
+ 			else:
+ 				p.y += 1 if b.y > p.y else -1
+ 
++	if cave_id.begins_with("rift:"):
++		for y in range(4, W - 4):
++			var axis := sx + roundi(sin(float(y) * 0.22) * 6.0)
++			for x in range(3, W - 3):
++				if abs(x - axis) <= 3 or (cave_id == "rift:glass" and y % 10 <= 2):
++					grid[y * W + x] = 0
+ 	_connect_cave(grid, W, Vector2i(sx, sy), rng)
+ 
+ 	var W2: = W + 2
