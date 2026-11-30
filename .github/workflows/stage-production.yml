@@ -1,0 +1,152 @@
+name: Stage production binaries for offline signing
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/1.0']
+    paths:
+      - '.github/workflows/stage-production.yml'
+permissions:
+  contents: read
+env:
+  STABLE: 'true'
+  APK_NAME: PepelKingdoms2-unsigned.apk
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select version, application ID and unsigned Android export
+        run: |
+          sed -i 's/com.pepel.kingdoms2.rc1/com.pepel.kingdoms2.game/;s/1.0.0-rc.1/1.0.0/;s/Пепел и Чары II RC/Пепел и Чары II/;s/^package\/signed=true/package\/signed=false/' game/export_presets.cfg
+          sed -i 's/config\/version="1.0.0-rc.1"/config\/version="1.0.0"/' game/project.godot
+      - name: Configure export templates and debug signing
+        shell: bash
+        run: |
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore"
+          mkdir -p "$HOME/.local/share/godot/export_templates" "$HOME/.config/godot" "$HOME/.android" build
+          if [ ! -d "$HOME/.local/share/godot/export_templates/4.3.stable" ]; then
+            cp -a /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/"
+          fi
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk}}"
+          JAVA="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")}"
+          keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$SDK" "$JAVA" "$HOME/.android/debug.keystore" > "$HOME/.config/godot/editor_settings-4.3.tres"
+      - name: Install Android SDK components
+        shell: bash
+        run: |
+          sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0"
+      - name: Import restored assets and check scripts
+        shell: bash
+        run: |
+          godot --headless --path game --editor --import 2>&1 | tee validation-import.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' validation-import.log; then exit 1; fi
+      - name: Smoke test restored main scene
+        shell: bash
+        run: |
+          timeout 90 godot --headless --path game --quit-after 180 2>&1 | tee validation-run.log
+          if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' validation-run.log; then exit 1; fi
+      - name: Test frontier campaign and mod persistence
+        shell: bash
+        run: |
+          timeout 140 godot --headless --path game -- --auto-frontier 2>&1 | tee validation-frontier.log
+          grep -F '[TEST] FRONTIER DONE' validation-frontier.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script|\[TEST\] FAIL' validation-frontier.log
+      - name: Verify two-player game over WebSocket
+        shell: bash
+        run: |
+          PEPEL_TEST_WS=1 XDG_DATA_HOME=/tmp/host timeout 160 godot --headless --path game -- --auto-nethost > validation-host.log 2>&1 &
+          host_pid=$!
+          trap 'kill "$host_pid" 2>/dev/null || true' EXIT
+          for i in {1..45}; do grep -q 'HOST READY' validation-host.log && break; sleep 1; done
+          grep -q 'HOST READY' validation-host.log
+          PEPEL_TEST_SERVER=ws://127.0.0.1:7777 XDG_DATA_HOME=/tmp/guest timeout 100 godot --headless --path game -- --auto-netguest > validation-guest.log 2>&1
+          wait "$host_pid"
+          grep -q 'GUEST DONE' validation-guest.log
+          grep -q 'HOST DONE' validation-host.log
+          ! grep -E 'SCRIPT ERROR|\[TEST\] FAIL' validation-{host,guest}.log
+      - name: Exercise world and combat
+        shell: bash
+        run: |
+          timeout 160 godot --headless --path game -- --auto-soak 2>&1 | tee validation-soak.log
+          grep -F '[TEST] ALL DONE' validation-soak.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' validation-soak.log
+      - name: Export production Android template
+        shell: bash
+        run: |
+          mkdir -p game/build
+          godot --headless --path game --export-release Android "build/$APK_NAME" 2>&1 | tee validation-export.log
+          test -s "game/build/$APK_NAME"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "game/build/$APK_NAME" | head -1 > package.txt || test -s package.txt
+          grep -F "name='com.pepel.kingdoms2.game'" package.txt
+          grep -F "versionName='1.0.0'" package.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: living-world-validation-logs
+          path: validation-*.log
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-unsigned
+          path: game/build/${{ env.APK_NAME }}
+          if-no-files-found: error
+
+      - name: Export Linux game and test the dedicated server
+        shell: bash
+        run: |
+          linux="$RUNNER_TEMP/kingdoms-linux"
+          mkdir -p "$linux"
+          mode=--export-debug
+          if [[ "$STABLE" == true ]]; then mode=--export-release; fi
+          godot --headless --path game "$mode" Linux "$linux/PepelKingdoms2.x86_64"
+          cp game/tools/start-server.sh docs/MULTIPLAYER.md game/CREDITS.txt "$linux/"
+          chmod +x "$linux/start-server.sh" "$linux/PepelKingdoms2.x86_64"
+          XDG_DATA_HOME=/tmp/rc-server timeout 90 "$linux/start-server.sh" --websocket --seed=7761 --port=7789 > validation-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..30}; do grep -q 'порт 7789' validation-server.log && break; sleep 1; done
+          grep -q 'порт 7789' validation-server.log
+          XDG_DATA_HOME=/tmp/rc-dedicated-guest PEPEL_TEST_SERVER=ws://127.0.0.1:7789 timeout 60 "$linux/PepelKingdoms2.x86_64" --headless -- --auto-dedicatedguest > validation-dedicated.log 2>&1
+          grep -q 'DEDICATED DONE' validation-dedicated.log
+          if grep -E 'SCRIPT ERROR|\[TEST\] FAIL' validation-{server,dedicated}.log; then exit 1; fi
+          tar -czf "$GITHUB_WORKSPACE/PepelKingdoms2-Linux.tar.gz" -C "$linux" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PepelKingdoms2-Linux
+          path: PepelKingdoms2-Linux.tar.gz
+      - name: Export Windows preview
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/windows"
+          mode=--export-debug
+          if [[ "$STABLE" == true ]]; then mode=--export-release; fi
+          godot --headless --path game "$mode" Windows "$RUNNER_TEMP/windows/PepelKingdoms2.exe"
+          test -s "$RUNNER_TEMP/windows/PepelKingdoms2.pck"
+          cd "$RUNNER_TEMP/windows"
+          cp "$GITHUB_WORKSPACE/game/CREDITS.txt" .
+          zip "$GITHUB_WORKSPACE/PepelKingdoms2-Windows.zip" PepelKingdoms2.exe PepelKingdoms2.pck CREDITS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PepelKingdoms2-Windows
+          path: PepelKingdoms2-Windows.zip
+  windows-test:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PepelKingdoms2-Windows
+      - name: Play campaign using the exported executable
+        shell: pwsh
+        run: |
+          Expand-Archive PepelKingdoms2-Windows.zip -DestinationPath game
+          $log = Join-Path $env:RUNNER_TEMP "frontier.log"
+          $process = Start-Process -PassThru -FilePath game/PepelKingdoms2.exe -ArgumentList "--headless --log-file `"$log`" -- --auto-frontier"
+          if (-not $process.WaitForExit(140000)) { $process.Kill(); throw "Game timeout" }
+          $result = Get-Content $log -Raw
+          Write-Output $result
+          if ($process.ExitCode -ne 0 -or $result -notmatch 'FRONTIER DONE' -or $result -match 'SCRIPT ERROR|\[TEST\] FAIL') { throw "Campaign failed" }
