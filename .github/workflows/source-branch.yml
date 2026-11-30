@@ -1,0 +1,44 @@
+name: Materialize editable Godot project
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop/living-world]
+    paths: ['.github/workflows/source-branch.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovered-original-project
+          run-id: 46426294122
+          github-token: ${{ github.token }}
+          path: input
+      - name: Commit complete game source to the release branch
+        shell: bash
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/release/1.0; then
+            echo "Release branch already exists."
+            exit 0
+          fi
+          mkdir game
+          src=input/recovered
+          cp -a "$src"/{assets,scripts,scenes,project.godot,icon.png,CREDITS.txt} game/
+          cp -a "$src/icon.png.import" game/
+          git -C game init -q
+          for change in patches/0*.patch patches/preview-*.patch; do
+            git -C game apply "../$change"
+          done
+          rm -rf game/.git
+          cp export_presets.cfg game/export_presets.cfg
+          printf '.godot/\nbuild/\n' > game/.gitignore
+          git switch -c release/1.0
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add game
+          git commit -m "Track the editable Godot 4.3 game, artwork and audio for release development"
+          git push origin HEAD:refs/heads/release/1.0
