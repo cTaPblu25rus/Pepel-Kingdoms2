@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/living-world-android.yml'
       - 'patches/**'
+      - 'export_presets.cfg'
 permissions:
   contents: read
   actions: read
@@ -27,12 +28,18 @@ jobs:
           test -f recovered-input/recovered/project.godot
           cp -a recovered-input/recovered restored
           rm -rf restored/.godot
+          git -C restored init -q
           git -C restored apply --check ../patches/0.2.1-graphics.patch
           git -C restored apply ../patches/0.2.1-graphics.patch
           git -C restored apply --check ../patches/0.3.0-nextgen.patch
           git -C restored apply ../patches/0.3.0-nextgen.patch
           git -C restored apply --check ../patches/0.4.0-living-world.patch
           git -C restored apply ../patches/0.4.0-living-world.patch
+          for patch in patches/preview-*.patch; do
+            [ -f "$patch" ] || continue
+            git -C restored apply --check "../$patch"
+            git -C restored apply "../$patch"
+          done
           cp export_presets.cfg restored/export_presets.cfg
           sed -i 's/^config\/name=.*/config\/name="Pepel Kingdoms II"/' restored/project.godot
           sed -i '/^textures\/vram_compression\/import_etc2_astc=/d' restored/project.godot
@@ -68,6 +75,12 @@ jobs:
         run: |
           timeout 90 godot --headless --path restored --quit-after 180 2>&1 | tee restored-run.log
           if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' restored-run.log; then exit 1; fi
+      - name: Exercise world and combat
+        shell: bash
+        run: |
+          timeout 160 godot --headless --path restored -- --auto-soak 2>&1 | tee restored-soak.log
+          grep -F '[TEST] ALL DONE' restored-soak.log
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' restored-soak.log
       - name: Export restored Android APK
         shell: bash
         run: |
@@ -85,3 +98,49 @@ jobs:
           name: PepelKingdoms2-living-world-Android
           path: restored/build/PepelKingdoms2-living-world.apk
           if-no-files-found: error
+
+      - name: Export Windows preview
+        shell: bash
+        run: |
+          cat >> restored/export_presets.cfg <<'CFG'
+
+          [preset.1]
+          name="Windows"
+          platform="Windows Desktop"
+          export_filter="all_resources"
+          exclude_filter="build/*,tools/*"
+          [preset.1.options]
+          binary_format/architecture="x86_64"
+          binary_format/embed_pck=false
+          CFG
+          mkdir -p "$RUNNER_TEMP/windows"
+          godot --headless --path restored --export-debug Windows "$RUNNER_TEMP/windows/PepelKingdoms2.exe"
+          test -s "$RUNNER_TEMP/windows/PepelKingdoms2.pck"
+          cd "$RUNNER_TEMP/windows"
+          zip "$GITHUB_WORKSPACE/PepelKingdoms2-Windows.zip" PepelKingdoms2.exe PepelKingdoms2.pck
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PepelKingdoms2-Windows
+          path: PepelKingdoms2-Windows.zip
+  publish-preview:
+    needs: restored
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PepelKingdoms2-living-world-Android
+          path: package
+      - uses: actions/download-artifact@v4
+        with:
+          name: PepelKingdoms2-Windows
+          path: package
+      - name: Publish verified preview for direct download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "living-world-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" package/*.apk package/*.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Пепел и Чары II · Живой мир 0.4.0 · сборка $GITHUB_RUN_NUMBER" \
+            --notes "Тестовая сборка для Android. Подпись APK проверена apksigner."
