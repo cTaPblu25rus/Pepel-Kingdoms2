@@ -1,0 +1,37 @@
+name: Recover original Godot project
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/restore-project.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download original APK and recovery tool
+        run: |
+          curl -fL --retry 3 'https://raw.githubusercontent.com/cTaPblu25rus/Pepel-Kingdoms/main/download/PepelKingdoms_v3.9.apk' -o original.apk
+          curl -fL --retry 3 'https://github.com/GDRETools/gdsdecomp/releases/download/v2.7.4/GDRE_tools-v2.7.4-linux.zip' -o gdre.zip
+          unzip -q gdre.zip -d gdre
+          find gdre -maxdepth 3 -type f
+      - name: Recover editable project
+        shell: bash
+        run: |
+          BIN="$(find gdre -type f \( -iname '*linux*x86_64*' -o -iname 'gdre_tools.x86_64' -o -iname 'gdre_tools' \) ! -name '*.so' | head -n 1)"
+          test -n "$BIN"
+          chmod +x "$BIN"
+          mkdir -p recovered
+          "$BIN" --headless --recover="$(pwd)/original.apk" --output="$(pwd)/recovered" 2>&1 | tee recovery.log
+          find recovered -name '*.gd' | sort
+          find recovered -name '*.gd' | wc -l
+          test "$(find recovered -name '*.gd' | wc -l)" -gt 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovered-original-project
+          path: |
+            recovered/
+            recovery.log
+          if-no-files-found: warn
