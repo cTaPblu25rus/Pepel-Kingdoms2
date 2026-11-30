@@ -19,6 +19,10 @@ jobs:
           run-id: 46426294122
           github-token: ${{ github.token }}
           path: recovered-input
+      - name: Install Python
+        run: |
+          apt-get update
+          apt-get install -y python3
       - name: Prepare isolated restored project
         shell: bash
         run: |
