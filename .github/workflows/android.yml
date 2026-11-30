@@ -1,0 +1,46 @@
+name: Build Android test APK
+on:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'scenes/**'
+      - 'project.godot'
+      - 'export_presets.cfg'
+      - 'tools/export_pixelfx.sh'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Export PixelFX
+        run: bash tools/export_pixelfx.sh
+      - name: Configure export templates and debug signing
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.local/share/godot/export_templates" "$HOME/.config/godot" "$HOME/.android" build
+          if [ ! -d "$HOME/.local/share/godot/export_templates/4.3.stable" ]; then
+            cp -a /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/"
+          fi
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk}}"
+          JAVA="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")}"
+          keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\nexport/android/debug_keystore = "%s"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$SDK" "$JAVA" "$HOME/.android/debug.keystore" > "$HOME/.config/godot/editor_settings-4.3.tres"
+      - name: Import assets
+        run: godot --headless --path . --editor --import --quit
+      - name: Export signed debug APK
+        run: |
+          godot --headless --path . --export-debug Android build/PepelKingdoms2-test.apk
+          test -s build/PepelKingdoms2-test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PepelKingdoms2-Android-test
+          path: build/PepelKingdoms2-test.apk
+          if-no-files-found: error
