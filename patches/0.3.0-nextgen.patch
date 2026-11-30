@@ -1,0 +1,549 @@
+--- /dev/null
++++ b/CHANGELOG_NEXTGEN.md
+@@ -0,0 +1,21 @@
++# 0.3.0-nextgen — первая часть визуального обновления
++
++Основа: восстановленная версия 3.9 с изменениями 0.2.1. Исходные игровые механики не заменены. Это исходники разработки, не готовая APK.
++
++## Внесено
++- Шейдер ветра деревьев и кустов: общий материал, включается на высоком/ультра, при понижении пресета снимается.
++- Анимированные блики воды: маска 16×16 строится из уже имеющихся кодов чанка; геометрия, столкновения и генерация мира не меняются.
++- Виньетка, мягкая динамическая дымка и стилизованные солнечные лучи: отдельный CanvasLayer под погодой и HUD. Не применяются в кат-сценах. На низком/среднем отключены.
++- Частицы окружения, пыль/брызги при движении, искры от ближних и дальних ударов, волны при магии. Локальный RNG не меняет случайные числа игрового мира. Лимит активных частиц 192 и колец 12.
++- Исправлено обновление графического бюджета дождя при изменении погоды.
++- Адаптер PixelFX с безопасным возвратом к исходным эффектам и лимитом 4 дополнительных анимаций. Атласы льда и лечения в архиве отсутствуют: их нужно экспортировать отдельно через tools/export_pixelfx.sh. Скрипт использует закреплённую ревизию patch-gg/pixelfx. Исходные эффекты не удалены.
++- Версия Android 0.3.0-nextgen, код 3, отдельный пакет com.pepel.kingdoms2.
++
++## Проверка
++- Статическая проверка структуры архива и изменений; запуск Godot, GPU-рендер и APK в этой среде не выполнены.
++- В окружении Godot 4.3: bash tools/validate_nextgen.sh. Это проверяет импорт и главное меню, не подтверждает работоспособность всего игрового процесса.
++- Для необязательного PixelFX: Node.js 22, Git и bash; запустить bash tools/export_pixelfx.sh, затем импорт Godot.
++- На реальном устройстве проверить новые миры, старые сохранения, смену четырёх пресетов в меню и паузе, бой, заклинания, воду, деревья, погоду, пещеры, кат-сцены, LAN. Замерить FPS и время кадра на каждом пресете.
++- Для обновления установленной APK необходим тот же ключ подписи; новый случайный debug-ключ потребует отдельной установки/удаления предыдущей копии с риском потери локальных сохранений. Сделайте резервную копию.
++
++Далее: фактический экспорт и проверка PixelFX, визуальные тесты и профилирование; затем Living World, Combat Revolution, Age of Kingdoms. Не заявлять эти механики как реализованные.
+--- a/export_presets.cfg
++++ b/export_presets.cfg
+@@ -3,9 +3,9 @@
+ platform="Android"
+ runnable=true
+ export_filter="all_resources"
+-include_filter="CREDITS.txt,assets/*.json,assets/**/*.json"
+-exclude_filter="build/*,dexopt/*,gdre_export.log,_cl_,CHANGELOG_GRAPHICS.md"
+-export_path="build/PepelKingdoms2-graphics.apk"
++include_filter="CREDITS.txt,assets/*.json,assets/**/*.json,assets/pixelfx/*.json,assets/pixelfx/LICENSE.txt"
++exclude_filter="build/*,dexopt/*,gdre_export.log,_cl_,CHANGELOG_GRAPHICS.md,CHANGELOG_NEXTGEN.md,tools/*"
++export_path="build/PepelKingdoms2-nextgen.apk"
+ 
+ [preset.0.options]
+ gradle_build/use_gradle_build=false
+@@ -13,8 +13,8 @@
+ architectures/arm64-v8a=true
+ architectures/x86=false
+ architectures/x86_64=false
+-version/code=2
+-version/name="0.2.1-graphics"
++version/code=3
++version/name="0.3.0-nextgen"
+ package/unique_name="com.pepel.kingdoms2"
+ package/name="Пепел и Чары II"
+ package/signed=true
+--- /dev/null
++++ b/scripts/pixel_fx.gd
+@@ -0,0 +1,61 @@
++extends RefCounted
++## Optional atlas adapter for patch-gg/pixelfx, pinned in tools/export_pixelfx.sh.
++## Original effects remain intact when atlases are absent or quality is low.
++static var cache: Dictionary = {}
++
++static func _load_atlas(id: String) -> Dictionary:
++	if cache.has(id):
++		return cache[id]
++	var base := "res://assets/pixelfx/" + id
++	if not ResourceLoader.exists(base + ".png") or not FileAccess.file_exists(base + ".json"):
++		cache[id] = {}
++		return {}
++	var tex := load(base + ".png") as Texture2D
++	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(base + ".json"))
++	if tex == null or not data is Dictionary:
++		return {}
++	var entries: Variant = data.get("frames", [])
++	if not entries is Array or entries.is_empty() or entries.size() > 512:
++		return {}
++	var frames := SpriteFrames.new()
++	frames.set_animation_loop("default", false)
++	frames.set_animation_speed("default", 12.0)
++	var frame_size := Vector2.ZERO
++	for item in entries:
++		if not item is Dictionary or not item.get("frame", null) is Dictionary:
++			return {}
++		var r: Dictionary = item["frame"]
++		var region := Rect2(float(r.get("x", 0)), float(r.get("y", 0)), float(r.get("w", 0)), float(r.get("h", 0)))
++		if region.size.x <= 0.0 or region.size.y <= 0.0 or not Rect2(Vector2.ZERO, tex.get_size()).encloses(region):
++			return {}
++		var a := AtlasTexture.new()
++		a.atlas = tex
++		a.region = region
++		frames.add_frame("default", a, clampf(float(item.get("duration", 83.3)), 10.0, 1000.0) * 0.012)
++		if frame_size == Vector2.ZERO:
++			frame_size = region.size
++	var offset := Vector2.ZERO
++	var pivot: Variant = data.get("meta", {}).get("pixelfx", {}).get("pivot", null)
++	if pivot is Array and pivot.size() >= 2:
++		offset = frame_size * 0.5 - Vector2(float(pivot[0]), float(pivot[1]))
++	var result := {"frames": frames, "offset": offset}
++	cache[id] = result
++	return result
++
++static func play(parent: Node2D, id: String, p: Vector2, visual_scale: float) -> void:
++	if parent.get_tree().get_nodes_in_group("pixelfx_optional").size() >= 4:
++		return
++	var data := _load_atlas(id)
++	if data.is_empty():
++		return
++	var sprite := AnimatedSprite2D.new()
++	sprite.sprite_frames = data["frames"]
++	sprite.offset = data["offset"]
++	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++	sprite.position = p
++	sprite.scale = Vector2.ONE * visual_scale
++	sprite.modulate = Color(1.0, 1.0, 1.0, 0.8)
++	sprite.add_to_group("pixelfx_optional")
++	parent.add_child(sprite)
++	sprite.animation_finished.connect(sprite.queue_free)
++	sprite.play("default")
+--- a/scripts/player.gd
++++ b/scripts/player.gd
+@@ -396,6 +396,7 @@
+ 		var to: Vector2 = m.position + Vector2(0, -10) - fp
+ 		if to.length() < reach + 10 and (to.length() < 18 or to.normalized().dot(facing) > 0.3) and clear_line(position + Vector2(0, -6), m.position + Vector2(0, -6)):
+ 			m.take_damage(dmg * (undead if m.kind in ["zombie", "skeleton", "ghost", "pumpking"] else 1.0), position)
++			world.visual_impact(m.position + Vector2(0, -12), Color(1.0, 0.87, 0.58))
+ 			hit = true
+ 	if not hit:
+ 		_hit_object(1)
+--- a/scripts/projectile.gd
++++ b/scripts/projectile.gd
+@@ -101,6 +101,8 @@
+ 
+ func _end(hit: bool) -> void :
+ 	done = true
++	if kind == "arrow" and hit:
++		world.visual_impact(global_position, Color(0.95, 0.83, 0.58))
+ 	if kind == "fire":
+ 		world.fx(global_position + Vector2(0, 6), "res://assets/fx/explosion.png", 256, 128, 12, 30.0, Vector2(0.22, 0.22))
+ 		if hit:
+--- /dev/null
++++ b/scripts/visual_director.gd
+@@ -0,0 +1,163 @@
++extends Node2D
++## Cosmetic-only world-space effects; no gameplay or global RNG changes.
++const WG = preload("res://scripts/worldgen.gd")
++const ATMOSPHERE = preload("res://shaders/atmosphere.gdshader")
++var world
++var rng := RandomNumberGenerator.new()
++var motes: Array[Dictionary] = []
++var bursts: Array[Dictionary] = []
++var rings: Array[Dictionary] = []
++var clock := 0.0
++var step_clock := 0.0
++var prev_position := Vector2.ZERO
++var prev_mode := ""
++var prev_quality := -1
++var was_rendering := false
++var overlay: ColorRect
++var overlay_material: ShaderMaterial
++var layer: CanvasLayer
++
++func _ready() -> void:
++	z_index = 21
++	rng.randomize()
++	layer = CanvasLayer.new()
++	layer.layer = 4
++	add_child(layer)
++	overlay = ColorRect.new()
++	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	overlay_material = ShaderMaterial.new()
++	overlay_material.shader = ATMOSPHERE
++	overlay.material = overlay_material
++	layer.add_child(overlay)
++	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	overlay.hide()
++
++func _process(delta: float) -> void:
++	if not is_instance_valid(world) or not is_instance_valid(world.player):
++		return
++	var q := Game.graphics_quality()
++	var p: Vector2 = world.player.global_position
++	var mode: String = world.mode
++	var cinematic: bool = is_instance_valid(world.cutscene) and world.cutscene.running
++	var changed := mode != prev_mode or q != prev_quality or prev_position.distance_to(p) > 160.0
++	if changed:
++		motes.clear()
++		bursts.clear()
++		rings.clear()
++		step_clock = 0.0
++		prev_mode = mode
++		prev_quality = q
++	clock += delta
++	overlay.visible = q >= 2 and not cinematic
++	if overlay.visible:
++		var h := Game.hour()
++		var dark := 1.0 if mode == "cave" else clampf(absf(h - 12.0) / 9.0 - 0.28, 0.0, 1.0)
++		var weather_kind: String = world.weather.kind if is_instance_valid(world.weather) else "clear"
++		var fog_factor := 1.0 if weather_kind == "fog" else 0.45 if weather_kind in ["storm", "rain"] else 0.0
++		overlay_material.set_shader_parameter("strength", 0.68 if q == 2 else 1.0)
++		overlay_material.set_shader_parameter("night", dark)
++		overlay_material.set_shader_parameter("mist", fog_factor if mode == "over" else 0.0)
++		overlay_material.set_shader_parameter("sun", (1.0 - dark) if q == 3 and mode == "over" and weather_kind == "clear" else 0.0)
++	var movement: Vector2 = p - prev_position
++	prev_position = p
++	if q == 0 or cinematic:
++		if was_rendering or changed:
++			motes.clear()
++			bursts.clear()
++			rings.clear()
++			queue_redraw()
++		was_rendering = false
++		return
++	was_rendering = true
++	_update_particles(delta)
++	if mode == "over" and not cinematic:
++		_update_motes(p, delta, q)
++	else:
++		motes.clear()
++	if not changed and q >= 2 and not world.hud.modal and not world.player.dead and movement.length_squared() > 0.01:
++		step_clock += movement.length()
++		if step_clock >= 15.0:
++			step_clock = 0.0
++			_footstep(p, movement.normalized(), q)
++	queue_redraw()
++
++func _update_particles(dt: float) -> void:
++	for i in range(bursts.size() - 1, -1, -1):
++		var b: Dictionary = bursts[i]
++		b["age"] += dt
++		if b["age"] >= b["life"]:
++			bursts.remove_at(i)
++			continue
++		b["pos"] += b["vel"] * dt
++		b["vel"] *= maxf(0.0, 1.0 - dt * 2.4)
++	for i in range(rings.size() - 1, -1, -1):
++		rings[i]["age"] += dt
++		if rings[i]["age"] >= rings[i]["life"]:
++			rings.remove_at(i)
++
++func _update_motes(p: Vector2, dt: float, q: int) -> void:
++	var count: int = [0, 8, 24, 48][q]
++	var ext := get_viewport_rect().size * 0.65 + Vector2(32, 32)
++	while motes.size() < count:
++		motes.append({"pos": p + Vector2(rng.randf_range(-ext.x, ext.x), rng.randf_range(-ext.y, ext.y)), "phase": rng.randf_range(0.0, TAU)})
++	while motes.size() > count:
++		motes.pop_back()
++	for m in motes:
++		var v: Vector2 = m["pos"]
++		v += Vector2(6.0 + sin(clock + float(m["phase"])) * 4.0, -3.0 + cos(clock * 0.7 + float(m["phase"])) * 4.0) * dt
++		v.x = p.x + fposmod(v.x - p.x + ext.x, ext.x * 2.0) - ext.x
++		v.y = p.y + fposmod(v.y - p.y + ext.y, ext.y * 2.0) - ext.y
++		m["pos"] = v
++
++func _particle(pos: Vector2, velocity: Vector2, color: Color, life: float, size: float) -> void:
++	if bursts.size() >= 192:
++		return
++	bursts.append({"pos": pos, "vel": velocity, "col": color, "age": 0.0, "life": life, "size": size})
++
++func _footstep(p: Vector2, direction: Vector2, q: int) -> void:
++	if world.mode == "house":
++		return
++	var col := Color(0.76, 0.65, 0.47)
++	var wet: bool = is_instance_valid(world.weather) and world.weather.is_wet() and world.mode == "over"
++	if wet:
++		col = Color(0.59, 0.78, 0.92)
++	elif world.mode == "over":
++		var code: int = world.tile_code(floori(p.x / 32.0), floori(p.y / 32.0))
++		if code in [WG.GRASS, WG.FLOWERS, WG.FOREST]:
++			col = Color(0.47, 0.65, 0.34)
++		elif code == WG.COBBLE:
++			return
++	for i in range(2 if q == 2 else 4):
++		_particle(p + Vector2(rng.randf_range(-4.0, 4.0), 0.0), -direction * rng.randf_range(8.0, 22.0) + Vector2(rng.randf_range(-9.0, 9.0), -10.0), col, 0.36, 1.5)
++
++func impact(p: Vector2, col: Color, magic: bool = false) -> void:
++	var q := Game.graphics_quality()
++	if q == 0 or not is_instance_valid(world.player) or p.distance_squared_to(world.player.global_position) > 800.0 * 800.0:
++		return
++	var n: int = [0, 5, 12, 22][q]
++	for i in range(n):
++		var angle := rng.randf_range(0.0, TAU)
++		var v := Vector2.from_angle(angle) * rng.randf_range(20.0, 75.0 if magic else 48.0)
++		_particle(p, v, col, rng.randf_range(0.2, 0.48), rng.randf_range(1.0, 2.8))
++	if q >= 2 and magic and rings.size() < 12:
++		rings.append({"pos": p, "col": col, "age": 0.0, "life": 0.38, "radius": 27.0 if q == 2 else 42.0})
++
++func _draw() -> void:
++	var night := Game.is_night()
++	for m in motes:
++		var p: Vector2 = m["pos"]
++		var a := 0.20 + 0.35 * (0.5 + 0.5 * sin(clock * 1.8 + float(m["phase"])))
++		var c := Color(0.91, 0.92, 0.51, a) if night else Color(0.94, 0.87, 0.65, a * 0.55)
++		draw_rect(Rect2(p.round(), Vector2(2, 2) if night else Vector2.ONE), c)
++	for b in bursts:
++		var p: Vector2 = b["pos"]
++		var c: Color = b["col"]
++		var t := clampf(float(b["age"]) / float(b["life"]), 0.0, 1.0)
++		c.a *= (1.0 - t)
++		var sz := maxf(1.0, float(b["size"]) * (1.0 - t * 0.6))
++		draw_rect(Rect2(p.round(), Vector2(sz, sz)), c)
++	for r in rings:
++		var t := clampf(float(r["age"]) / float(r["life"]), 0.0, 1.0)
++		var c: Color = r["col"]
++		c.a *= (1.0 - t) * 0.65
++		draw_arc(r["pos"], 4.0 + float(r["radius"]) * t, 0.0, TAU, 24, c, 1.5, false)
+--- a/scripts/weather.gd
++++ b/scripts/weather.gd
+@@ -12,6 +12,7 @@
+ var ev_hour: = -1
+ var label_shown: = ""
+ var _graphics_last := -1
++var _graphics_weather_last := ""
+ 
+ const NAMES: = {"clear": "Ясно", "rain": "Дождь", "storm": "Гроза", "snow": "Снегопад", "fog": "Туман"}
+ 
+@@ -111,8 +112,9 @@
+ 
+ func _apply_graphics() -> void:
+ 	var q := Game.graphics_quality()
+-	if q == _graphics_last: return
++	if q == _graphics_last and kind == _graphics_weather_last: return
+ 	_graphics_last = q
++	_graphics_weather_last = kind
+ 	var factor: float = [0.12, 0.35, 0.7, 1.0][q]
+ 	rain.amount = maxi(1, roundi((820 if kind == "storm" else 520) * factor))
+ 	snow.amount = maxi(1, roundi(260 * factor))
+--- a/scripts/world.gd
++++ b/scripts/world.gd
+@@ -12,6 +12,10 @@
+ const LpcScript: = preload("res://scripts/lpc.gd")
+ const CutScript: = preload("res://scripts/cutscene.gd")
+ const AdvScript: = preload("res://scripts/adv.gd")
++const VisualDirector = preload("res://scripts/visual_director.gd")
++const FoliageShader = preload("res://shaders/foliage.gdshader")
++const WaterShader = preload("res://shaders/water_surface.gdshader")
++const PixelFX = preload("res://scripts/pixel_fx.gd")
+ 
+ const TS: = 32
+ const CHPX: = 512
+@@ -50,9 +54,15 @@
+ var pending_scene: Callable = Callable()
+ var time_mul: = 1.0
+ var adv
++var visual_director
++var foliage_material: ShaderMaterial
++var foliage_quality := -1
+ 
+ 
+ func _ready() -> void :
++	foliage_material = ShaderMaterial.new()
++	foliage_material.shader = FoliageShader
++	_update_foliage()
+ 	gen = WorldGen.new(int(Game.state["seed"]))
+ 	gen.load_images()
+ 	ground = Node2D.new()
+@@ -118,6 +128,9 @@
+ 	if not Game.flag("intro"):
+ 		Game.set_flag("intro")
+ 		cutscene.prologue.call_deferred()
++	visual_director = VisualDirector.new()
++	visual_director.world = self
++	add_child(visual_director)
+ 	Net.on_world_ready(self)
+ 	var rd: String = str(Game.state.get("riding", ""))
+ 	if rd != "" and mode == "over":
+@@ -138,6 +151,7 @@
+ 	if not hud.modal:
+ 		Game.state["time"] = Game.minutes() + delta * Game.MIN_PER_SEC * time_mul
+ 	_update_light(false)
++	_update_foliage()
+ 	_collect_results()
+ 	tick_t -= delta
+ 	if tick_t <= 0.0:
+@@ -163,6 +177,56 @@
+ 		camera.offset = Vector2(randf_range( - shake_amt, shake_amt), -16 + randf_range( - shake_amt, shake_amt))
+ 	else:
+ 		camera.offset = Vector2(0, -16)
++
++
++func _update_foliage() -> void:
++	var q := Game.graphics_quality()
++	if q == foliage_quality:
++		return
++	foliage_quality = q
++	if q < 2:
++		for sprite in get_tree().get_nodes_in_group("pixelfx_optional"):
++			if is_instance_valid(sprite) and is_ancestor_of(sprite):
++				sprite.queue_free()
++	foliage_material.set_shader_parameter("strength", [0.0, 0.0, 1.0, 2.1][q])
++	for sprite in get_tree().get_nodes_in_group("foliage_visual"):
++		if is_instance_valid(sprite) and is_ancestor_of(sprite):
++			sprite.material = foliage_material if q >= 2 else null
++	for c in chunks.keys():
++		_apply_water_visual(chunks[c], q)
++
++
++func _apply_water_visual(chunk: Dictionary, quality: int) -> void:
++	var sprite: Sprite2D = chunk["gnode"]
++	if not is_instance_valid(sprite):
++		return
++	if quality < 2:
++		sprite.material = null
++		return
++	if not chunk.has("water_material"):
++		var codes: PackedByteArray = chunk["codes"]
++		var mask := Image.create(16, 16, false, Image.FORMAT_L8)
++		mask.fill(Color.BLACK)
++		var found := false
++		for y in range(16):
++			for x in range(16):
++				if codes[(y + 1) * 18 + x + 1] == WorldGen.WATER:
++					mask.set_pixel(x, y, Color.WHITE)
++					found = true
++		if not found:
++			return
++		var mat := ShaderMaterial.new()
++		mat.shader = WaterShader
++		mat.set_shader_parameter("water_mask", ImageTexture.create_from_image(mask))
++		chunk["water_material"] = mat
++	var material: ShaderMaterial = chunk["water_material"]
++	material.set_shader_parameter("strength", 0.55 if quality == 2 else 1.0)
++	sprite.material = material
++
++
++func visual_impact(pos: Vector2, col: Color, magic: bool = false) -> void:
++	if is_instance_valid(visual_director):
++		visual_director.impact(pos, col, magic)
+ 
+ 
+ func autosave() -> void :
+@@ -350,6 +414,7 @@
+ 	for a in cst["add"]:
+ 		_make_placed(node, a, c)
+ 	chunks[c] = {"node": node, "gnode": g, "codes": codes}
++	_apply_water_visual(chunks[c], Game.graphics_quality())
+ 
+ 
+ func tile_code(tx: int, ty: int) -> int:
+@@ -403,6 +468,11 @@
+ 	n.set_meta("o", o)
+ 	n.set_meta("c", c)
+ 	n.add_to_group("obj")
++	if kind in ["tree", "bush"]:
++		var sprite: Sprite2D = n.get_node("S")
++		sprite.add_to_group("foliage_visual")
++		if Game.graphics_quality() >= 2:
++			sprite.material = foliage_material
+ 	match kind:
+ 		"tree":
+ 			_add_collider(n, Vector2(16, 10), Vector2(0, -2))
+@@ -1770,6 +1840,14 @@
+ 	fx_layer.add_child(a)
+ 	a.animation_finished.connect(a.queue_free)
+ 	a.play("default")
++	if path.get_file() in ["explosion.png", "ice_nova.png", "lightning.png", "heal.png", "freeze.png"]:
++		var effect_color: Color = {"explosion.png": Color(1.0, 0.56, 0.22), "ice_nova.png": Color(0.45, 0.85, 1.0), "lightning.png": Color(0.78, 0.70, 1.0), "heal.png": Color(0.55, 1.0, 0.64), "freeze.png": Color(0.55, 0.85, 1.0)}[path.get_file()]
++		visual_impact(pos, effect_color * col, true)
++	if Game.graphics_quality() >= 2 and (not is_instance_valid(cutscene) or not cutscene.running):
++		if path.get_file() == "ice_nova.png":
++			PixelFX.play(fx_layer, "frost-nova", pos, 0.7)
++		elif path.get_file() == "heal.png":
++			PixelFX.play(fx_layer, "heal", pos, 0.55)
+ 	if Game.graphics_quality() >= 2:
+ 		var glow := PointLight2D.new()
+ 		glow.texture = Game.light_texture(128)
+--- /dev/null
++++ b/shaders/atmosphere.gdshader
+@@ -0,0 +1,18 @@
++shader_type canvas_item;
++render_mode unshaded;
++uniform float strength : hint_range(0.0, 1.0) = 0.5;
++uniform float night : hint_range(0.0, 1.0) = 0.0;
++uniform float mist : hint_range(0.0, 1.0) = 0.0;
++uniform float sun : hint_range(0.0, 1.0) = 0.0;
++void fragment() {
++    vec2 p = UV;
++    float edge = smoothstep(0.27, 0.71, length((p - vec2(0.5)) * vec2(1.0, 0.85)));
++    float cloud = 0.5 + 0.5 * sin(p.x * 11.0 + p.y * 5.0 + TIME * 0.12 + sin(p.y * 8.0 - TIME * 0.08));
++    float haze = mist * (0.025 + 0.065 * cloud) * (0.5 + 0.5 * p.y);
++    float ray = pow(max(0.0, sin((p.x + p.y * 0.38) * 21.0 + TIME * 0.08)), 12.0) * (1.0 - p.y) * sun * 0.075;
++    float vignette = edge * (0.09 + 0.09 * night);
++    vec3 tint = mix(vec3(0.09, 0.08, 0.14), vec3(0.04, 0.06, 0.15), night);
++    float a = vignette + haze + ray;
++    vec3 rgb = (tint * vignette + vec3(0.60, 0.70, 0.75) * haze + vec3(1.0, 0.83, 0.53) * ray) / max(a, 0.0001);
++    COLOR = vec4(rgb, clamp(a * strength, 0.0, 0.35));
++}
+--- /dev/null
++++ b/shaders/foliage.gdshader
+@@ -0,0 +1,7 @@
++shader_type canvas_item;
++uniform float strength : hint_range(0.0, 3.0) = 0.0;
++void vertex() {
++    float phase = MODEL_MATRIX[3].x * 0.017 + MODEL_MATRIX[3].y * 0.009;
++    float top = pow(1.0 - UV.y, 1.8);
++    VERTEX.x += (sin(TIME * 1.6 + phase) + 0.28 * sin(TIME * 3.7 + phase * 1.7)) * strength * top;
++}
+--- /dev/null
++++ b/shaders/water_surface.gdshader
+@@ -0,0 +1,20 @@
++shader_type canvas_item;
++uniform sampler2D water_mask : filter_nearest, repeat_disable;
++uniform float strength : hint_range(0.0, 1.0) = 0.6;
++varying vec2 world_px;
++void vertex() {
++    world_px = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
++}
++void fragment() {
++    vec4 base = COLOR;
++    float water = texture(water_mask, UV).r;
++    vec2 cell = fract(UV * 16.0);
++    float border = smoothstep(0.02, 0.22, min(min(cell.x, 1.0-cell.x), min(cell.y, 1.0-cell.y)));
++    vec2 p = floor(world_px / 2.0) * 2.0;
++    float wave = sin(p.y * 0.18 + sin(p.x * 0.085 + TIME * 0.6) * 1.7 + TIME * 1.7);
++    float ripple = pow(max(wave, 0.0), 12.0);
++    float glint = 0.5 + 0.5 * sin(p.x * 0.11 - TIME * 0.85);
++    float blend = water * border * strength;
++    vec3 shine = vec3(0.12, 0.21, 0.25) * ripple * glint;
++    COLOR = vec4(clamp(base.rgb + shine * blend, vec3(0.0), vec3(1.0)), base.a);
++}
+--- /dev/null
++++ b/tools/export_pixelfx.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env bash
++set -euo pipefail
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++TMP="$(mktemp -d)"
++trap 'rm -rf "$TMP"' EXIT
++# Use the exact upstream revision already used by the earlier prototype CI.
++git clone -q https://github.com/patch-gg/pixelfx.git "$TMP/pixelfx"
++cd "$TMP/pixelfx"
++git checkout -q 5294518ce7c72e48b6100a744596e0acf57f2826
++node tools/render.mjs ice/frost-nova holy/heal --sheet --no-actor --out "$TMP/rendered"
++mkdir -p "$ROOT/assets/pixelfx"
++for id in ice/frost-nova holy/heal; do
++  name="${id##*/}"
++  cp "$TMP/rendered/$id/$name.png" "$TMP/rendered/$id/$name.json" "$ROOT/assets/pixelfx/"
++done
++cp LICENSE "$ROOT/assets/pixelfx/LICENSE.txt"
+--- /dev/null
++++ b/tools/validate_nextgen.sh
+@@ -0,0 +1,12 @@
++#!/usr/bin/env bash
++set -euo pipefail
++cd "$(dirname "$0")/.."
++GODOT="${GODOT:-godot}"
++LOG_DIR="${LOG_DIR:-$(mktemp -d)}"
++mkdir -p "$LOG_DIR"
++"$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$LOG_DIR/import.log"
++if grep -Ei 'SCRIPT ERROR|Parse Error|Failed to load script|Shader compilation failed|shader.*error' "$LOG_DIR/import.log"; then exit 1; fi
++"$GODOT" --headless --path . --quit-after 180 2>&1 | tee "$LOG_DIR/menu.log"
++if grep -Ei 'SCRIPT ERROR|Parse Error|Failed to load script|Shader compilation failed|shader.*error' "$LOG_DIR/menu.log"; then exit 1; fi
++printf 'Import/menu smoke checks complete. Logs: %s\n' "$LOG_DIR"
++printf 'A real rendered session and Android device test are still required.\n'
