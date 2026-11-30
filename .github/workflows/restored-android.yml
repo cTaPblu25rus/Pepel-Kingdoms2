@@ -19,10 +19,6 @@ jobs:
           run-id: 46426294122
           github-token: ${{ github.token }}
           path: recovered-input
-      - name: Install Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
       - name: Prepare isolated restored project
         shell: bash
         run: |
