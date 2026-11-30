@@ -26,25 +26,10 @@ jobs:
           cp -a recovered-input/recovered restored
           rm -rf restored/.godot
           cp export_presets.cfg restored/export_presets.cfg
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          p=Path('restored/project.godot')
-          s=p.read_text()
-          s=re.sub(r'(?m)^config/name=.*$', 'config/name="Пепел и Чары II"',s)
-          key='textures/vram_compression/import_etc2_astc'
-          if re.search(r'(?m)^'+re.escape(key)+'=',s):
-              s=re.sub(r'(?m)^'+re.escape(key)+'=.*$',key+'=true',s)
-          elif '[rendering]' in s:
-              s=s.replace('[rendering]','[rendering]\n'+key+'=true',1)
-          else:
-              s+='\n[rendering]\n'+key+'=true\n'
-          p.write_text(s)
-          print(s)
-          p=Path('restored/export_presets.cfg')
-          s=p.read_text().replace('0.1.0-test','0.2.0-restored').replace('Пепел и Магия II','Пепел и Чары II').replace('build/PepelKingdoms2-test.apk','build/PepelKingdoms2-restored.apk')
-          p.write_text(s)
-          PY
+          sed -i 's/^config\/name=.*/config\/name="Pepel Kingdoms II"/' restored/project.godot
+          sed -i '/^textures\/vram_compression\/import_etc2_astc=/d' restored/project.godot
+          sed -i '/^\[rendering\]/a textures/vram_compression/import_etc2_astc=true' restored/project.godot
+          sed -i 's/0.1.0-test/0.2.0-restored/g' restored/export_presets.cfg
           mkdir -p restored/build
       - name: Configure export templates and debug signing
         shell: bash
