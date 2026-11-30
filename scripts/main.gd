@@ -136,7 +136,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if point.y > 105 and point.y < WORLD_SIZE.y - 22:
 			target_position = point
 	if event is InputEventScreenTouch and event.pressed:
-		var point := event.position
+		var point: Vector2 = event.position
 		if Rect2(690, 420, 120, 42).has_point(point):
 			_gather()
 			return
