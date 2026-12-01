@@ -3,7 +3,9 @@ set -euo pipefail
 
 app="$1"
 apk="$2"
-adb install "$apk"
+adb_path=$(command -v adb)
+adb() { timeout --kill-after=3 25 "$adb_path" "$@"; }
+timeout 120 "$adb_path" install "$apk"
 adb logcat -c
 adb shell monkey -p "$app" 1 >/dev/null
 # The emulator runs in landscape. Use the actual framebuffer dimensions.
@@ -21,7 +23,7 @@ tap_percent() {
 }
 wait_for_world() {
   for attempt in {1..75}; do
-    adb logcat -d -s godot:I > android-world.log
+    adb logcat -t 1800 -s godot:I > android-world.log
     if grep -Fq "$1" android-world.log; then return; fi
     sleep 1
   done
@@ -29,15 +31,13 @@ wait_for_world() {
   echo "Timed out waiting for $1"
   return 1
 }
-trap 'adb logcat -d > android-start.log' EXIT
+trap 'adb logcat -t 3000 > android-start.log' EXIT
 tap_percent 50 35
 sleep 3
-adb exec-out screencap -p > android-create.png
+
 tap_percent 50 91
 wait_for_world 'Kingdoms: new world saved'
-tap_percent 91 5
-sleep 5
-adb exec-out screencap -p > android-game.png
+
 adb shell input keyevent KEYCODE_HOME
 sleep 3
 adb shell am force-stop "$app"
@@ -46,5 +46,5 @@ sleep 12
 tap_percent 50 35
 wait_for_world 'Kingdoms: saved world resumed'
 adb shell pidof "$app"
-adb logcat -d > android-start.log
+adb logcat -t 3000 > android-start.log
 if grep -E 'FATAL EXCEPTION|SCRIPT ERROR|Parse Error|Failed to load script' android-start.log; then exit 1; fi

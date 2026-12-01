@@ -1,0 +1,136 @@
+name: Verify signed Kingdoms 1.0 and publish
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/1.0']
+    paths: ['distribution/1.0.0/**', '.github/workflows/publish-signed.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  APP_ID: com.pepel.kingdoms2.game
+  APK_NAME: PepelKingdoms2-1.0.0.apk
+jobs:
+  signed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46533869539
+          name: production-unsigned
+      - name: Restore and verify the owner-signed package
+        run: |
+          echo '5b6ad86035823c8afc9fd1b07fd16169f8cdc817660ef50b2c8ee06b8b77a879  PepelKingdoms2-unsigned.apk' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y xdelta3
+          base64 -d distribution/1.0.0/signature.b64 > "$RUNNER_TEMP/signature.delta"
+          xdelta3 -d -s PepelKingdoms2-unsigned.apk "$RUNNER_TEMP/signature.delta" "$APK_NAME"
+          echo "b84aa4e019d2207af452627643ce6ec9fa7d3cbb48b1f25558a9b7dbbb679e28  $APK_NAME" | sha256sum -c
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$bt/apksigner" verify --verbose --print-certs "$APK_NAME" | tee signer.txt
+          grep -F 'certificate SHA-256 digest: 90e77c765897ef70636b143fc5752ffb2bed12ca98d3899b6387cb205ddf8866' signer.txt
+          "$bt/aapt" dump badging "$APK_NAME" > manifest.txt
+          grep -F "package: name='$APP_ID'" manifest.txt | grep -F "versionName='1.0.0'"
+          ! grep -q '^application-debuggable' manifest.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-production-android
+          path: ${{ env.APK_NAME }}
+  build:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare desktop release
+        run: |
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          if [ ! -d "$HOME/.local/share/godot/export_templates/4.3.stable" ]; then
+            cp -a /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/"
+          fi
+          sed -i 's/1.0.0-rc.1/1.0.0/g' game/project.godot
+          godot --headless --path game --editor --import
+      - name: Export Windows release
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/windows"
+          mode=--export-release
+          godot --headless --path game "$mode" Windows "$RUNNER_TEMP/windows/PepelKingdoms2.exe"
+          test -s "$RUNNER_TEMP/windows/PepelKingdoms2.pck"
+          cd "$RUNNER_TEMP/windows"
+          cp "$GITHUB_WORKSPACE/game/CREDITS.txt" .
+          zip "$GITHUB_WORKSPACE/PepelKingdoms2-Windows.zip" PepelKingdoms2.exe PepelKingdoms2.pck CREDITS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PepelKingdoms2-Windows
+          path: PepelKingdoms2-Windows.zip
+  windows-test:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PepelKingdoms2-Windows
+      - name: Play campaign using the exported executable
+        shell: pwsh
+        run: |
+          Expand-Archive PepelKingdoms2-Windows.zip -DestinationPath game
+          $log = Join-Path $env:RUNNER_TEMP "frontier.log"
+          $process = Start-Process -PassThru -FilePath game/PepelKingdoms2.exe -ArgumentList "--headless --log-file `"$log`" -- --auto-frontier"
+          if (-not $process.WaitForExit(140000)) { $process.Kill(); throw "Game timeout" }
+          $result = Get-Content $log -Raw
+          Write-Output $result
+          if ($process.ExitCode -ne 0 -or $result -notmatch 'FRONTIER DONE' -or $result -match 'SCRIPT ERROR|\[TEST\] FAIL') { throw "Campaign failed" }
+  android-test:
+    needs: signed
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-production-android
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          ram-size: 4096M
+          cores: 2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash tools/qa/android-play.sh "${{ env.APP_ID }}" "${{ env.APK_NAME }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-device-test
+          path: |
+            android-*.log
+            android-*.png
+
+  publish:
+    needs: [windows-test, android-test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signed-production-android
+          path: package
+      - uses: actions/download-artifact@v4
+        with:
+          name: PepelKingdoms2-Windows
+          path: package
+      - name: Publish tested packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd package
+          sha256sum *.apk *.zip > SHA256SUMS.txt
+          gh release create v1.0.0 *.apk *.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title 'Пепел и Чары II · Королевства 1.0' --notes 'Android и Windows x64. Кампания открывается через Пограничный совет в меню героя. У Android отдельный идентификатор пакета.'
