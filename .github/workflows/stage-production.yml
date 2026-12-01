@@ -19,7 +19,10 @@ jobs:
       revision: ${{ steps.bake.outputs.revision }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m pip install Pillow==11.3.0 numpy==2.2.6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --only-binary=:all: Pillow==11.3.0 numpy==2.2.6
       - id: bake
         name: Bake final artwork into the editable Godot project
         run: |
@@ -114,3 +117,28 @@ jobs:
           name: production-unsigned
           path: game/build/${{ env.APK_NAME }}
           if-no-files-found: error
+
+  artwork-review:
+    needs: art
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.art.outputs.revision }}
+      - name: Run the unskipped prologue and render the settlement
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip -o "$RUNNER_TEMP/editor.zip"
+          unzip -q "$RUNNER_TEMP/editor.zip" -d "$RUNNER_TEMP/godot"
+          editor="$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64"
+          "$editor" --headless --path game --editor --import >/tmp/art-import.log 2>&1
+          timeout 160 xvfb-run -a "$editor" --rendering-method gl_compatibility --audio-driver Dummy --path game -- --auto-frontier-views > /tmp/views.log 2>&1
+          cat /tmp/views.log
+          grep -q 'FRONTIER VIEWS DONE' /tmp/views.log
+          if grep -E 'SCRIPT ERROR|Parse Error|\[TEST\] FAIL' /tmp/views.log; then exit 1; fi
+          mkdir shots
+          cp /tmp/v3_frontier_*.png shots/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-gameplay
+          path: shots/

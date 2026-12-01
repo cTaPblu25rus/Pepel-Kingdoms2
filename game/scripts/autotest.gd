@@ -1549,6 +1549,33 @@ func _all_bodies(n: Node) -> Array:
 
 
 func _run() -> void :
+	if mode == "--auto-frontier-views":
+		var visitor := {"name": "Путник", "gender": "m", "prof": "mage", "seed": 771}
+		visitor["look"] = main.current._look()
+		main.start_new(visitor)
+		w = main.current
+		await wait(10.0)
+		_chk(w.cutscene.running, "prologue is staged in the world")
+		await shot("frontier_prologue")
+		for tick in 60:
+			if not w.cutscene.running:
+				break
+			await wait(1.0)
+		_chk(not w.cutscene.running and w.player.visible, "full prologue returns control")
+		var town: Dictionary = w.gen.town(1, 1)
+		var center: Vector2 = w.town_center_px(town)
+		Game.state.time = 720.0
+		w.player.position = center + Vector2(-585, -52)
+		w.camera.reset_smoothing()
+		await wait(2)
+		await shot("frontier_herbalist")
+		w.player.position = center + Vector2(704, 298)
+		w.camera.reset_smoothing()
+		await wait(1)
+		await shot("frontier_rampart")
+		say("FRONTIER VIEWS DONE")
+		get_tree().quit()
+		return
 	if mode == "--auto-dedicatedguest":
 		await _dedicated_guest()
 		return
@@ -2040,6 +2067,13 @@ func _frontier() -> void:
 	w = main.current
 	await _skip_cut()
 	close_ui()
+	for id in ["wall_wood", "wall_stone", "wall_brick", "wall_log", "wall_window", "wall_dark", "wall_marble", "wall_plaster", "wall_brick_window", "fence", "fence_stone"]:
+		var art := "res://assets/obj/%s.png" % w.sprite_for(id, 1)
+		_chk(w.rot_count(id) == 2 and w.sprite_for(id, 0) != w.sprite_for(id, 1) and ResourceLoader.exists(art), "connected side for " + id)
+	var capital: Dictionary = w.gen.town(1, 1)
+	var spring := Vector2i(int(capital.cx) - 13, int(capital.cy) - 4)
+	_chk(w.gen.is_water(spring.x, spring.y), "herbalist spring contains real water")
+	_chk(not w.gen.is_water(int(capital.cx) - 19, int(capital.cy) - 2), "herbalist doorway is dry")
 	const Town = preload("res://scripts/living_world.gd")
 	var market_town := {"rx": 0, "ry": 1}
 	var price := Town.price_factor(market_town)
