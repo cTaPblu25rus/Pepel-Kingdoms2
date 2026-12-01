@@ -60,15 +60,31 @@ adb shell am force-stop "$app"
 if [[ -n "${3:-}" ]]; then
   install_apk "$3"
   adb shell dumpsys package "$app" > android-package.log
-  grep -F 'versionName=1.0.1' android-package.log
-  grep -F 'versionCode=101' android-package.log
+  grep -F 'versionName=1.0.2' android-package.log
+  grep -F 'versionCode=102' android-package.log
 fi
 adb logcat -c
 
+if [[ -n "${3:-}" ]]; then
+  frames=$(mktemp -d)
+  (
+    for i in {1..36}; do
+      if ! adb exec-out screencap -p > "$frames/$i.png" || [[ ! -s "$frames/$i.png" ]]; then
+        rm -f "$frames/$i.png"
+      fi
+      sleep 0.1
+    done
+  ) &
+  capture_pid=$!
+fi
 adb shell monkey -p "$app" 1 >/dev/null
 sleep 12
 tap_percent 50 35
 wait_for_world 'Kingdoms: saved world resumed'
+if [[ -n "${3:-}" ]]; then
+  wait "$capture_pid"
+  /usr/bin/python3 tools/qa/verify-boot-frame.py "$frames"
+fi
 adb shell pidof "$app"
 adb logcat -t 3000 > android-start.log
 if grep -E 'FATAL EXCEPTION|SCRIPT ERROR|Parse Error|Failed to load script' android-start.log; then exit 1; fi

@@ -1,15 +1,15 @@
-name: Verify signed Kingdoms 1.0.1 and publish
+name: Verify signed Kingdoms 1.0.2 and publish
 on:
   workflow_dispatch:
   push:
-    branches: ['release/1.0.1']
-    paths: ['distribution/1.0.1/**', '.github/workflows/publish-signed.yml']
+    branches: ['release/1.0.2']
+    paths: ['distribution/1.0.2/**', '.github/workflows/publish-signed.yml']
 permissions:
   contents: read
   actions: read
 env:
   APP_ID: com.pepel.kingdoms2.game
-  APK_NAME: PepelKingdoms2-1.0.1.apk
+  APK_NAME: PepelKingdoms2-1.0.2.apk
 jobs:
   signed:
     runs-on: ubuntu-latest
@@ -18,21 +18,21 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 46626565445
+          run-id: 46682571150
           name: production-unsigned
       - name: Restore and verify the owner-signed package
         run: |
-          echo 'c182b13b064dd656398d2868524c34f8b47b1f9e58a143092c10106a1c1a30c6  PepelKingdoms2-unsigned.apk' | sha256sum -c
+          echo 'de79e16c1afa869d5f32bbb6cda4ea5d03f0523bca0b769012995a2b872c2d86  PepelKingdoms2-unsigned.apk' | sha256sum -c
           sudo apt-get update -qq
           sudo apt-get install -y xdelta3
-          base64 -d distribution/1.0.1/signature.b64 > "$RUNNER_TEMP/signature.delta"
+          base64 -d distribution/1.0.2/signature.b64 > "$RUNNER_TEMP/signature.delta"
           xdelta3 -d -s PepelKingdoms2-unsigned.apk "$RUNNER_TEMP/signature.delta" "$APK_NAME"
-          echo "73e779a5df5da01a805f9945f1917ec3d771a0f95a949798358d9d13f622fbaf  $APK_NAME" | sha256sum -c
+          echo "faf3e1c9144fc5d23c9cb78504b676c5e1ac7e6d153fd9d352cf17db00ca0ed6  $APK_NAME" | sha256sum -c
           bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$bt/apksigner" verify --verbose --print-certs "$APK_NAME" | tee signer.txt
           grep -F 'certificate SHA-256 digest: 90e77c765897ef70636b143fc5752ffb2bed12ca98d3899b6387cb205ddf8866' signer.txt
           "$bt/aapt" dump badging "$APK_NAME" > manifest.txt
-          grep -F "package: name='$APP_ID'" manifest.txt | grep -F "versionName='1.0.1'"
+          grep -F "package: name='$APP_ID'" manifest.txt | grep -F "versionName='1.0.2'"
           ! grep -q '^application-debuggable' manifest.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -49,7 +49,7 @@ jobs:
           if [ ! -d "$HOME/.local/share/godot/export_templates/4.3.stable" ]; then
             cp -a /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/"
           fi
-          sed -i 's/1.0.1-rc.1/1.0.1/g' game/project.godot
+          sed -i 's/1.0.2-rc.1/1.0.2/g' game/project.godot
           godot --headless --path game --editor --import
       - name: Export Windows release
         shell: bash
@@ -93,8 +93,9 @@ jobs:
           name: signed-production-android
       - name: Fetch and verify the previous signed release for the update test
         run: |
-          curl -fsSL --retry 3 https://github.com/cTaPblu25rus/Pepel-Kingdoms2/releases/download/v1.0.0/PepelKingdoms2-1.0.0.apk -o previous.apk
-          echo 'b84aa4e019d2207af452627643ce6ec9fa7d3cbb48b1f25558a9b7dbbb679e28  previous.apk' | sha256sum -c
+          curl -fsSL --retry 3 https://github.com/cTaPblu25rus/Pepel-Kingdoms2/releases/download/v1.0.1/PepelKingdoms2-1.0.1.apk -o previous.apk
+          echo '73e779a5df5da01a805f9945f1917ec3d771a0f95a949798358d9d13f622fbaf  previous.apk' | sha256sum -c
+      - run: sudo apt-get install -y python3-pil
       - name: Enable emulator acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -134,9 +135,7 @@ jobs:
           path: package
       - uses: actions/download-artifact@v4
         with:
-          github-token: ${{ github.token }}
-          run-id: 46626565445
-          name: frontier-gameplay
+          name: android-device-test
           path: screenshots
       - name: Publish tested packages
         env:
@@ -144,4 +143,4 @@ jobs:
         run: |
           cd package
           sha256sum *.apk *.zip > SHA256SUMS.txt
-          gh release create v1.0.1 *.apk *.zip SHA256SUMS.txt ../screenshots/*.png --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title 'Пепел и Чары II · Королевства 1.0.1' --notes 'Пепельная переправа. Обновлены поселения, деревья, лошади и материалы. Стены поворачиваются при строительстве. Новый пролог для новой игры. Обновление сохраняет героя из 1.0.0.'
+          gh release create v1.0.2 *.apk *.zip SHA256SUMS.txt ../screenshots/android-winter-start.png --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title 'Пепел и Чары II · Королевства 1.0.2' --notes 'Зимняя Пепельная переправа на экране запуска. Обновление поверх 1.0.1 с сохранением героя.'
