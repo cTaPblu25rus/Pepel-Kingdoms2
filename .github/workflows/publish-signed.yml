@@ -1,4 +1,4 @@
-name: Verify signed Kingdoms 1.0 and publish
+name: Verify signed Kingdoms 1.0.1 and publish
 on:
   workflow_dispatch:
   push:
@@ -104,7 +104,8 @@ jobs:
         with:
           api-level: 30
           arch: x86_64
-          ram-size: 4096M
+          ram-size: 3072M
+          heap-size: 256M
           cores: 2
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash tools/qa/android-play.sh "${{ env.APP_ID }}" previous.apk "${{ env.APK_NAME }}"

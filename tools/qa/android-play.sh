@@ -5,7 +5,23 @@ app="$1"
 apk="$2"
 adb_path=$(command -v adb)
 adb() { timeout --kill-after=3 25 "$adb_path" "$@"; }
-timeout 120 "$adb_path" install "$apk"
+install_apk() {
+  local wanted="$1"
+  for attempt in {1..12}; do
+    if adb shell pm path android | grep -q '^package:' &&
+       timeout 120 "$adb_path" install -r "$wanted" > android-install.log 2>&1; then
+      cat android-install.log
+      return 0
+    fi
+    if [[ -f android-install.log ]]; then
+      cat android-install.log
+      if grep -q 'INSTALL_FAILED_' android-install.log; then return 1; fi
+    fi
+    sleep 5
+  done
+  return 1
+}
+install_apk "$apk"
 adb logcat -c
 adb shell monkey -p "$app" 1 >/dev/null
 # The emulator runs in landscape. Use the actual framebuffer dimensions.
@@ -42,7 +58,7 @@ adb shell input keyevent KEYCODE_HOME
 sleep 3
 adb shell am force-stop "$app"
 if [[ -n "${3:-}" ]]; then
-  timeout 120 "$adb_path" install -r "$3"
+  install_apk "$3"
   adb shell dumpsys package "$app" > android-package.log
   grep -F 'versionName=1.0.1' android-package.log
   grep -F 'versionCode=101' android-package.log
