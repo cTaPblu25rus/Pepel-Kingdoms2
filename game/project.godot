@@ -11,11 +11,15 @@ config_version=5
 [application]
 
 config/name="Пепел и Чары II: Королевства"
-config/version="1.0.1"
+config/version="1.0.2"
 config/description="Пиксельная RPG-песочница: бесконечный мир, выживание, строительство, фермерство, королевства"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
-boot_splash/bg_color=Color(0.05, 0.03, 0.08, 1)
+boot_splash/bg_color=Color(0.063, 0.094, 0.153, 1)
+boot_splash/image="res://assets/startup/winter_crossing.png"
+boot_splash/fullsize=true
+boot_splash/use_filter=true
+boot_splash/minimum_display_time=1400
 config/icon="res://icon.png"
 
 [autoload]

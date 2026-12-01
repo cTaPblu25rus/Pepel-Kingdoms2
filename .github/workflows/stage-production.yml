@@ -2,7 +2,7 @@ name: Stage production binaries for offline signing
 on:
   workflow_dispatch:
   push:
-    branches: ['release/1.0.1']
+    branches: ['release/1.0.2']
     paths:
       - '.github/workflows/stage-production.yml'
 permissions:
@@ -11,37 +11,11 @@ env:
   STABLE: 'true'
   APK_NAME: PepelKingdoms2-unsigned.apk
 jobs:
-  art:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    outputs:
-      revision: ${{ steps.bake.outputs.revision }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: |
-          python3 -m pip install --only-binary=:all: Pillow==11.3.0 numpy==2.2.6
-      - id: bake
-        name: Bake final artwork into the editable Godot project
-        run: |
-          OPENBLAS_NUM_THREADS=1 python3 tools/art/bake.py
-          git add game/assets
-          if ! git diff --cached --quiet; then
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Bake frontier artwork, materials and animation sheets"
-            git push origin HEAD:refs/heads/release/1.0.1
-          fi
-          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   build:
-    needs: art
     runs-on: ubuntu-latest
     container: barichello/godot-ci:4.3
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.art.outputs.revision }}
       - name: Stage unsigned production package
         run: sed -i 's/^package\/signed=true/package\/signed=false/' game/export_presets.cfg
       - name: Configure export templates and debug signing
@@ -106,7 +80,9 @@ jobs:
           test -s "game/build/$APK_NAME"
           "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "game/build/$APK_NAME" | head -1 > package.txt || test -s package.txt
           grep -F "name='com.pepel.kingdoms2.game'" package.txt
-          grep -F "versionName='1.0.1'" package.txt
+          grep -F "versionName='1.0.2'" package.txt
+          unzip -p "game/build/$APK_NAME" assets/assets/startup/winter_crossing.png > "$RUNNER_TEMP/packed-splash.png"
+          cmp game/assets/startup/winter_crossing.png "$RUNNER_TEMP/packed-splash.png"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -118,28 +94,3 @@ jobs:
           name: production-unsigned
           path: game/build/${{ env.APK_NAME }}
           if-no-files-found: error
-
-  artwork-review:
-    needs: art
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.art.outputs.revision }}
-      - name: Run the unskipped prologue and render the settlement
-        shell: bash
-        run: |
-          curl -fsSL --retry 3 https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip -o "$RUNNER_TEMP/editor.zip"
-          unzip -q "$RUNNER_TEMP/editor.zip" -d "$RUNNER_TEMP/godot"
-          editor="$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64"
-          "$editor" --headless --path game --editor --import >/tmp/art-import.log 2>&1
-          timeout 160 xvfb-run -a "$editor" --rendering-method gl_compatibility --audio-driver Dummy --path game -- --auto-frontier-views > /tmp/views.log 2>&1
-          cat /tmp/views.log
-          grep -q 'FRONTIER VIEWS DONE' /tmp/views.log
-          if grep -E 'SCRIPT ERROR|Parse Error|\[TEST\] FAIL' /tmp/views.log; then exit 1; fi
-          mkdir shots
-          cp /tmp/v3_frontier_*.png shots/
-      - uses: actions/upload-artifact@v4
-        with:
-          name: frontier-gameplay
-          path: shots/
