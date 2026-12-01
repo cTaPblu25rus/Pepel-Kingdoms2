@@ -41,6 +41,14 @@ wait_for_world 'Kingdoms: new world saved'
 adb shell input keyevent KEYCODE_HOME
 sleep 3
 adb shell am force-stop "$app"
+if [[ -n "${3:-}" ]]; then
+  timeout 120 "$adb_path" install -r "$3"
+  adb shell dumpsys package "$app" > android-package.log
+  grep -F 'versionName=1.0.1' android-package.log
+  grep -F 'versionCode=101' android-package.log
+fi
+adb logcat -c
+
 adb shell monkey -p "$app" 1 >/dev/null
 sleep 12
 tap_percent 50 35

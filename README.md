@@ -2,9 +2,9 @@
 
 Пиксельная RPG-песочница для Android и Windows x64 на Godot 4.3. Создайте героя, доберитесь до поселения и откройте «Сумка → Герой → Пограничный совет». Там можно снарядить ополчение или отправить посла. Победа или перемирие открывают Пепельную переправу. После Регента откроется Стеклянное море.
 
-[Скачать APK 1.0.0 для Android](https://github.com/cTaPblu25rus/Pepel-Kingdoms2/releases/download/v1.0.0/PepelKingdoms2-1.0.0.apk) · [Скачать игру для Windows x64](https://github.com/cTaPblu25rus/Pepel-Kingdoms2/releases/download/v1.0.0/PepelKingdoms2-Windows.zip) · [SHA-256](https://github.com/cTaPblu25rus/Pepel-Kingdoms2/releases/download/v1.0.0/SHA256SUMS.txt)
+[Скачать APK 1.0.1 для Android](https://github.com/cTaPblu25rus/Pepel-Kingdoms2/releases/download/v1.0.1/PepelKingdoms2-1.0.1.apk) · [Скачать игру для Windows x64](https://github.com/cTaPblu25rus/Pepel-Kingdoms2/releases/download/v1.0.1/PepelKingdoms2-Windows.zip) · [SHA-256](https://github.com/cTaPblu25rus/Pepel-Kingdoms2/releases/download/v1.0.1/SHA256SUMS.txt)
 
-Android-пакет 1.0 использует идентификатор `com.pepel.kingdoms2.game`. Он устанавливается отдельно от тестовых сборок, их сохранения остаются в прежнем приложении. На Windows распакуйте весь ZIP в одну папку и запустите `PepelKingdoms2.exe`.
+Версия 1.0.1 устанавливается поверх 1.0.0 и продолжает её сохранение. Новый пролог начинается при создании нового мира. Android-пакет использует идентификатор `com.pepel.kingdoms2.game`. Он устанавливается отдельно от тестовых сборок, их сохранения остаются в прежнем приложении. На Windows распакуйте весь ZIP в одну папку и запустите `PepelKingdoms2.exe`.
 
 ## Совместная игра и моды
 
