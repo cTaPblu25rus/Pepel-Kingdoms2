@@ -92,8 +92,8 @@ func _ready() -> void :
 			spr.vframes = 4
 			spr.scale = Vector2(scl, scl)
 			spr.offset = Vector2(0, - float(data["fh"]) / 2.0 + (4.0 if data["kind"] == "mon" else 14.0))
-			if data["kind"] == "anim" and int(data["fw"]) == 128:
-				spr.offset.y = -40
+			if data["kind"] == "anim":
+				spr.offset.y = -float(data["fh"]) * 0.5 + 1.0
 			add_child(spr)
 	if data.has("tint"):
 		var tc: Color = Db.hexcol(str(data["tint"]))

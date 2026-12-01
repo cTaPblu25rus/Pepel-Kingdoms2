@@ -332,7 +332,7 @@ static func villager(seed_v: int, g: String = "", job: String = "villager") -> D
 	rng.seed = seed_v
 	if g == "":
 		g = "f" if rng.randf() < 0.5 else "m"
-	return LpcScript.random_look(rng, g, job, false)
+	return LpcScript.random_look(rng, g, job, job == "child")
 
 
 
@@ -346,109 +346,47 @@ func prologue() -> void :
 	world.player.visible = false
 	black.color.a = 1.0
 	Game.music("menu.mp3")
-	await title_card("Двенадцать лет назад", 2.2)
-	await title_card("Столица %s.\nПраздник урожая." % t["name"], 2.4)
-	tint(Color(1.0, 0.78, 0.6), 0.01)
-	cam.position = C + Vector2(0, -250)
-
-	var stage: = C + Vector2(0, 10)
-	var king: = actor(villager(11, "m", "king"), C + Vector2(-20, -30), 2)
-	var queen: = actor(villager(12, "f", "queen"), C + Vector2(20, -30), 2)
-	var guard: = actor(villager(13, "m", "guard"), C + Vector2(-90, -24), 2)
-	var guard2: = actor(villager(14, "f", "guard"), C + Vector2(90, -24), 2)
-	var crowd: Array = []
-	for i in 9:
-		var pos: = stage + Vector2(-150 + (i % 5) * 72 + (18 if i >= 5 else 0), 40 + int(i / 5) * 26)
-		crowd.append(actor(villager(100 + i), pos, 0))
-	var mother: = actor(villager(77, "f"), stage + Vector2(220, 44), 0)
-	var kid: = actor(look_like_player(true), stage + Vector2(246, 50), 0, 0.95)
-	await fade(0.0, 1.2)
-	cam_to(stage + Vector2(0, -10), 3.0)
-	await wait(2.6)
-	await bubble(king, "Народ %s! Десять лет мира и щедрых урожаев!" % t["kingdom"])
-	await bubble(crowd[2], "Слава королю!", 1.0)
-	await bubble(crowd[6], "Слава королеве!", 1.0)
-	cam_to(stage + Vector2(200, 20), 1.5)
-	await wait(1.0)
-	await bubble(kid, "Мама, смотри! Огни!", 1.6)
-	sparkle(stage + Vector2(140, -120), Color(1, 0.7, 0.3))
-	Game.sfx("boom.ogg", -12, 0.4)
-	await wait(0.4)
-	sparkle(stage + Vector2(260, -100), Color(0.6, 0.8, 1))
-	await bubble(mother, "Красиво, правда? Держись рядом, малыш.", 2.0)
-
-	cam_to(stage + Vector2(0, 0), 1.2)
-	Game.music("")
-	Game.sfx("boom.ogg", 0, 0.1)
-	shake(6, 0.8)
-	tint(Color(0.45, 0.2, 0.35), 1.6)
-	await line("Небо почернело за одно мгновение...", 2.2)
-	Game.music("night.ogg")
-	smoke(stage + Vector2(0, 4), Color(0.4, 0.1, 0.5), 2.2)
-	Game.sfx("boss.ogg", -2)
-	var necro_look: = {"body": "body_sk", "head": "head_sk", "hat": "wizard"}
-	var necro: = actor(necro_look, stage + Vector2(0, 4), 2, 1.1)
-	for c in crowd:
-		face(c, 2)
-	await wait(0.6)
-	await bubble(necro, "Десять лет мира... Как трогательно.")
-	await bubble(necro, "Ваши мёртвые не спят, король. Они ждут МЕНЯ.")
-	await bubble(king, "Стража! Схватить его!", 1.4)
-	walk(guard, necro.position + Vector2(-26, -6), 90)
+	await title_card("Королевства. Год после возвращения.", 2.1)
+	await title_card("Последний обоз с Пепельной переправы", 1.8)
+	# The south avenue stays clear between the guild, the well and the stalls.
+	var stage := C + Vector2(0, 470)
+	var hero := actor(look_like_player(), stage + Vector2(-18, 8), 3)
+	var keeper := actor(villager(77, "f", "healer"), stage + Vector2(20, 6), 1)
+	var child := actor(villager(81, "m", "child"), stage + Vector2(16, 28), 0)
+	var guard := actor(villager(13, "m", "guard"), stage + Vector2(-32, -40), 2)
+	var witness := actor(villager(91, "f", "farmer"), stage + Vector2(32, -24), 1)
+	cam.position = stage + Vector2(0, -18)
+	await fade(0.0, 0.7)
+	await speak(keeper, "Травница", "Я перевязала последнего возницу. На переправе остались люди.", 2.8)
+	body_of(child).set_dir_vec(hero.position - child.position)
+	await speak(child, "Сын возницы", "Эту печать отец велел отдать тебе. Она всё ещё горячая.", 2.5)
+	Game.sfx("boom.ogg", -8)
+	var breach := stage + Vector2(0, 90)
+	smoke(breach, Color(0.49, 0.24, 0.62), 1.3)
+	for person in [hero, keeper, child, guard, witness]:
+		body_of(person).set_dir_vec(breach - person.position)
+	var herald := actor({"body":"body_sk", "head":"head_sk", "hat":"wizard"}, breach, 0)
+	await speak(herald, "Глашатай Регента", "Верните корону за реку. На рассвете мои дозоры займут брод.", 2.8)
+	act(herald, "spellcast")
+	for side in [-1, 1]:
+		var place := breach + Vector2(side * 28, -12)
+		smoke(place, Color(0.42, 0.49, 0.32), 0.8)
+		var revenant := actor(Db.MOBS["zombie"]["look"], place, 0)
+		walk(revenant, place + Vector2(0, -12), 22)
 	await wait(0.7)
-	act(guard, "thrust")
-	await wait(0.3)
-	act(necro, "spellcast")
-	smoke(guard.position + Vector2(0, -20), Color(0.6, 0.2, 0.8), 1.0)
-	Game.sfx("fire.ogg", -4)
-	await wait(0.3)
-	act(guard, "hurt")
-	Game.sfx("phurt.ogg", -4)
-	await wait(0.8)
-	await bubble(necro, "ВОССТАНЬТЕ!", 1.2)
-	shake(8, 1.0)
-	var zl: Dictionary = Db.MOBS["zombie"]["look"]
-	var sl: Dictionary = Db.MOBS["skeleton"]["look"]
-	var zombies: Array = []
-	var spots: = [Vector2(-170, 130), Vector2(-60, 150), Vector2(70, 140), Vector2(170, 120), Vector2(-120, 210), Vector2(120, 200)]
-	for i in spots.size():
-		var sp: Vector2 = stage + spots[i]
-		smoke(sp, Color(0.35, 0.45, 0.3), 1.2)
-		zombies.append(actor(zl if i % 2 == 0 else sl, sp, 0))
-		Game.sfx("moan%d.mp3" % (i % 3 + 1), -10, 0.2)
-		await wait(0.18)
-	await line("Из земли поднялись мертвецы.", 1.6)
-	for i in crowd.size():
-		var c2: Node2D = crowd[i]
-		var away: = c2.position + Vector2((-1 if i % 2 == 0 else 1) * 400, randf_range(-200, -60))
-		walk(c2, away, 120)
-	walk(king, C + Vector2(-20, -140), 70)
-	walk(queen, C + Vector2(20, -140), 70)
-	for i in zombies.size():
-		walk(zombies[i], crowd[i].position + Vector2(0, 60), 35)
-	Game.sfx("phurt.ogg", -6)
-	await wait(1.2)
-	cam_to(mother.position + Vector2(0, -10), 1.0, 1.15)
-	face(mother, 1)
-	face(kid, 1)
-	await bubble(mother, "Беги! Беги к лесу и не оглядывайся!", 1.8)
-	await bubble(kid, "Мама!..", 1.0)
-	walk(kid, kid.position + Vector2(40, 420), 110)
-	walk(zombies[3], mother.position + Vector2(-20, 0), 40)
-	act(mother, "slash")
-	await wait(0.8)
-	cam_to(kid.position + Vector2(40, 260), 3.0, 1.0)
-	await wait(2.2)
-	await fade(1.0, 1.4)
-	tint(_old_mod, 0.01)
-	await title_card("В ту ночь пала столица.\nМёртвые заполнили королевства.", 3.0)
-	await title_card("Прошло двенадцать лет.\nВыжившие отстроили города и научились давать отпор.", 3.2)
-	await title_card("А ты вырос%s.\n\n%s возвращается домой." % ["ла" if Game.P()["gender"] == "f" else "", Game.P()["name"]], 3.0)
+	await speak(guard, "Страж", "Держу дорогу. Мальчик, к совету!", 1.8)
+	await walk_wait(child, stage + Vector2(2, 20), 65)
+	await walk_wait(child, stage + Vector2(2, -78), 85)
+	body_of(hero).set_dir_vec(herald.position - hero.position)
+	act(hero, "slash")
+	await line("В твоей ладони печать раскалывается. Внутри — осколок чёрного стекла.", 2.6)
+	await fade(1.0, 0.8)
+	await title_card("Глава I. Цена переправы", 2.1)
 	skipping = false
 	_end()
 	black.color.a = 0.0
 	Game.music("chip_day.ogg")
-	world.hud.banner(str(t["name"]), "Столица королевства " + str(t["kingdom"]) + " · 12 лет спустя")
+	world.hud.banner(str(t["name"]), "Столица королевства " + str(t["kingdom"]) + " · Год возвращения")
 	world.quests.start_tutorial_quiet()
 
 

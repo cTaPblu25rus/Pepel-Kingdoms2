@@ -29,7 +29,7 @@ func _draw() -> void :
 		draw_string(Game.font, Vector2(-30, -82), nm, HORIZONTAL_ALIGNMENT_CENTER, 60, 9, Color(1, 0.95, 0.8))
 
 
-const FEET: = [108.0, 94.0, 98.0, 94.0]
+const FEET: = [98.0, 98.0, 98.0, 98.0]
 
 
 func _process(delta: float) -> void :

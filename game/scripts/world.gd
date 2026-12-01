@@ -505,10 +505,10 @@ func _make_obj(parent: Node, o: Dictionary, c: Vector2i) -> Node2D:
 				n.get_node("S").modulate = Color(0.75, 0.85, 0.7)
 				n.set_meta("empty", true)
 		"cave":
-			n.get_node("S").position.y += 8
-			_add_collider(n, Vector2(12, 22), Vector2(-25, -6))
-			_add_collider(n, Vector2(12, 22), Vector2(25, -6))
-			_add_collider(n, Vector2(62, 26), Vector2(0, -30))
+			n.get_node("S").position.y -= 2
+			_add_collider(n, Vector2(34, 20), Vector2(-39, -10))
+			_add_collider(n, Vector2(34, 20), Vector2(39, -10))
+			_add_collider(n, Vector2(94, 24), Vector2(0, -29))
 			var known: Dictionary = Game.state["towns_known"]
 			known["cave:" + str(o["id"])] = [o["x"], o["y"]]
 		"den":
@@ -774,7 +774,7 @@ func _make_placed(parent: Node, a: Dictionary, c: Vector2i) -> Node2D:
 	n.add_to_group("placed")
 	var vert: = int(it.get("rot", 1)) == 2 and r % 2 == 1
 	if it.get("wall", false):
-		_add_collider_l(n, Vector2(32, 30), Vector2(0, -14), 1 | 16)
+		_add_collider_l(n, Vector2(12, 32) if vert else Vector2(32, 12), Vector2(0, -14) if vert else Vector2(0, -5), 1 | 16)
 	elif it.get("door", false):
 		_add_collider_l(n, Vector2(10, 30) if vert else Vector2(32, 10), Vector2(0, -14) if vert else Vector2(0, -6), 32)
 	elif it.has("solid"):
@@ -1025,7 +1025,7 @@ func _update_crops() -> void :
 
 
 
-const HOUSE_DOOR: = {"b_brickhouse": [130, 262], "b_inn": [210, 250], "b_castle": [112, 372], "b_church": [128, 356], "b_alchemy": [100, 232]}
+const HOUSE_DOOR: = {"b_brickhouse": [130, 262], "b_inn": [192, 250], "b_castle": [240, 560], "b_church": [128, 356], "b_alchemy": [100, 221]}
 
 
 
@@ -1057,7 +1057,7 @@ func town_layout(t: Dictionary) -> Array:
 		]
 	else:
 		L = [
-			{"s": "b_alchemy", "x": -560, "y": -500, "kind": "alchemy"}, 
+			{"s": "b_alchemy", "x": -580, "y": -330, "kind": "alchemy"},
 			{"s": "b_church", "x": -305, "y": -580, "kind": "church"}, 
 			{"s": "b_inn", "x": 80, "y": -470, "kind": "inn"}, 
 			{"s": "b_inn", "x": -460, "y": 100, "kind": "guild"}, 
@@ -1134,6 +1134,9 @@ func _spawn_town(t: Dictionary) -> void :
 		var kind: String = b.get("kind", "deco")
 		if not b["s"] in ["b_lamp", "b_well", "b_church", "b_alchemy"]:
 			s.modulate = t.get("kinfo", {}).get("tint", Color.WHITE)
+		if kind == "alchemy":
+			_sprite_node("herb_rack", tl + Vector2(18, h + 8), node)
+			_sprite_node("reeds", tl + Vector2(w + 12, h - 8), node)
 		if kind == "guild":
 			s.modulate = Color(0.85, 0.9, 1.1)
 			var sg: = Sprite2D.new()
@@ -1166,8 +1169,7 @@ func _spawn_town(t: Dictionary) -> void :
 			lights.append(l)
 			_add_town_collider(node, Rect2(Vector2(tl.x + w / 2.0 - 5, base_y - 8), Vector2(10, 8)))
 		elif b["s"] == "b_castle":
-			_add_town_collider(node, Rect2(tl + Vector2(0, 60), Vector2(w, h - 260)))
-			_add_town_collider(node, Rect2(tl + Vector2(290, h - 200), Vector2(190, 190)))
+			_add_town_collider(node, Rect2(tl + Vector2(8, h * 0.52), Vector2(w - 16, h * 0.48 - 8)))
 		elif b["s"] == "b_church":
 			_add_town_collider(node, Rect2(Vector2(tl.x + 6, base_y - 230), Vector2(w - 12, 216)))
 			var bell: = PointLight2D.new()
@@ -1197,25 +1199,6 @@ func _spawn_town(t: Dictionary) -> void :
 			n.position.y -= sort_off
 			for c in n.get_children():
 				c.position.y += sort_off
-		if b["s"] == "b_castle":
-
-
-			const WING_W: = 290
-			const WING_H: = 368
-			s.region_enabled = true
-			s.region_rect = Rect2(WING_W, 0, w - WING_W, h)
-			s.position.x += WING_W
-			var n2: = Node2D.new()
-			n2.position = Vector2(tl.x + WING_W / 2.0, tl.y + WING_H - 8)
-			var s2: = Sprite2D.new()
-			s2.texture = tex
-			s2.centered = false
-			s2.region_enabled = true
-			s2.region_rect = Rect2(0, 0, WING_W, WING_H)
-			s2.position = Vector2( - WING_W / 2.0, - (WING_H - 8))
-			s2.modulate = s.modulate
-			n2.add_child(s2)
-			node.add_child(n2)
 		if b.get("board", false):
 			n.set_meta("board", t)
 			n.add_to_group("board")
@@ -1437,13 +1420,14 @@ func _spawn_town_walls(node: Node2D, t: Dictionary, center: Vector2) -> void :
 	var r: = int(t["r"]) + 1
 	var gate_w: = 2
 	var rk: String = t.get("rank", "city")
-	var wall_tex: Texture2D = Game.res("res://assets/obj/%s.png" % {"village": "fence", "town": "wall_stone"}.get(rk, "wall_dark"))
+	var wall_id: String = {"village": "fence", "town": "wall_stone"}.get(rk, "wall_dark")
 	var cx: = int(t["cx"])
 	var cy: = int(t["cy"])
 	var sides: = [[Vector2i( - r, - r), Vector2i(1, 0)], [Vector2i( - r, r), Vector2i(1, 0)], [Vector2i( - r, - r), Vector2i(0, 1)], [Vector2i(r, - r), Vector2i(0, 1)]]
 	for sd in sides:
 		var start: Vector2i = sd[0]
 		var dir: Vector2i = sd[1]
+		var wall_tex: Texture2D = Game.res("res://assets/obj/%s.png" % sprite_for(wall_id, 1 if dir.y != 0 else 0))
 		var run_start: = -1
 		for i in range(0, 2 * r + 2):
 			var off: Vector2i = start + dir * i

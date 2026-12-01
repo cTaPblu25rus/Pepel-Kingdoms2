@@ -194,6 +194,18 @@ func region_sites(rx: int, ry: int) -> Array:
 			continue
 		if _raw_elev(sx, sy) < -0.2:
 			continue
+		if kind == "cave":
+			var origin := Vector2i(sx, sy)
+			var best_score := -INF
+			for offset in [Vector2i.ZERO, Vector2i(3, -2), Vector2i(-4, 2), Vector2i(1, 4), Vector2i(-2, -4)]:
+				var at: Vector2i = origin + offset
+				if not town_for_tile(at.x, at.y, 7).is_empty() or _raw_elev(at.x, at.y + 1) < -0.18 or _raw_elev(at.x, at.y) < -0.18:
+					continue
+				var score := n_rock.get_noise_2d(at.x, at.y) + _raw_elev(at.x, at.y) * 0.6
+				if score > best_score:
+					best_score = score
+					sx = at.x
+					sy = at.y
 		var clash: = false
 		for prev in out:
 			if abs(int(prev["tx"]) - sx) < 14 and abs(int(prev["ty"]) - sy) < 14:
@@ -278,6 +290,16 @@ func code(tx: int, ty: int) -> int:
 		var dx: int = abs(tx - int(t["cx"]))
 		var dy: int = abs(ty - int(t["cy"]))
 		if dx <= rr + 1 and dy <= rr + 1:
+			var local := Vector2i(tx - int(t["cx"]), ty - int(t["cy"]))
+			var door := Vector2i(-19, -2) if t["capital"] else Vector2i(-15, -3)
+			var yard := local - door
+			var bank := Vector2((yard.x - 6.0) / 2.5, (yard.y + 1.8) / 1.6)
+			if bank.length_squared() < 1.0:
+				return WATER
+			if bank.length_squared() < 1.65:
+				return SAND
+			if absi(yard.x) <= 1 and yard.y >= 0 and local.y < 0:
+				return DIRT
 			if dx <= 1 or dy <= 1 or (dx <= 5 and dy <= 5) or dx >= rr or dy >= rr:
 				return COBBLE
 			if (tx * 7 + ty * 13) % 11 == 0:

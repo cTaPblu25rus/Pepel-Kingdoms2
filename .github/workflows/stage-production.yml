@@ -2,7 +2,7 @@ name: Stage production binaries for offline signing
 on:
   workflow_dispatch:
   push:
-    branches: ['release/1.0']
+    branches: ['release/1.0.1']
     paths:
       - '.github/workflows/stage-production.yml'
 permissions:
@@ -11,15 +11,35 @@ env:
   STABLE: 'true'
   APK_NAME: PepelKingdoms2-unsigned.apk
 jobs:
+  art:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.bake.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install Pillow==11.3.0 numpy==2.2.6
+      - id: bake
+        name: Bake final artwork into the editable Godot project
+        run: |
+          OPENBLAS_NUM_THREADS=1 python3 tools/art/bake.py
+          git add game/assets
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Bake frontier artwork, materials and animation sheets"
+            git push origin HEAD:refs/heads/release/1.0.1
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   build:
+    needs: art
     runs-on: ubuntu-latest
     container: barichello/godot-ci:4.3
     steps:
       - uses: actions/checkout@v4
-      - name: Select version, application ID and unsigned Android export
-        run: |
-          sed -i 's/com.pepel.kingdoms2.rc1/com.pepel.kingdoms2.game/;s/1.0.0-rc.1/1.0.0/;s/Пепел и Чары II RC/Пепел и Чары II/;s/^package\/signed=true/package\/signed=false/' game/export_presets.cfg
-          sed -i 's/config\/version="1.0.0-rc.1"/config\/version="1.0.0"/' game/project.godot
+        with:
+          ref: ${{ needs.art.outputs.revision }}
+      - name: Stage unsigned production package
+        run: sed -i 's/^package\/signed=true/package\/signed=false/' game/export_presets.cfg
       - name: Configure export templates and debug signing
         shell: bash
         run: |
@@ -82,7 +102,7 @@ jobs:
           test -s "game/build/$APK_NAME"
           "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "game/build/$APK_NAME" | head -1 > package.txt || test -s package.txt
           grep -F "name='com.pepel.kingdoms2.game'" package.txt
-          grep -F "versionName='1.0.0'" package.txt
+          grep -F "versionName='1.0.1'" package.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

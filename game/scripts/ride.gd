@@ -3,9 +3,9 @@ extends Node2D
 
 const SCL: = 0.8
 
-const FEET: = [108.0, 94.0, 98.0, 94.0]
-const CUT: = [74.0, 60.0, 60.0, 60.0]
-const RIDER_Y: = [-14.0, -16.0, -24.0, -16.0]
+const FEET: = [98.0, 98.0, 98.0, 98.0]
+const CUT: = [57.0, 71.0, 58.0, 71.0]
+const RIDER_Y: = [-29.0, -30.0, -29.0, -30.0]
 const TINT: = {"horse": Color(1, 1, 1, 1), "ghost": Color(0.62, 0.92, 1.0, 0.72), "fire": Color(1.0, 0.62, 0.4, 1)}
 
 var back: Sprite2D
